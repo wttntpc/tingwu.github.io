@@ -28,25 +28,25 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261202-02" />
+    <link rel="stylesheet" href="style.css?v=20261202-03" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261202-02" defer></script>
-    <script src="posner-task.js?v=20261202-02" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261202-02" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261202-02" defer></script>
-    <script src="emotion-flanker-task.js?v=20261202-02" defer></script>
-    <script src="emotion-flanker-ui.js?v=20261202-02" defer></script>
-    <script src="face-images.js?v=20261202-02" defer></script>
-    <script src="face-judgment-task.js?v=20261202-02" defer></script>
-    <script src="stop-signal-task.js?v=20261202-02" defer></script>
-    <script src="lab-games-ui.js?v=20261202-02" defer></script>
-    <script src="hhsa-intuition.js?v=20261202-02" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261202-02" defer></script>
-    <script src="ecg-progress.js?v=20261202-02" defer></script>
-    <script src="face-squish.js?v=20261202-02" defer></script>
-    <script src="face-squish-ui.js?v=20261202-02" defer></script>
-    <script src="interactive-lab.js?v=20261202-02" defer></script>
-    <script src="app.js?v=20261202-02" defer></script>
+    <script src="conflict-task.js?v=20261202-03" defer></script>
+    <script src="posner-task.js?v=20261202-03" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261202-03" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261202-03" defer></script>
+    <script src="emotion-flanker-task.js?v=20261202-03" defer></script>
+    <script src="emotion-flanker-ui.js?v=20261202-03" defer></script>
+    <script src="face-images.js?v=20261202-03" defer></script>
+    <script src="face-judgment-task.js?v=20261202-03" defer></script>
+    <script src="stop-signal-task.js?v=20261202-03" defer></script>
+    <script src="lab-games-ui.js?v=20261202-03" defer></script>
+    <script src="hhsa-intuition.js?v=20261202-03" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261202-03" defer></script>
+    <script src="ecg-progress.js?v=20261202-03" defer></script>
+    <script src="face-squish.js?v=20261202-03" defer></script>
+    <script src="face-squish-ui.js?v=20261202-03" defer></script>
+    <script src="interactive-lab.js?v=20261202-03" defer></script>
+    <script src="app.js?v=20261202-03" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -168,7 +168,12 @@
 <li><strong>MAE／MAPE</strong>：典型誤差有多大。</li>
 </ul>
 <p>同一個人重複量很多次，這些資料<strong>不是獨立的</strong>，需要用重複量測適用的方法（Bland &amp; Altman, 1999）。</p>
-<h2>常見錯誤</h2>
+<h2>實作影片：一位受試者的逐拍比對</h2>
+<p>下面三支影片把上面的流程實際走一遍：同一次實驗裡，同時記錄研究級心電圖（BIOPAC）、Polar H10 胸帶與戴在上臂的 Garmin Cirqa，逐拍對齊後再比較。影片使用一位受試者的去識別資料（受試者代碼、日期與原始時間戳都已遮蔽），只在靜息與配速呼吸情境下做描述，不做推論檢定。</p>
+<p><strong>1. BIOPAC 對 Polar H10（約 7 分鐘）</strong>：怎麼找出 R 波、對齊兩台設備的時間、分出配到與漏拍。靜息時，H10 的每一拍都配到 BIOPAC 的同一拍，逐拍間期平均只差約 0.4 毫秒。</p>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/O-k4EB9S_CA" title="BIOPAC 對 Polar H10：逐拍比對" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p><strong>2. BIOPAC 對 Garmin Cirqa（約 8 分鐘）</strong>：光學的脈搏間期為什麼一定比心電圖晚、傳輸中斷怎麼處理。353 拍配到 350 拍，每拍平均差約 9 毫秒，RMSSD 因此高估約 15%；配速呼吸段資料中斷多，只做描述。</p>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/uf0e3X4jqt4" title="BIOPAC 對 Garmin Cirqa：逐拍比對" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><p><strong>3. 沒有 BIOPAC 時，能用 Polar H10 當參考嗎？（約 4 分鐘）</strong>：以 BIOPAC 的同一拍為共同錨點，比較 Garmin 對 H10 與 Garmin 對 BIOPAC，兩者的結果幾乎一樣。前提是 H10 只在靜息時被驗證過；這是設備間的一致性，不是效度。</p>
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/Sm4kVb71Oiw" title="沒有 BIOPAC 時，用 Polar H10 當參考" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><h2>常見錯誤</h2>
 <ul>
 <li>把胸帶或手錶本身的內建 HRV 數值，當成經過驗證的逐拍資料；</li>
 <li>兩個設備沒有同步時間，就開始配對心跳；</li>

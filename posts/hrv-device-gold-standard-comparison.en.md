@@ -52,6 +52,22 @@ A correlation coefficient alone is not enough. Two devices can be highly correla
 
 When the same person is measured many times, those data are **not independent** and need methods suited to repeated measurements (Bland & Altman, 1999).
 
+## Walk-through videos: beat-by-beat comparison in one participant
+
+The three videos below walk through the workflow above with real recordings: in one session, research-grade ECG (BIOPAC), a Polar H10 chest strap, and a Garmin Cirqa worn on the upper arm were recorded at the same time, aligned beat by beat, and compared. The videos use de-identified data from one participant (the participant code, date, and raw timestamps are masked) and only describe rest and paced breathing, without inferential tests. The narration is in Chinese.
+
+**1. BIOPAC versus Polar H10 (about 7 minutes):** how R waves are found, how the two devices' clocks are aligned, and how matched and missed beats are separated. At rest, every H10 beat matched the same BIOPAC beat, and the beat-to-beat intervals differed by only about 0.4 ms on average.
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/O-k4EB9S_CA" title="BIOPAC versus Polar H10: beat-by-beat comparison" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+**2. BIOPAC versus Garmin Cirqa (about 8 minutes):** why optical pulse intervals always lag the ECG and how transmission gaps are handled. 350 of 353 beats were matched, the average per-beat difference was about 9 ms, and RMSSD was therefore overestimated by about 15%; the paced-breathing section had many gaps and is only described.
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/uf0e3X4jqt4" title="BIOPAC versus Garmin Cirqa: beat-by-beat comparison" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+**3. Without BIOPAC, can the Polar H10 serve as the reference? (about 4 minutes):** using the same BIOPAC beat as a common anchor, Garmin versus H10 and Garmin versus BIOPAC gave almost identical results. The H10 has only been validated at rest, and this is agreement between devices, not validity.
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/Sm4kVb71Oiw" title="Using the Polar H10 as a reference without BIOPAC" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
 ## Common mistakes
 
 - Treating the built-in HRV values of a chest strap or watch as validated beat-to-beat data;

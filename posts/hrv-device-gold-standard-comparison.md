@@ -52,6 +52,22 @@ ECG 記錄的是**心臟的電訊號**，R 峰是很明確的事件。PPG 看的
 
 同一個人重複量很多次，這些資料**不是獨立的**，需要用重複量測適用的方法（Bland & Altman, 1999）。
 
+## 實作影片：一位受試者的逐拍比對
+
+下面三支影片把上面的流程實際走一遍：同一次實驗裡，同時記錄研究級心電圖（BIOPAC）、Polar H10 胸帶與戴在上臂的 Garmin Cirqa，逐拍對齊後再比較。影片使用一位受試者的去識別資料（受試者代碼、日期與原始時間戳都已遮蔽），只在靜息與配速呼吸情境下做描述，不做推論檢定。
+
+**1. BIOPAC 對 Polar H10（約 7 分鐘）**：怎麼找出 R 波、對齊兩台設備的時間、分出配到與漏拍。靜息時，H10 的每一拍都配到 BIOPAC 的同一拍，逐拍間期平均只差約 0.4 毫秒。
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/O-k4EB9S_CA" title="BIOPAC 對 Polar H10：逐拍比對" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+**2. BIOPAC 對 Garmin Cirqa（約 8 分鐘）**：光學的脈搏間期為什麼一定比心電圖晚、傳輸中斷怎麼處理。353 拍配到 350 拍，每拍平均差約 9 毫秒，RMSSD 因此高估約 15%；配速呼吸段資料中斷多，只做描述。
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/uf0e3X4jqt4" title="BIOPAC 對 Garmin Cirqa：逐拍比對" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
+**3. 沒有 BIOPAC 時，能用 Polar H10 當參考嗎？（約 4 分鐘）**：以 BIOPAC 的同一拍為共同錨點，比較 Garmin 對 H10 與 Garmin 對 BIOPAC，兩者的結果幾乎一樣。前提是 H10 只在靜息時被驗證過；這是設備間的一致性，不是效度。
+
+<div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/Sm4kVb71Oiw" title="沒有 BIOPAC 時，用 Polar H10 當參考" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+
 ## 常見錯誤
 
 - 把胸帶或手錶本身的內建 HRV 數值，當成經過驗證的逐拍資料；
