@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261202-01';
+const SITE_VERSION = '20261202-02';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -523,8 +523,39 @@ function renderInterests() {
   </div>`;
 }
 
-// Profile photo shared by the home and About pages.
+// Progressive enhancement for the profile photo: the image remains visible when
+// WebGL is unavailable, and becomes a draggable rubber sheet when it is supported.
 const PROFILE_PHOTO = 'assets/profile.webp';
+let faceHandles = [];
+let faceMountVersion = 0;
+
+function destroyProfileFaces() {
+  faceMountVersion += 1;
+  faceHandles.forEach(handle => handle?.destroy?.());
+  faceHandles = [];
+}
+
+function mountProfileFaces() {
+  if (!PROFILE_PHOTO || !window.FaceSquishUI) return;
+  const mountVersion = faceMountVersion;
+  const hint = lang === 'zh' ? '拖曳看看' : 'Drag me';
+  const alt = lang === 'zh'
+    ? '吳亭葶的個人照片；可用滑鼠、手指或方向鍵輕推照片'
+    : 'Portrait of Ting-Ting Wu; drag it with a pointer or nudge it with the arrow keys';
+  document.querySelectorAll('.avatar-wrap, .about-avatar > span').forEach(box => {
+    const round = box.matches('.about-avatar > span');
+    window.FaceSquishUI.mount(box, {
+      src: PROFILE_PHOTO,
+      alt,
+      hint,
+      aspect: round ? 1 : 0.8,
+      focusY: round ? 0.25 : 0.3
+    }).then(handle => {
+      if (mountVersion !== faceMountVersion || !box.isConnected) handle.destroy();
+      else faceHandles.push(handle);
+    }).catch(() => {});
+  });
+}
 
 async function renderHome() {
   const allPosts = newestFirst((await getPosts()).filter(post => post.id !== 'publications' && post.category !== 'learning-foundations'));
@@ -2256,6 +2287,7 @@ async function router() {
   window.EmotionFlankerUI?.cleanup();
   window.LabGamesUI?.cleanup();
   window.HhsaIntuitionUI?.cleanup();
+  destroyProfileFaces();
   closeMenu();
   updateChrome();
   app.innerHTML = `<div class="loading" role="status" aria-live="polite">${lang === 'zh' ? '載入中' : 'Loading'}<span>…</span></div>`;
@@ -2289,6 +2321,7 @@ async function router() {
   }
   window.scrollTo(0, 0);
   if (app.focus) app.focus({ preventScroll: true });
+  mountProfileFaces();
   if (window.EcgProgress) window.EcgProgress.sync(path);
 }
 
