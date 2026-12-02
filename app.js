@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261125-02';
+const SITE_VERSION = '20261202-01';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -246,7 +246,8 @@ const t = () => copy[lang] || copy.zh;
 
 function updateChrome() {
   if (!navLinks) return;
-  const path = (location.hash.slice(1) || '/').split('/').slice(0, 2).join('/') || '/';
+  const rawPath = location.hash.slice(1) || '/';
+  const path = rawPath.startsWith('/post/') ? '/blog' : (rawPath.split('/').slice(0, 2).join('/') || '/');
   const c = t();
   if (c && c.nav) {
     navLinks.innerHTML = c.nav.map(([label, href]) =>
@@ -263,6 +264,11 @@ function updateChrome() {
   updateMenuLabel();
   updateThemeChrome();
   document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : 'en';
+  const skipLink = document.querySelector('.skip-link');
+  if (skipLink) skipLink.textContent = lang === 'zh' ? '跳至主要內容' : 'Skip to main content';
+  document.querySelector('.brand')?.setAttribute('aria-label', lang === 'zh' ? '返回首頁' : 'Back to home');
+  document.querySelector('#nav-panel nav')?.setAttribute('aria-label', lang === 'zh' ? '主要導覽' : 'Main navigation');
+  topLink?.setAttribute('aria-label', lang === 'zh' ? '回到頁首' : 'Back to top');
   const footerTagline = document.querySelector('#footer-tagline');
   if (footerTagline && c && c.footer) footerTagline.textContent = c.footer;
   const footerDisclaimerLink = document.querySelector('#footer-disclaimer-link');
@@ -298,10 +304,12 @@ function updateMenuLabel() {
   if (text) text.textContent = label;
 }
 
-function closeMenu() {
+function closeMenu(returnFocus = false) {
   if (navPanel) navPanel.classList.remove('is-open');
   if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+  document.body.classList.remove('nav-open');
   updateMenuLabel();
+  if (returnFocus) menuToggle?.focus();
 }
 
 const POSTS_DATA = [
@@ -399,6 +407,15 @@ function newestFirst(posts) {
   return [...posts].sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
+function formatPostDate(value) {
+  const parts = String(value || '').split('-').map(Number);
+  if (parts.length !== 3 || parts.some(part => !Number.isFinite(part))) return value || '';
+  const date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+  return new Intl.DateTimeFormat(lang === 'zh' ? 'zh-TW' : 'en-US', {
+    year: 'numeric', month: lang === 'zh' ? 'long' : 'short', day: 'numeric', timeZone: 'UTC'
+  }).format(date);
+}
+
 function categoryLabel(category) {
   return t().categories.find(item => item[0] === category)?.[1] || category;
 }
@@ -419,7 +436,7 @@ function tagList(post) {
 
 function postRow(post) {
   return `<a class="post-card" href="#/post/${post.id}">
-    <div class="post-meta">${categoryLabel(post.category)}<br>${post.date}</div>
+    <div class="post-meta">${categoryLabel(post.category)}<br><time datetime="${post.date}">${formatPostDate(post.date)}</time></div>
     <div><h3>${postTitle(post)}</h3><p>${postDescription(post)}</p></div>
     <span class="post-arrow" aria-hidden="true">→</span>
   </a>`;
@@ -506,34 +523,8 @@ function renderInterests() {
   </div>`;
 }
 
-// The profile photo is a rubber sheet you can drag around (face-squish.js). Set PROFILE_PHOTO to the
-// image path; with null the TW monogram stays.
+// Profile photo shared by the home and About pages.
 const PROFILE_PHOTO = 'assets/profile.webp';
-let faceHandles = [];
-function destroyProfileFaces() {
-  faceHandles.forEach((h) => h && h.destroy && h.destroy());
-  faceHandles = [];
-  if (window.HomeDelight) window.HomeDelight.stopCounting();
-}
-// Small delights: tossable interest chips and count-up numbers on the home page, a heartbeat on the TW mark.
-function mountDelights(path) {
-  if (window.HomeDelight) window.HomeDelight.bindHeartbeat();
-  if (path !== '/') return;
-  const list = document.querySelector('.home-agenda-areas');
-  if (list && window.ChipPhysics) { const h = window.ChipPhysics.mount(list); if (h) faceHandles.push(h); }
-  if (window.HomeDelight) window.HomeDelight.countUp(Array.from(document.querySelectorAll('.overview-item strong')));
-}
-function mountProfileFaces() {
-  if (!PROFILE_PHOTO || !window.FaceSquishUI) return;
-  const hint = lang === 'zh' ? '拖曳看看' : 'Drag me';
-  const alt = lang === 'zh' ? '吳亭葶的大頭照（可以用滑鼠或手指拖曳）' : 'Portrait of Ting-Ting Wu (drag it with the mouse or a finger)';
-  document.querySelectorAll('.avatar-wrap, .about-avatar > span').forEach((box) => {
-    const round = box.matches('.about-avatar > span');
-    window.FaceSquishUI.mount(box, { src: PROFILE_PHOTO, alt, hint, aspect: round ? 1 : 0.8, focusY: round ? 0.25 : 0.3 })
-      .then((h) => faceHandles.push(h))
-      .catch(() => {});
-  });
-}
 
 async function renderHome() {
   const allPosts = newestFirst((await getPosts()).filter(post => post.id !== 'publications' && post.category !== 'learning-foundations'));
@@ -551,7 +542,7 @@ async function renderHome() {
     ['Learning paths', 8, 'Start learning', '#/learning']
   ];
   const portal = lang === 'zh' ? {
-    eyebrow: 'Research portal',
+    eyebrow: '研究入口',
     title: '從你想做的事開始',
     lead: '第一次來不必先理解網站架構。選一個目的，直接進入研究框架、學習路徑、互動作業或公開研究資源。',
     items: [
@@ -575,7 +566,7 @@ async function renderHome() {
     <section class="profile-hero">
       <div class="profile-rail">
         <p class="profile-kicker">${lang === 'zh' ? '研究者檔案 · 01' : 'Research profile · 01'}</p>
-        <div class="avatar-wrap" role="img" aria-label="${lang === 'zh' ? 'TW 字母標誌' : 'TW monogram'}"><span aria-hidden="true">TW</span></div>
+        <div class="avatar-wrap"><img src="${PROFILE_PHOTO}" width="800" height="854" fetchpriority="high" alt="${lang === 'zh' ? '吳亭葶的個人照片' : 'Portrait of Ting-Ting Wu'}"></div>
       </div>
       <div class="profile-id">
         <h1>${lang === 'zh' ? '吳亭葶' : 'Ting-Ting Wu'} <span>${lang === 'zh' ? 'Ting-Ting Wu' : '吳亭葶'}</span></h1>
@@ -583,7 +574,7 @@ async function renderHome() {
         <p class="profile-pillars">${c.profilePillars}</p>
         <p class="profile-tagline">${c.heroTagline}</p>
         <p class="profile-intro">${c.heroLead}</p>
-        <div class="profile-links"><a class="profile-contact" href="mailto:tingwu.new@gmail.com">${c.contact}</a><a href="#/about">${c.fullProfile}</a><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>
+        <div class="profile-links"><a class="profile-primary" href="#/research">${lang === 'zh' ? '查看研究' : 'View research'}</a><a href="#/blog">${lang === 'zh' ? '閱讀文章' : 'Read writing'}</a><a href="mailto:tingwu.new@gmail.com">${c.contact}</a><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
       </div>
     </section>
     <nav class="home-overview" aria-label="${lang === 'zh' ? '研究與內容概覽' : 'Research and content overview'}">
@@ -593,7 +584,6 @@ async function renderHome() {
       <header class="home-portal-intro"><p>${portal.eyebrow}</p><h2 id="home-portal-title">${portal.title}</h2><span>${portal.lead}</span></header>
       <ol class="home-portal-list">${portal.items.map((item, index) => `<li class="${index === 0 ? 'home-portal-featured' : ''}"><a href="${item[4]}" ${item[4].startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><span>${item[0]}</span><div><h3>${item[1]}</h3><p>${item[2]}</p><small>${item[3]}</small></div><i aria-hidden="true">${item[4].startsWith('http') ? '↗' : '→'}</i></a></li>`).join('')}</ol>
     </section>
-    ${renderHomeAgenda()}
     <div class="home-editorial-grid">
       <section class="home-block research-section"><h2>${c.selectedAreas}</h2><div class="pillar-grid">${c.focuses.map(item => `<a class="pillar-card" href="#/about/skills"><b>${item[0]}</b><span>${item[1]}</span></a>`).join('')}</div></section>
       <section class="home-block featured-publications"><div class="block-heading"><h2>${c.featuredTitle}</h2><a href="#/publications">${c.allPublications}</a></div><div class="publication-preview-list">${c.featuredPublications.map(item => `<a href="#/publications" class="publication-preview"><span>${item[0]}</span><div><b>${item[1]}</b><small>${item[2]}</small></div></a>`).join('')}</div></section>
@@ -608,7 +598,7 @@ async function renderHome() {
     </section>
     <section class="home-block latest-section"><div class="block-heading"><h2>${c.latestTitle}</h2><a href="#/blog">${c.allPosts}</a></div><div class="post-list">${posts.map(postRow).join('')}</div></section>
     <section class="home-lab-preview" aria-labelledby="home-lab-title">
-      <div class="home-lab-copy"><p>${lang === 'zh' ? 'Interactive experiments · 01' : 'Interactive experiments · 01'}</p><h2 id="home-lab-title">${lang === 'zh' ? '用自己的反應時間理解腦與行為' : 'Understand brain and behavior through your own response times'}</h2><p>${lang === 'zh' ? '先預測、親自作答、查看結果，再理解注意力如何被線索引導。第一個 Posner 空間提示作業已開放體驗。' : 'Predict, respond, inspect your result, and learn how cues guide attention. The first Posner spatial cueing task is ready to try.'}</p><a href="#/lab">${lang === 'zh' ? '進入互動實驗室 →' : 'Enter the interactive lab →'}</a></div>
+      <div class="home-lab-copy"><p>${lang === 'zh' ? '互動實驗 · 01' : 'Interactive experiments · 01'}</p><h2 id="home-lab-title">${lang === 'zh' ? '用自己的反應時間理解腦與行為' : 'Understand brain and behavior through your own response times'}</h2><p>${lang === 'zh' ? '先預測、親自作答、查看結果，再理解注意力如何被線索引導。第一個 Posner 空間提示作業已開放體驗。' : 'Predict, respond, inspect your result, and learn how cues guide attention. The first Posner spatial cueing task is ready to try.'}</p><a href="#/lab">${lang === 'zh' ? '進入互動實驗室 →' : 'Enter the interactive lab →'}</a></div>
       <div class="home-lab-visual" aria-hidden="true"><span>←</span><i>+</i><b>●</b></div>
     </section>
   </div>`;
@@ -718,18 +708,6 @@ function renderResearchAgenda() {
   </div>`;
 }
 
-function renderHomeAgenda() {
-  const a = researchAgenda[lang] || researchAgenda.en;
-  return `<section class="home-agenda" aria-labelledby="home-agenda-title">
-    <header class="home-agenda-heading"><p>${a.eyebrow}</p><h2 id="home-agenda-title">${a.title}</h2></header>
-    <div class="home-agenda-body">
-      <p class="home-agenda-purpose">${a.purpose}</p>
-      <ul class="home-agenda-areas">${a.areas.map(area => `<li><b>${area[0]}</b></li>`).join('')}</ul>
-      <a href="#/research">${a.homeLink}</a>
-    </div>
-  </section>`;
-}
-
 const researchFramework = {
   zh: {
     ariaLabel: '吳亭葶的研究框架：以認知神經科學與運動生理學為基礎，設計並驗證支持情緒健康、認知功能與健康老化的運動處方。',
@@ -816,7 +794,7 @@ async function renderAbout(section = '') {
     </header>
     <details class="about-toc" open><summary>${labels.toc}</summary><nav>${tocItems.map(item => `<a href="#/about/${item[1]}" ${section === item[1] ? 'aria-current="location"' : ''}>${item[0]}</a>`).join('')}</nav></details>
     <div class="about-content">
-      <p class="about-avatar"><span role="img" aria-label="${lang === 'zh' ? 'TW 字母標誌' : 'TW monogram'}"><b aria-hidden="true">TW</b></span></p>
+      <p class="about-avatar"><span><img src="${PROFILE_PHOTO}" width="800" height="854" loading="lazy" alt="${lang === 'zh' ? '吳亭葶的個人照片' : 'Portrait of Ting-Ting Wu'}"></span></p>
       <section id="about-intro" class="about-section"><h2>${lang === 'zh' ? '吳亭葶 Ting-Ting Wu' : 'Ting-Ting Wu 吳亭葶'}</h2><blockquote><strong>${labels.role}</strong></blockquote><p>${labels.lead}</p><p>${labels.profile}</p></section>
       <section id="about-agenda" class="about-section"><h2>${labels.agenda}</h2><p>${labels.trajectory}</p><p><a href="#/research">${labels.moreResearch}</a><br><a href="#/publications">${labels.pubLink}</a></p></section>
       <section id="about-methods" class="about-section"><h2>${labels.methods}</h2><ul class="expertise-list">${methodRows.map(row => `<li><strong>${row[0]}</strong>${sep}${row[1]}</li>`).join('')}</ul></section>
@@ -1138,7 +1116,7 @@ async function renderBlog(requestedCategory = 'all') {
   const c = t();
   const activeCategory = c.categories.some(item => item[0] === requestedCategory) ? requestedCategory : 'all';
   const visiblePosts = activeCategory === 'all' ? posts : posts.filter(post => post.category === activeCategory);
-  const renderCards = items => items.map((post, index) => `<a class="blog-card${index === 0 ? ' blog-card-featured' : ''}" href="#/post/${post.id}">${index === 0 ? `<span class="featured-label">${lang === 'zh' ? '最新文章' : 'Latest article'}</span>` : ''}<div class="post-meta">${categoryLabel(post.category)} · ${post.date}</div><h2>${postTitle(post)}</h2><p>${postDescription(post)}</p>${tagList(post)}<span class="version-badge">${c.simpleVersion} · ${c.professionalVersion}</span></a>`).join('');
+  const renderCards = items => items.map((post, index) => `<a class="blog-card${index === 0 ? ' blog-card-featured' : ''}" href="#/post/${post.id}">${index === 0 ? `<span class="featured-label">${lang === 'zh' ? '最新文章' : 'Latest article'}</span>` : ''}<div class="post-meta">${categoryLabel(post.category)} · <time datetime="${post.date}">${formatPostDate(post.date)}</time></div><h2>${postTitle(post)}</h2><p>${postDescription(post)}</p>${tagList(post)}<span class="version-badge">${c.simpleVersion} · ${c.professionalVersion}</span></a>`).join('');
   const dataGuide = activeCategory === 'data-analysis' ? renderDataAnalysisGuide(visiblePosts) : '';
   const articleListHeading = activeCategory === 'data-analysis' ? `<header class="article-list-heading"><h2>${c.dataAllArticles}</h2><p>${c.dataAllArticlesDesc}</p></header>` : '';
   const searchControls = `<div class="article-search"><label for="article-search-input">${c.searchLabel}</label><div class="article-search-control"><span aria-hidden="true">⌕</span><input id="article-search-input" name="article-search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="${c.searchPlaceholder}"><button id="article-search-clear" type="button" hidden>${c.clearSearch}</button></div><p id="article-search-status" role="status" aria-live="polite"></p></div>`;
@@ -2219,7 +2197,7 @@ async function renderPost(id) {
   const versions = parseArticleVersions(await response.text());
   const selectedVersion = localStorage.getItem('tingting-article-version') === 'professional' ? 'professional' : 'simple';
   const c = t();
-  app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${categoryLabel(meta.category)} · ${meta.date}` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
+  app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${categoryLabel(meta.category)} · <time datetime="${meta.date}">${formatPostDate(meta.date)}</time>` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
     <div class="version-bar"><div class="version-toggle" role="group" aria-label="${lang === 'zh' ? '文章版本切換' : 'Article version'}"><button type="button" data-version="simple" aria-pressed="${selectedVersion === 'simple'}">${c.simpleVersion}</button><button type="button" data-version="professional" aria-pressed="${selectedVersion === 'professional'}">${c.professionalVersion}</button></div><p>${c.versionHint}</p></div>
     <div class="article-version markdown-body" data-version-content="simple" ${selectedVersion !== 'simple' ? 'hidden' : ''}>${safeMarkdownParse(versions.simple)}</div>
     <div class="article-version markdown-body" data-version-content="professional" ${selectedVersion !== 'professional' ? 'hidden' : ''}>${safeMarkdownParse(versions.professional)}</div></article>`;
@@ -2277,11 +2255,10 @@ async function router() {
   window.EmotionGoNoGoUI?.cleanup();
   window.EmotionFlankerUI?.cleanup();
   window.LabGamesUI?.cleanup();
-  destroyProfileFaces();
   window.HhsaIntuitionUI?.cleanup();
   closeMenu();
   updateChrome();
-  app.innerHTML = '<div class="loading">Loading<span>…</span></div>';
+  app.innerHTML = `<div class="loading" role="status" aria-live="polite">${lang === 'zh' ? '載入中' : 'Loading'}<span>…</span></div>`;
   const path = location.hash.slice(1) || '/';
   try {
     if (path === '/') await renderHome();
@@ -2312,9 +2289,7 @@ async function router() {
   }
   window.scrollTo(0, 0);
   if (app.focus) app.focus({ preventScroll: true });
-  mountProfileFaces();
   if (window.EcgProgress) window.EcgProgress.sync(path);
-  mountDelights(path);
 }
 
 if (langToggle) {
@@ -2328,7 +2303,18 @@ if (menuToggle && navPanel) {
   menuToggle.addEventListener('click', () => {
     const open = navPanel.classList.toggle('is-open');
     menuToggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('nav-open', open);
     updateMenuLabel();
+    if (open) requestAnimationFrame(() => navPanel.querySelector('a')?.focus());
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && navPanel.classList.contains('is-open')) closeMenu(true);
+  });
+  document.addEventListener('pointerdown', event => {
+    if (navPanel.classList.contains('is-open') && !event.target.closest('.site-header')) closeMenu();
+  });
+  navPanel.addEventListener('click', event => {
+    if (event.target.closest('a')) closeMenu();
   });
 }
 if (themeToggle) {

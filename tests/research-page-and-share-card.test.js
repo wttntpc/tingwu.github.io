@@ -21,11 +21,11 @@ function extractObject(name) {
 
 const page = extractObject('researchPageContent');
 
-test('Research page is routed, listed in the navigation in both languages, and linked from the home research block', () => {
+test('Research page is routed, listed in the navigation in both languages, and linked from the home hero', () => {
   assert.match(app, /path === '\/research'\) renderResearch\(\)/);
   assert.equal((app.match(/\['研究', '\/research'\]/g) || []).length, 1);
   assert.equal((app.match(/\['Research', '\/research'\]/g) || []).length, 1);
-  assert.match(app, /<a href="#\/research">\$\{a\.homeLink\}<\/a>/);
+  assert.match(app, /class="profile-primary" href="#\/research"/);
 });
 
 test('Research page reuses the broad research-interest block and adds no study-design details', () => {

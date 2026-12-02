@@ -35,10 +35,12 @@ test('English publications page exists and keeps every DOI of the Chinese page',
   for (const doi of new Set(dois)) assert.ok(en.includes(doi), `missing DOI in English page: ${doi}`);
 });
 
-test('research interests are bilingual, broad, and linked from the About page and home', () => {
+test('research interests are bilingual, broad, and linked from the About and Research pages', () => {
   assert.match(app, /const researchAgenda = {/);
   assert.match(app, /id="about-agenda"/);
-  assert.match(app, /renderHomeAgenda()/);
+  assert.match(app, /renderResearchAgenda()/);
+  const home = app.slice(app.indexOf('async function renderHome()'), app.indexOf('const researchAgenda'));
+  assert.doesNotMatch(home, /renderHomeAgenda/);
   const start = app.indexOf('const researchAgenda = {');
   const end = app.indexOf('function renderResearchAgenda');
   assert.ok(start >= 0 && end > start);
@@ -46,12 +48,13 @@ test('research interests are bilingual, broad, and linked from the About page an
   assert.doesNotMatch(block, /RQ[0-9]|crossover|SSRT|VO₂peak|visit/i, 'public page must not expose study-specific design details');
 });
 
-test('home puts research and publications before the project tool and latest posts, and the hero offers a contact action', () => {
+test('home presents a clear research-first path before projects and latest posts', () => {
   const home = app.slice(app.indexOf('async function renderHome()'), app.indexOf('const researchAgenda'));
-  const order = ['renderHomeAgenda', 'home-editorial-grid', 'home-projects', 'latest-section', 'home-lab-preview'].map(key => home.indexOf(key));
+  const order = ['home-portal', 'home-editorial-grid', 'home-projects', 'latest-section', 'home-lab-preview'].map(key => home.indexOf(key));
   assert.ok(order.every(i => i >= 0), 'all home blocks present');
   assert.deepEqual([...order].sort((a, b) => a - b), order, 'blocks appear in research-first order');
-  assert.match(home, /profile-contact/);
+  assert.match(home, /profile-primary[^>]+href="#\/research"/);
+  assert.match(home, /mailto:tingwu\.new@gmail\.com/);
   assert.match(app, /heroTagline/);
 });
 
