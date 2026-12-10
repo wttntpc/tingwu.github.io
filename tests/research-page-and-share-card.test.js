@@ -53,7 +53,7 @@ test('the publication counts shown on the Research page match the publications p
   }
 });
 
-test('the December 10, 2026 accepted article appears in both publication languages and on the homepage', () => {
+test('the December 10, 2026 accepted article appears in both publication languages but is not homepage-featured', () => {
   const zh = fs.readFileSync(path.join(root, 'posts', 'publications.md'), 'utf8');
   const en = fs.readFileSync(path.join(root, 'posts', 'publications.en.md'), 'utf8');
   const englishTitle = 'Effects of slow movement and tonic force generation on working memory and cognitive flexibility in older adults: A randomized controlled study';
@@ -64,8 +64,8 @@ test('the December 10, 2026 accepted article appears in both publication languag
   }
   assert.match(zh, /2026 年 12 月 10 日收到接受通知/);
   assert.match(en, /Acceptance notice received December 10, 2026/);
-  assert.ok(app.includes(englishTitle));
-  assert.match(app, /大專體育學刊 · 2026-12-10 收到接受通知/);
+  assert.ok(!app.includes(englishTitle));
+  assert.doesNotMatch(app, /大專體育學刊 · 2026-12-10 收到接受通知/);
 });
 
 test('English Research page copy has no Chinese characters', () => {

@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261210-01';
+const SITE_VERSION = '20261210-02';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -73,9 +73,9 @@ const copy = {
     featuredTitle: '精選論文',
     allPublications: '查看完整學術發表 →',
     featuredPublications: [
-      ['已接受', '低強度慢速等張阻力健身運動對高齡者工作記憶與認知彈性之影響：隨機對照試驗研究', '大專體育學刊 · 2026-12-10 收到接受通知'],
       ['2026', 'Effects of volume-matched acute resistance exercise at different intensities on high-order and core executive functions in older adults', 'Acta Psychologica'],
-      ['2025', '比較傳統式與血流限制阻力健身運動對計畫相關執行功能之影響', '運動表現期刊']
+      ['2025', '比較傳統式與血流限制阻力健身運動對計畫相關執行功能之影響', '運動表現期刊'],
+      ['2024', 'The combined impact of physical activity and sedentary behavior on executive functions in older adults', 'Psychology Research and Behavior Management']
     ],
     latestTitle: '最近的文章',
     allPosts: '查看所有文章 →',
@@ -168,9 +168,9 @@ const copy = {
     featuredTitle: 'Selected publications',
     allPublications: 'View all publications →',
     featuredPublications: [
-      ['Accepted', 'Effects of slow movement and tonic force generation on working memory and cognitive flexibility in older adults: A randomized controlled study', 'Sports & Exercise Research · Accepted December 10, 2026'],
       ['2026', 'Effects of volume-matched acute resistance exercise at different intensities on high-order and core executive functions in older adults', 'Acta Psychologica'],
-      ['2025', 'Comparing traditional and blood flow restriction resistance exercise on planning-related executive function', 'Journal of Sports Performance']
+      ['2025', 'Comparing traditional and blood flow restriction resistance exercise on planning-related executive function', 'Journal of Sports Performance'],
+      ['2024', 'The combined impact of physical activity and sedentary behavior on executive functions in older adults', 'Psychology Research and Behavior Management']
     ],
     latestTitle: 'Latest writing',
     allPosts: 'See all writing →',

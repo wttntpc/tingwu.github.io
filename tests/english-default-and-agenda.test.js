@@ -58,12 +58,20 @@ test('home presents a clear research-first path before projects and latest posts
   assert.match(app, /heroTagline/);
 });
 
-test('publications are grouped by theme with first-author and language badges, no unpublished work added', () => {
+test('journal articles use one ungrouped list with first-author and language badges', () => {
   for (const file of ['publications.md', 'publications.en.md']) {
     const text = fs.readFileSync(path.join(root, 'posts', file), 'utf8');
-    assert.equal((text.match(/<li>/g) || []).length - (text.match(/<li><strong>20/g) || []).length >= 0, true);
+    const journalBlock = text.slice(text.indexOf('## '), text.indexOf('## ', text.indexOf('## ') + 3));
+    const firstEntry = journalBlock.match(/<li>([\s\S]*?)<\/li>/)?.[1] || '';
+    assert.equal((journalBlock.match(/<li>/g) || []).length, 10);
     assert.equal((text.match(/class="pub-badge pub-badge-first"/g) || []).length, 2);
-    assert.equal((text.match(/<ol class="publication-list">/g) || []).length, 4);
+    assert.equal((text.match(/<ol class="publication-list">/g) || []).length, 1);
+    assert.doesNotMatch(journalBlock, /^### /m);
+    assert.match(firstEntry, /Acta Psychologica/);
+    assert.ok(
+      journalBlock.indexOf('Effects of slow movement and tonic force generation') > journalBlock.indexOf('Psychology Research and Behavior Management'),
+      'accepted, unpublished article should appear after formally published articles'
+    );
     assert.doesNotMatch(text, /under review|in preparation|審查中|準備中/i);
   }
 });
