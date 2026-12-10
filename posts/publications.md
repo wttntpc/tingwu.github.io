@@ -1,12 +1,13 @@
 <p class="publication-note">依年份由新至舊排列；有公開全文或正式來源的論文可直接點擊標題。最新引用狀態請參考 <a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Google Scholar</a>。</p>
 
-<p class="publication-summary">期刊論文 9 篇（第一作者 2 篇）· 研討會發表 14 筆 · 最佳發表獎 3 項。</p>
+<p class="publication-summary">期刊論文 10 篇（第一作者 2 篇）· 研討會發表 14 筆 · 最佳發表獎 3 項。</p>
 
 ## 期刊論文 Journal Articles
 
 ### 運動與執行功能
 
 <ol class="publication-list">
+  <li>王上杰、<strong>吳亭葶</strong>、董思妤、粘瑞狄、謝文偉、陳豐慈（已接受）。低強度慢速等張阻力健身運動對高齡者工作記憶與認知彈性之影響：隨機對照試驗研究 [Effects of slow movement and tonic force generation on working memory and cognitive flexibility in older adults: A randomized controlled study]。<em>大專體育學刊</em>。（2026 年 12 月 10 日收到接受通知；尚未正式出版，無卷期、頁碼與 DOI。） <span class="pub-badge">已接受</span><span class="pub-badge">中文</span></li>
   <li><strong>Wu, T. T.</strong>, Chang, Y. K., Yao, Z. F., Ren, F. F., Wang, S. C., &amp; Chen, F. T. (2026). Effects of volume-matched acute resistance exercise at different intensities on high-order and core executive functions in older adults. <em>Acta Psychologica, 269</em>, 107484. <a href="https://doi.org/10.1016/j.actpsy.2026.107484" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.actpsy.2026.107484</a> <span class="pub-badge pub-badge-first">第一作者</span><span class="pub-badge">英文</span></li>
   <li><strong>吳亭葶</strong>、洪辰歆、王上杰、謝漱石、陳豐慈（2025）。比較傳統式與血流限制阻力健身運動對計畫相關執行功能之影響。<em>運動表現期刊，12</em>(2)，329–348。 <a href="https://doi.org/10.53106/240996512025091202005" target="_blank" rel="noopener noreferrer">https://doi.org/10.53106/240996512025091202005</a> <span class="pub-badge pub-badge-first">第一作者</span><span class="pub-badge">中文</span></li>
   <li>王上杰、<strong>吳亭葶</strong>、林宥芊、郭育瑄、陳豐慈（2025）。急性有氧健身運動對高齡者計畫相關執行功能之影響：身體活動量及靜態行為之調節角色。<em>臺灣運動心理學報，25</em>(1)，67–90。 <a href="https://doi.org/10.6497/BSEPT.202503_25(1).0004" target="_blank" rel="noopener noreferrer">https://doi.org/10.6497/BSEPT.202503_25(1).0004</a> <span class="pub-badge">中文</span></li>

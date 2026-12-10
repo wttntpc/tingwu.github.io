@@ -53,6 +53,21 @@ test('the publication counts shown on the Research page match the publications p
   }
 });
 
+test('the December 10, 2026 accepted article appears in both publication languages and on the homepage', () => {
+  const zh = fs.readFileSync(path.join(root, 'posts', 'publications.md'), 'utf8');
+  const en = fs.readFileSync(path.join(root, 'posts', 'publications.en.md'), 'utf8');
+  const englishTitle = 'Effects of slow movement and tonic force generation on working memory and cognitive flexibility in older adults: A randomized controlled study';
+
+  for (const text of [zh, en]) {
+    assert.match(text, /王上杰、<strong>吳亭葶<\/strong>、董思妤、粘瑞狄、謝文偉、陳豐慈/);
+    assert.ok(text.includes(englishTitle));
+  }
+  assert.match(zh, /2026 年 12 月 10 日收到接受通知/);
+  assert.match(en, /Acceptance notice received December 10, 2026/);
+  assert.ok(app.includes(englishTitle));
+  assert.match(app, /大專體育學刊 · 2026-12-10 收到接受通知/);
+});
+
 test('English Research page copy has no Chinese characters', () => {
   assert.doesNotMatch(JSON.stringify(page.en), CJK);
 });

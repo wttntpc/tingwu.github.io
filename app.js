@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261202-03';
+const SITE_VERSION = '20261210-01';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -73,9 +73,9 @@ const copy = {
     featuredTitle: '精選論文',
     allPublications: '查看完整學術發表 →',
     featuredPublications: [
+      ['已接受', '低強度慢速等張阻力健身運動對高齡者工作記憶與認知彈性之影響：隨機對照試驗研究', '大專體育學刊 · 2026-12-10 收到接受通知'],
       ['2026', 'Effects of volume-matched acute resistance exercise at different intensities on high-order and core executive functions in older adults', 'Acta Psychologica'],
-      ['2025', '比較傳統式與血流限制阻力健身運動對計畫相關執行功能之影響', '運動表現期刊'],
-      ['2024', 'The combined impact of physical activity and sedentary behavior on executive functions in older adults', 'Psychology Research and Behavior Management']
+      ['2025', '比較傳統式與血流限制阻力健身運動對計畫相關執行功能之影響', '運動表現期刊']
     ],
     latestTitle: '最近的文章',
     allPosts: '查看所有文章 →',
@@ -168,9 +168,9 @@ const copy = {
     featuredTitle: 'Selected publications',
     allPublications: 'View all publications →',
     featuredPublications: [
+      ['Accepted', 'Effects of slow movement and tonic force generation on working memory and cognitive flexibility in older adults: A randomized controlled study', 'Sports & Exercise Research · Accepted December 10, 2026'],
       ['2026', 'Effects of volume-matched acute resistance exercise at different intensities on high-order and core executive functions in older adults', 'Acta Psychologica'],
-      ['2025', 'Comparing traditional and blood flow restriction resistance exercise on planning-related executive function', 'Journal of Sports Performance'],
-      ['2024', 'The combined impact of physical activity and sedentary behavior on executive functions in older adults', 'Psychology Research and Behavior Management']
+      ['2025', 'Comparing traditional and blood flow restriction resistance exercise on planning-related executive function', 'Journal of Sports Performance']
     ],
     latestTitle: 'Latest writing',
     allPosts: 'See all writing →',
@@ -683,7 +683,7 @@ const researchPageContent = {
     eyebrow: 'Research',
     title: '研究',
     lead: '這裡整理我的研究興趣、已發表的成果，以及能讓你親手體驗相關研究方法的互動示範。',
-    pubLabel: '學術發表', pubSummary: '期刊論文 9 篇（第一作者 2 篇）· 研討會發表 14 場 · 最佳發表獎 3 項', pubLink: '查看完整發表列表 →',
+    pubLabel: '學術發表', pubSummary: '期刊論文 10 篇（第一作者 2 篇）· 研討會發表 14 場 · 最佳發表獎 3 項', pubLink: '查看完整發表列表 →',
     demoLabel: '親手試試研究方法', demoLead: '這些互動示範改編自文獻中的經典作業與方法概念，資料只留在你的瀏覽器，不是研究作業，也不做任何評估。',
     demos: [
       ['posner', '注意力：Posner 空間提示作業', '提示是否有效，會如何改變你的反應時間？'],
@@ -701,7 +701,7 @@ const researchPageContent = {
     eyebrow: 'Research',
     title: 'Research',
     lead: 'My research interests, published work, and interactive demonstrations that let you try the methods yourself.',
-    pubLabel: 'Publications', pubSummary: '9 journal articles (2 as first author) · 14 conference presentations · 3 best-presentation awards', pubLink: 'See the full publication list →',
+    pubLabel: 'Publications', pubSummary: '10 journal articles (2 as first author) · 14 conference presentations · 3 best-presentation awards', pubLink: 'See the full publication list →',
     demoLabel: 'Try the methods yourself', demoLead: 'These demonstrations adapt classic tasks and methodological ideas from the literature. Data stay in your browser; they are not research tasks and make no assessment of you.',
     demos: [
       ['posner', 'Attention: Posner spatial cueing task', 'How does a valid or invalid cue change your reaction time?'],
