@@ -3,7 +3,7 @@
 
 In everyday life, "stopping" often arrives suddenly: the car ahead brakes without warning, or you realize halfway through a sentence that you should not say it. Cognitive science asks: **once an action is already being prepared, can it still be cancelled, and how long does cancelling it take?** The stop-signal task was developed to answer exactly this.
 
-Further reading: the [interactive lab](#/lab/stop-signal).
+Further reading: the [interactive lab](#/lab).
 
 ## "Stopping" is not the same as "not doing"
 

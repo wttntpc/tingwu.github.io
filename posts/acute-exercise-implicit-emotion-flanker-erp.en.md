@@ -7,7 +7,7 @@ Some negative scenes flash by so fast you cannot say what you saw, yet they may 
 
 ## First, meet the task
 
-The flanker task asks you to judge the direction of the arrow in the middle of the screen while the arrows beside it are distractors. What is special here is that **before every judgment, a picture flashed for only 20 milliseconds** (faster than a blink), either neutral or negative, and participants did not know what they had seen. This is a different design from the [interactive lab](#/lab/emotion-flanker), where visible facial expressions serve as the neighboring stimuli.
+The flanker task asks you to judge the direction of the arrow in the middle of the screen while the arrows beside it are distractors. What is special here is that **before every judgment, a picture flashed for only 20 milliseconds** (faster than a blink), either neutral or negative, and participants did not know what they had seen. This differs from the tasks currently available in the [interactive lab](#/lab).
 
 ## How the study was done
 
@@ -89,7 +89,7 @@ The authors conclude that subliminal negative cues draw more attentional resourc
 
 ## Link to this site's research topics
 
-This study uses the **flanker task** for a question about emotion and exercise. It resembles the site's [emotional-face flanker task](#/lab/emotion-flanker) in that both use a flanker task to measure the ability to ignore interference, but the stimuli and measures differ: this study used **arrow** flankers with **subliminal IAPS picture priming** and ERPs, whereas this site uses **visible facial expressions** with behavioral measures, so the two cannot be compared directly. For the original flanker design and its emotional-face version, see Eriksen and Eriksen (1974) and Fenske and Eastwood (2003).
+This study uses the **flanker task** for a question about emotion and exercise: **arrow** flankers are combined with **subliminal IAPS picture priming** and ERPs to measure behavioral and brain responses while ignoring interference. The site's previous emotional-face flanker interaction has been removed so readers do not directly compare procedures with different stimuli and measures. To try a different way of ignoring interference, visit the [Emotional Conflict Task (ECT)](#/lab/emotional-conflict). For the original flanker design and its emotional-face version, see Eriksen and Eriksen (1974) and Fenske and Eastwood (2003).
 
 ## References (APA 7th)
 

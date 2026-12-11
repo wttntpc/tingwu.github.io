@@ -57,7 +57,7 @@ Within what the paper supports, three points stand on firmer ground:
 2. **Try to avoid early decisions that "close doors."** The snares in the study (starting to smoke early, not finishing basic schooling, unplanned parenthood) were one of the important routes by which self-control affected long-term outcomes.
 3. **Make good choices the default.** In discussing policy, the authors point out that automatic-enrollment schemes (for example automatic payroll savings) may help people with lower self-control most. Applying that to yourself, for example automatic savings transfers, is my reading; the paper did not test individual-level practices.
 
-Further reading: [Emotion doesn't just "appear"](#/post/emotion-popular-science-primer) is about how emotions are regulated; the [background on the stop-signal task](#/post/emotional-selective-stop-signal-task) introduces how researchers measure the ability to "brake" in a laboratory, a different kind of measurement from the ratings used in this study; to try it yourself, visit the [interactive lab](#/lab/stop-signal).
+Further reading: [Emotion doesn't just "appear"](#/post/emotion-popular-science-primer) is about how emotions are regulated; the [background on the stop-signal task](#/post/emotional-selective-stop-signal-task) introduces how researchers measure the ability to "brake" in a laboratory, a different kind of measurement from the ratings used in this study; to try other cognitive tasks, visit the [interactive lab](#/lab).
 
 <!-- PROFESSIONAL -->
 # A Gradient of Childhood Self-Control and Adult Health, Wealth, and Public Safety: A Guide to Moffitt et al. (2011)
