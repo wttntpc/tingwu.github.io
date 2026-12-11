@@ -148,16 +148,6 @@
     "descriptionEn": "A two-person, three-device pilot used to walk through shared time windows, R-peak detection, BBI/RRI quality control, HRV indices, sensitivity analysis, and the limits of repeated-measures agreement."
   },
   {
-    "id": "vibe-coding-cybersecurity-basics",
-    "title": "從 What'Sub 事件看 Vibe Coding 的資安第一課：功能會動，不代表可以上線",
-    "date": "2026-09-04",
-    "category": "ai-tools",
-    "tags": ["Vibe Coding", "資訊安全", "AI 寫程式", "WhatSub", "AI 工具與工作流", "軟體工程"],
-    "description": "解析 Gary Chen 的非技術人員資安教學影片：從 What'Sub 爆紅引發的資安風波出發，盤點 AI 輔助開發（Vibe Coding）上線前必須回答的 5 個核心問題，並提供非工程背景也能落實的「四步驟安全修補法」。",
-    "titleEn": "A First Security Lesson from the What'Sub Incident: Working Code Is Not Ready for Production",
-    "descriptionEn": "Based on a security tutorial for non-engineers: five questions to answer before shipping AI-assisted (vibe-coded) software, plus a practical four-step hardening routine that does not require an engineering background."
-  },
-  {
     "id": "garmin-ecg-validation-study-design",
     "title": "Garmin 可以取代 ECG 嗎？從公開證據到兩人三設備先導實驗",
     "date": "2026-09-03",
@@ -442,16 +432,6 @@
     "description": "整理身體活動、認知功能、情緒調節與神經可塑性之間的重要連結。",
     "titleEn": "How Does Physical Activity Affect Brain Health?",
     "descriptionEn": "An overview of key links among physical activity, cognitive function, emotion regulation, and neuroplasticity."
-  },
-  {
-    "id": "first-ai-code",
-    "title": "第一次的 AI Code 分享",
-    "date": "2026-08-01",
-    "category": "ai-tools",
-    "tags": ["AI", "Python", "研究工作流"],
-    "description": "分享我如何將 AI 導入資料分析、程式除錯與網站開發的日常工作流程。",
-    "titleEn": "My First Experience with AI Code",
-    "descriptionEn": "How I bring AI into everyday data analysis, debugging, and website development."
   },
   {
     "id": "python-statistics-pipeline",
