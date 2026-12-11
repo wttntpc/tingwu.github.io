@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e8" />
+    <meta name="description" content="從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。" />
+    <base href="../../" />
+    <link rel="canonical" href="https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-06/" />
+    <meta property="og:title" content="貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論" />
+    <meta property="og:description" content="從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-06/" />
+    <meta property="og:image" content="https://wttntpc.github.io/tingwu.github.io/og/bayesian-causal-inference-week-06.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論" />
+    <meta name="twitter:description" content="從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。" />
+    <meta name="twitter:image" content="https://wttntpc.github.io/tingwu.github.io/og/bayesian-causal-inference-week-06.png" />
+    <title>貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論 | Ting-Ting Wu 吳亭葶</title>
+    <link rel="alternate" type="application/rss+xml" title="Ting-Ting Wu 吳亭葶" href="feed.xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261211-03" />
+    <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
+    <script src="conflict-task.js?v=20261211-03" defer></script>
+    <script src="posner-task.js?v=20261211-03" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261211-03" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261211-03" defer></script>
+    <script src="face-images.js?v=20261211-03" defer></script>
+    <script src="face-judgment-task.js?v=20261211-03" defer></script>
+    <script src="lab-games-ui.js?v=20261211-03" defer></script>
+    <script src="emotional-conflict-task.js?v=20261211-03" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261211-03" defer></script>
+    <script src="hhsa-intuition.js?v=20261211-03" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261211-03" defer></script>
+    <script src="ecg-progress.js?v=20261211-03" defer></script>
+    <script src="face-squish.js?v=20261211-03" defer></script>
+    <script src="face-squish-ui.js?v=20261211-03" defer></script>
+    <script src="interactive-lab.js?v=20261211-03" defer></script>
+    <script src="app.js?v=20261211-03" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
+    <script type="module" async>
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+      window.__mermaid = mermaid;
+      window.dispatchEvent(new Event('mermaidready'));
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "吳亭葶",
+        "alternateName": "Ting-Ting Wu",
+        "jobTitle": "Ph.D. Student in Cognitive Neuroscience",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Central University"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "National Tsing Hua University" },
+          { "@type": "CollegeOrUniversity", "name": "China Medical University" }
+        ],
+        "url": "https://wttntpc.github.io/tingwu.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0003-2432-9812",
+          "https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&hl=zh-TW"
+        ],
+        "knowsAbout": ["Kinesiology", "Cognitive Neuroscience", "Emotion", "Healthy Aging", "Exercise Prescription", "EEG", "Heart Rate Variability", "Athletic Training"]
+      }
+    </script>
+      <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta property="article:published_time" content="2026-10-20" />
+    <meta property="article:author" content="Ting-Ting Wu 吳亭葶" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論","description":"從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。","datePublished":"2026-10-20","inLanguage":"zh-Hant","url":"https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-06/","mainEntityOfPage":"https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-06/","image":"https://wttntpc.github.io/tingwu.github.io/og/bayesian-causal-inference-week-06.png","author":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶","url":"https://wttntpc.github.io/tingwu.github.io/"},"publisher":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶"},"keywords":"因果推論, Combined FRT, 多重檢定, Monte Carlo, 隨機化推論, 學習筆記"}</script>
+    <script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+'#/post/bayesian-causal-inference-week-06');}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to main content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#/" aria-label="Back to home">
+          <span class="brand-mark">TW</span>
+          <span class="brand-name">Ting-Ting Wu</span>
+        </a>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese" title="Switch to Chinese"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lang-label">中文</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+        </button>
+        <div class="nav-panel" id="nav-panel">
+          <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"></ul></nav>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">數據分析 · 2026-10-20</div><h1>貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論</h1><p>從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。</p><div class="tag-list"><span>因果推論</span><span>Combined FRT</span><span>多重檢定</span><span>Monte Carlo</span><span>隨機化推論</span><span>學習筆記</span></div></header>
+    <div class="article-version markdown-body" data-version-content="simple"><blockquote>
+<p><strong>每週課程紀錄｜2026/10/20</strong>
+這週延續 Fisher 隨機化檢定：不同統計量會看到不同型態的效果，但不能看完資料後只挑最小的 p 值。當合法分派多到無法全部列舉時，則可以用 Monte Carlo 抽樣近似。</p>
+</blockquote>
+<p><a href="#/learning/statistics">回到統計學習地圖</a> · <a href="#/post/bayesian-causal-inference-week-05">上一篇：估計目標與隨機化設計</a></p>
+<h2>先選問題，才選統計量</h2>
+<p>同一個「兩組是否不同」其實可能包含不同問題：</p>
+<ul>
+<li><strong>平均數差</strong>適合捕捉整體位置的移動。</li>
+<li><strong>排名型統計量</strong>較不容易被單一極端值牽動，但也會壓縮極端反應的大小。</li>
+<li><strong>Kolmogorov–Smirnov（KS）統計量</strong>比較兩組經驗分布，能看見平均數沒變、但分散程度或形狀改變的情況。</li>
+</ul>
+<p>作業中的三個小例子很有幫助：</p>
+<ol>
+<li>對照組 <code>(0, 1, 2, 3)</code>、處置組 <code>(2, 3, 4, 5)</code>：每個人都向上移，平均數差很直觀。</li>
+<li>對照組 <code>(0, 0, 0, 0)</code>、處置組 <code>(0, 0, 0, 8)</code>：差異集中在一位極端反應者；排名轉換可能反而淡化這個訊號。</li>
+<li>對照組 <code>(-1, -1, 1, 1)</code>、處置組 <code>(-3, -3, 3, 3)</code>：兩組平均都是 0，但分布寬度不同；只看平均數會完全看不到。</li>
+</ol>
+<p>所以，沒有一把尺在所有情境都最好。關鍵不是事後尋找「最顯著的尺」，而是先說清楚科學問題想偵測哪一種差異。</p>
+<h2>為什麼不能挑最小的 p 值？</h2>
+<p>假設同一份資料用四種統計量得到 <code>0.041、0.033、0.064、0.018</code>。如果只報告最小的 <code>0.018</code>，看似得到顯著結果，實際上卻把「試四次再挑一次」藏起來了。</p>
+<p>若四個檢定彼此獨立、每個都用 <code>α = .05</code>，至少一次誤拒真虛無假設的機率是：</p>
+<div class="article-equation">1 − (1 − 0.05)⁴ ≈ 0.185</div><p>也就是大約 18.5%，而不是原本以為的 5%。這只是「彼此獨立」時的示意；真實統計量往往相關，不能把 18.5% 當成所有研究的固定答案。但核心警告不變：<strong>若選擇規則使用了資料，虛無分布也必須包含同一套選擇規則。</strong></p>
+<h2>三種比較誠實的做法</h2>
+<h3>1. 收資料前指定主要統計量</h3>
+<p>最清楚的做法，是在研究計畫或預先註冊中先寫明主要結果、主要統計量與方向。其他分析可以保留為次要或探索性結果，但不能在看完資料後互換身分。</p>
+<h3>2. Combined Fisher randomization test</h3>
+<p>先對每一個合法分派都重算所有統計量的 p 值，再把最小 p 值定義成新的組合統計量：</p>
+<div class="article-equation">S(z) = min{p₁(z), p₂(z), …, pₖ(z)}</div><p>真正的 combined p 值，是比較所有合法分派中有多少個 <code>S(z)</code> 小於等於觀察到的 <code>Sobs</code>。也就是把「挑最小值」這個動作本身放進隨機化分布，而不是假裝只做了一次檢定。</p>
+<p>這個方法仍需要足以補回所有潛在結果的 <strong>sharp null</strong>。若只有「平均效果為 0」的 weak null，無法唯一還原 Science Table，就不能直接套用同一個 FRT。</p>
+<h3>3. Bonferroni 校正</h3>
+<p>若共有 <code>K</code> 個檢定，把每一個檢定門檻改成 <code>α/K</code>。它不要求各檢定互相獨立，也不需要 sharp null；代價是通常比較保守，尤其當統計量高度相關時，可能犧牲檢定力。</p>
+<h2>排法太多時，用 Monte Carlo 近似</h2>
+<p>小型研究可以列舉全部合法分派；樣本數稍大後，排列數會快速爆增。這時可以從合法分派空間中<strong>取後放回</strong>抽出 <code>R</code> 個分派，判斷每次是否比觀察結果更極端：</p>
+<div class="article-equation">p̂MC = (1/R) Σᵣ Iᵣ</div><p>其中 <code>Iᵣ</code> 只有 0 或 1。這個估計量對精確 p 值是無偏的，而且：</p>
+<div class="article-equation">Var(p̂MC) = p(1−p)/R ≤ 1/(4R)</div><p>因此 Monte Carlo 標準差最多為 <code>1/(2√R)</code>。例如 <code>R = 10,000</code> 時，上界是 <code>0.005</code>。抽樣越多，數值越穩定；但它仍是近似，報告時應寫出抽樣次數、抽樣規則與隨機種子。</p>
+<h2>「合法分派」由實驗設計決定</h2>
+<p>FRT 不是把所有人的標籤任意打亂。重排方式必須重現原本的 assignment mechanism：</p>
+<ul>
+<li><strong>完全隨機化（CRE）</strong>：固定處置組人數，只在符合人數限制的向量間重排。</li>
+<li><strong>Bernoulli 隨機化</strong>：每個人依指定機率獨立分派；處置總人數不固定，不同向量也可能不是等機率。</li>
+<li><strong>區組隨機化</strong>：先依基線特徵分區，再於各區內分派；分析時只能在區內洗牌，不能跨區交換。</li>
+</ul>
+<p>例如 8 人依病情分成低、高兩區，每區各 4 人、固定 2 人處置與 2 人對照。若忽略區組，CRE 會有 <code>C(8,4)=70</code> 種分派；尊重區組後只有 <code>C(4,2)×C(4,2)=36</code> 種。用 70 種去分析一個只允許 36 種的實驗，就是在回答另一個沒有真正做過的研究。</p>
+<h2>作者延伸：運動、HRV 與 EEG 怎麼用？</h2>
+<blockquote>
+<p><strong>以下是我的研究延伸，不是課堂原例。</strong></p>
+</blockquote>
+<p>假設我要研究高強度間歇運動對 RMSSD 與 EEG alpha 功率的影響，而且已知基線心肺適能會強烈影響結果。我可以先依高、低心肺適能分區，再於區內把受試者隨機分到運動組或靜坐組。</p>
+<p>分析時有三個提醒：</p>
+<ol>
+<li>FRT 只能在各心肺適能區內重新分派標籤。</li>
+<li>不能把 RMSSD、alpha 功率、反應時間等指標都算完後，只報最小 p 值。</li>
+<li>若事前確實想同時捕捉平均位移、極端反應與整體分布差異，可預先定義 Combined FRT；若合法分派太多，再以 Monte Carlo 抽樣近似。</li>
+</ol>
+<p>這個例子也提醒我：多指標不是問題，<strong>沒有預先定義每個指標的角色與選擇規則</strong>才是問題。</p>
+<h2>本週帶走的重點</h2>
+<ol>
+<li>統計量要對應科學問題，沒有永遠最有力的單一統計量。</li>
+<li>看完資料再挑最小 p 值，會讓型一錯誤超出原先設定。</li>
+<li>Combined FRT 把選擇規則納入虛無分布；Bonferroni 則用較保守的門檻控制多重性。</li>
+<li>Monte Carlo FRT 是對精確隨機化 p 值的近似，必須報告抽樣設定。</li>
+<li>所有重排都要忠於原始指派機制；區組只能區內洗牌，不等機率設計也不能假裝等機率。</li>
+</ol>
+<h2>課程來源與延伸閱讀</h2>
+<ul>
+<li>Chang, M.-C. (2026, October 20). <em>Choosing test statistics, randomization designs, and Monte Carlo Fisher randomization tests</em> [Course lecture and recordings]. National Central University.</li>
+<li>Chang, M.-C. (2026). <em>Beyond complete randomization</em> [Course slides]. National Central University.</li>
+<li>Chang, M.-C. (2026). <em>Choosing test statistics</em> [Course homework]. National Central University.</li>
+<li>Chang, M.-C. (2026). <em>More randomizations</em> [Course homework]. National Central University.</li>
+<li>Ding, P. (2024). <em>A first course in causal inference</em>. Chapman and Hall/CRC. <a href="https://arxiv.org/abs/2305.18793">Author manuscript</a></li>
+</ul>
+<blockquote>
+<p>本文依 10 月 20 日三段課堂錄音、講義與作業整理，不是逐字稿。私人錄音與完整教材不公開；課堂已講內容、作業補充與作者延伸已分開標示。</p>
+</blockquote>
+</div>
+    <div class="article-version markdown-body" data-version-content="professional"><p><a href="#/learning/statistics">回到統計學習地圖</a> · <a href="#/post/bayesian-causal-inference-week-05">上一篇</a></p>
+<h2>1. Test statistic 是科學問題的一部分</h2>
+<p>令 <code>T₁,…,Tₖ</code> 分別對 location shift、rank shift 或 empirical distribution difference 敏感。每一個 <code>Tⱼ</code> 即使在單獨使用時都有有效的 randomization p value，事後採用 <code>minⱼ pⱼ</code> 而仍以 <code>α</code> 為門檻，並不自動控制 family-wise error rate（FWER）。</p>
+<p>在 <code>K</code> 個檢定彼此獨立的簡化情形：</p>
+<div class="article-equation">FWER = P(minⱼ pⱼ ≤ α) = 1 − (1 − α)ᴷ</div><p>當 <code>K=4, α=.05</code> 時約為 <code>.185</code>。這不是相關檢定的一般精確式，而是說明 data-dependent selection 為何必須進入校正程序。</p>
+<h2>2. Combined Fisher randomization test</h2>
+<p>令 <code>Ω</code> 為原設計允許的 assignment space。對每個 <code>z∈Ω</code>，在 sharp null 下補齊 Science Table，計算所有候選統計量的 randomization p values，並定義：</p>
+<div class="article-equation">S(z) = min₁≤ⱼ≤K pⱼ(z)</div><p>若觀察指派為 <code>Zobs</code>，則 <code>Sobs=S(Zobs)</code>，combined p value 為：</p>
+<div class="article-equation">pcombined = PZ′{S(Z′) ≤ Sobs | H₀ᶠ}</div><p>因為越小的 <code>S</code> 越反對虛無假設，不等號方向是「小於等於」。關鍵不是只重排原始結果一次，而是對每一個合法 <code>Z′</code> 重現相同的多統計量選擇規則。</p>
+<p>Combined FRT 的限制來自可填補性：若 <code>H₀ᶠ: Yᵢ(1)=Yᵢ(0), ∀i</code>，所有缺失潛在結果可被唯一補回；若只有 weak null <code>H₀ᴺ: τ=0</code>，不同個體效果可以正負抵銷，Science Table 無法唯一還原，不能直接使用上述 exact FRT。</p>
+<h2>3. Bonferroni：假設較少、通常較保守</h2>
+<p>Bonferroni 規則以 <code>α/K</code> 作為個別門檻：</p>
+<div class="article-equation">P(minⱼ pⱼ ≤ α/K) ≤ Σⱼ P(pⱼ ≤ α/K) ≤ α</div><p>這是 union bound，不要求各檢定獨立，也不要求 sharp null 或完整 Science Table。代價是當各統計量高度相關時，界線可能鬆而使檢定較保守。課堂曾提到 Holm，但當時並未完整講解；因此本篇不把 Holm 的程序寫成 10 月 20 日已完成的課堂結論。</p>
+<h2>4. Monte Carlo approximation to the FRT</h2>
+<p>若 <code>|Ω|=M</code> 太大而無法窮舉，可依真正的 <code>P(Z=z)</code> 從 <code>Ω</code> 取後放回抽樣 <code>R</code> 次。定義：</p>
+<div class="article-equation">Iᵣ = 𝟙{T(Zᵣ,Y) ≥ Tobs}；p̂MC = R⁻¹ΣᵣIᵣ</div><p>在獨立抽樣下：</p>
+<div class="article-equation">E(p̂MC)=p；Var(p̂MC)=p(1−p)/R≤1/(4R)</div><p>故其 Monte Carlo standard error 上界為 <code>1/(2√R)</code>。這個誤差是計算近似帶來的額外不確定性，不等於原研究的 sampling uncertainty。實作時應記錄 <code>R</code>、隨機種子、tail definition、是否納入觀察指派，以及如何生成符合設計的 <code>Zᵣ</code>；不能從錯誤的分派空間抽很多次，再以大 <code>R</code> 補救。</p>
+<h2>5. 一般 assignment mechanism 下的 FRT</h2>
+<p>一般設計型 p 值可寫成：</p>
+<div class="article-equation">pFRT = Σz∈Ω P(Z=z) 𝟙{T(z,Y) ≥ Tobs}</div><p>因此「合法向量有哪些」與「各向量機率多少」同樣重要。</p>
+<h3>Completely randomized experiment</h3>
+<p>CRE 固定 <code>ΣᵢZᵢ=n₁</code>，所有符合限制的向量通常等機率。FRT 只能在這個固定處置人數的集合中重排。</p>
+<h3>Bernoulli randomization</h3>
+<p>若 <code>Zᵢ independently ~ Bernoulli(eᵢ)</code>：</p>
+<div class="article-equation">P(Z=z)=Πᵢ eᵢᶻⁱ(1−eᵢ)¹⁻ᶻⁱ</div><p>此時 <code>N₁</code> 本身隨機，甚至可能出現全處置或全對照。不同 <code>eᵢ</code> 使向量不等機率；FRT 必須依設計機率加權。作業補充的 Horvitz–Thompson estimator 為：</p>
+<div class="article-equation">τ̂HT=n⁻¹Σᵢ[ZᵢYᵢobs/eᵢ−(1−Zᵢ)Yᵢobs/(1−eᵢ)]</div><p>HT 的正式名稱與完整推導來自作業補充；課堂錄音只說明需要依 <code>eᵢ</code> 調整，不能把完整推導誤寫成當日口頭授課內容。</p>
+<h3>Blocked／stratified randomization</h3>
+<p>將樣本分成 <code>B</code> 個互不重疊區組，各區固定 <code>n₁b</code> 與 <code>n₀b</code>，則：</p>
+<div class="article-equation">Ω={z: Σᵢ∈b zᵢ=n₁b, b=1,…,B}</div><p>在常見的區內等機率設計下：</p>
+<div class="article-equation">P(Z=z)=Πb C(nb,n₁b)⁻¹</div><p>分析時只能在區內重排。講義另補充 rerandomization 與 matched-pairs designs；兩者同樣只能在原設計接受的受限集合中抽樣，但這些不是 10 月 20 日錄音的主要教學內容。</p>
+<h2>6. 課堂、講義與作業的界線</h2>
+<table>
+<thead>
+<tr>
+<th>來源層級</th>
+<th>本篇採用內容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10/20 課堂錄音</td>
+<td>多統計量的偵測差異、事後挑最小 p 值、Combined FRT、Bonferroni、Bernoulli／blocking 直覺、Monte Carlo FRT 與 sharp／weak null 的界線</td>
+</tr>
+<tr>
+<td>作業補充</td>
+<td>三組玩具資料、四個 p 值範例、HT 名稱與公式、一般設計機率加權式</td>
+</tr>
+<tr>
+<td>Beyond CRE 講義</td>
+<td>stratified randomization 的正式設計表示，以及 rerandomization、matched pairs 等延伸定位</td>
+</tr>
+<tr>
+<td>作者延伸</td>
+<td>運動、HRV 與 EEG 的 blocked experiment 例子</td>
+</tr>
+</tbody></table>
+<p>這個區分很重要：私人錄音可以協助還原課堂脈絡，但公開文章不應把補充教材或作者自行設計的情境寫成教師當天說過的話。</p>
+<h2>7. 實作前的查核清單</h2>
+<ol>
+<li>主要 estimand、outcome 與 test statistic 是否在看資料前定義？</li>
+<li>若有多個統計量，selection rule 是否一起進入虛無參考分布，或已採適當 multiplicity correction？</li>
+<li>研究的 null 是否足以填補 Science Table？若不是，是否誤用了 FRT？</li>
+<li>Monte Carlo 抽樣是否來自真實 assignment mechanism？</li>
+<li>Blocking、配對、固定處置人數與不等分派機率是否保留？</li>
+<li>是否報告 <code>R</code>、seed、tail rule 與 Monte Carlo error？</li>
+<li>是否將課堂內容、作業補充與作者延伸清楚區分？</li>
+</ol>
+<h2>8. 與 Bayesian causal inference 的銜接</h2>
+<p>本週仍以 design-based randomization inference 為主，而非 posterior computation。它先建立一個更基本的原則：資料分析規則必須包含研究者實際做過的選擇，而且 likelihood 或 posterior model 不能自動修復錯誤的 assignment space、事後挑選或未揭露的 multiplicity。後續進入 Bayesian causal model 時，仍須把 estimand、設計限制與模型選擇規則說清楚。</p>
+<h2>課程來源與延伸閱讀</h2>
+<ul>
+<li>Chang, M.-C. (2026, October 20). <em>Choosing test statistics, randomization designs, and Monte Carlo Fisher randomization tests</em> [Course lecture and recordings]. National Central University.</li>
+<li>Chang, M.-C. (2026). <em>Beyond complete randomization</em> [Course slides]. National Central University.</li>
+<li>Chang, M.-C. (2026). <em>Choosing test statistics</em> [Course homework]. National Central University.</li>
+<li>Chang, M.-C. (2026). <em>More randomizations</em> [Course homework]. National Central University.</li>
+<li>Ding, P. (2024). <em>A first course in causal inference</em>. Chapman and Hall/CRC. <a href="https://arxiv.org/abs/2305.18793">Author manuscript</a></li>
+</ul>
+<blockquote>
+<p><strong>範圍聲明：</strong>本文是個人課程學習紀錄，依 NotebookLM 中指定的 10 月 20 日錄音、講義與作業重新組織，不是逐字稿或正式課程教材。公式須配合原研究的 sharp null、assignment mechanism 與 estimand 使用。</p>
+</blockquote>
+</div></article>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p class="footer-name">Ting-Ting Wu</p>
+        <p id="footer-tagline">Exploring how physical activity shapes the mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:tingwu.new@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+        <a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+        <a id="footer-disclaimer-link" href="#/disclaimer">Website statement</a>
+      </div>
+      <p id="footer-disclaimer-note" class="footer-disclaimer">This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.</p>
+      <p class="copyright">© <span id="year"></span> Ting-Ting Wu</p>
+    </footer>
+    <button id="top-link" class="top-link" type="button" aria-label="Back to top">↑</button>
+  </body>
+</html>

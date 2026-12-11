@@ -27,6 +27,8 @@ test('statistics map lists each source-supported weekly note in chronological or
   assert.match(app, /二元結果、潛在結果與因果圖/);
   assert.match(app, /2026\/10\/13/);
   assert.match(app, /2026\/10\/16/);
+  assert.match(app, /2026\/10\/20/);
+  assert.match(app, /Combined FRT/);
 });
 
 test('each source-supported class week has a discoverable article', () => {
@@ -35,7 +37,8 @@ test('each source-supported class week has a discoverable article', () => {
     'bayesian-causal-inference-week-02',
     'bayesian-causal-inference-week-03',
     'bayesian-causal-inference-week-04',
-    'bayesian-causal-inference-week-05'
+    'bayesian-causal-inference-week-05',
+    'bayesian-causal-inference-week-06'
   ];
 
   for (const id of expected) {

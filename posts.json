@@ -87,7 +87,17 @@
     "descriptionEn": "Background on the stop-signal task: early delayed-signal studies, the race model, how SSRT is estimated and when it should not be reported, and extensions such as selective stopping and emotional stimuli.",
     "bodyEn": true
   },
-  {
+    {
+      "id": "bayesian-causal-inference-week-06",
+      "title": "貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論",
+      "date": "2026-10-20",
+      "category": "data-analysis",
+      "tags": ["因果推論", "Combined FRT", "多重檢定", "Monte Carlo", "隨機化推論", "學習筆記"],
+      "description": "從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。",
+      "titleEn": "Bayesian Causal Inference Notes 06: You Cannot Pick a Test After Seeing the Data—Combined FRT and Monte Carlo Inference",
+      "descriptionEn": "Why selecting the smallest p value after seeing the data inflates error, how Combined FRT and Bonferroni address multiplicity, and why Monte Carlo resampling must preserve the original assignment mechanism."
+    },
+    {
     "id": "bayesian-causal-inference-week-05",
     "title": "貝氏因果推論學習筆記 05：隨機化不只是抽籤——從估計目標到區組設計",
     "date": "2026-10-16",

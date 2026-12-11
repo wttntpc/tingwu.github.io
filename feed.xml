@@ -63,6 +63,13 @@
       <description>從早期的延遲訊號研究、Logan 的賽跑模型到 SSRT 的估計，整理停止訊號作業的背景、假設、估計方法與延伸典範。</description>
     </item>
     <item>
+      <title>貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-06/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-06/</guid>
+      <pubDate>Mon, 19 Oct 2026 16:00:00 GMT</pubDate>
+      <description>從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。</description>
+    </item>
+    <item>
       <title>貝氏因果推論學習筆記 05：隨機化不只是抽籤——從估計目標到區組設計</title>
       <link>https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-05/</link>
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-05/</guid>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/hrv-bbi-rri-ibi-nni/</guid>
       <pubDate>Tue, 25 Aug 2026 16:00:00 GMT</pubDate>
       <description>HRV 每日學習第一篇：從 ECG R peak、腕式 PPG 脈搏波與品質控制，分清 IBI、BBI、RRI、PPI 與 NNI。</description>
-    </item>
-    <item>
-      <title>訊號失真與數據缺損的救星：DVC 自適應高斯填補法如何拯救你的心率變異度（HRV）</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/hrv-dvc-preprocessing-imputation/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/hrv-dvc-preprocessing-imputation/</guid>
-      <pubDate>Tue, 25 Aug 2026 16:00:00 GMT</pubDate>
-      <description>介紹 Benchekroun et al. (2022) 發表於 Sensors 期刊的動態 HRV 預處理方法（DVC）。探討智慧手錶/手環在運動與日常中產生連續斷訊與偽峰時，如何透過自適應高斯採樣還原心臟天然波動特徵，提高壓力預測與自律神經評估的精準度。</description>
     </item>
   </channel>
 </rss>

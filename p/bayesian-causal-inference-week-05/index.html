@@ -28,24 +28,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261211-02" />
+    <link rel="stylesheet" href="style.css?v=20261211-03" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261211-02" defer></script>
-    <script src="posner-task.js?v=20261211-02" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261211-02" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261211-02" defer></script>
-    <script src="face-images.js?v=20261211-02" defer></script>
-    <script src="face-judgment-task.js?v=20261211-02" defer></script>
-    <script src="lab-games-ui.js?v=20261211-02" defer></script>
-    <script src="emotional-conflict-task.js?v=20261211-02" defer></script>
-    <script src="emotional-conflict-ui.js?v=20261211-02" defer></script>
-    <script src="hhsa-intuition.js?v=20261211-02" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261211-02" defer></script>
-    <script src="ecg-progress.js?v=20261211-02" defer></script>
-    <script src="face-squish.js?v=20261211-02" defer></script>
-    <script src="face-squish-ui.js?v=20261211-02" defer></script>
-    <script src="interactive-lab.js?v=20261211-02" defer></script>
-    <script src="app.js?v=20261211-02" defer></script>
+    <script src="conflict-task.js?v=20261211-03" defer></script>
+    <script src="posner-task.js?v=20261211-03" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261211-03" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261211-03" defer></script>
+    <script src="face-images.js?v=20261211-03" defer></script>
+    <script src="face-judgment-task.js?v=20261211-03" defer></script>
+    <script src="lab-games-ui.js?v=20261211-03" defer></script>
+    <script src="emotional-conflict-task.js?v=20261211-03" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261211-03" defer></script>
+    <script src="hhsa-intuition.js?v=20261211-03" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261211-03" defer></script>
+    <script src="ecg-progress.js?v=20261211-03" defer></script>
+    <script src="face-squish.js?v=20261211-03" defer></script>
+    <script src="face-squish-ui.js?v=20261211-03" defer></script>
+    <script src="interactive-lab.js?v=20261211-03" defer></script>
+    <script src="app.js?v=20261211-03" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +109,7 @@
 <p><strong>每週課程紀錄｜2026/10/16</strong>
 這週把「怎麼分組」和「想估計什麼」接在一起：隨機化的核心不是每個人機率都一樣，而是研究者事先知道並遵守分派機制。</p>
 </blockquote>
-<p><a href="#/learning/statistics">回到統計學習地圖</a> · <a href="#/post/bayesian-causal-inference-week-04">上一篇：Fisher 隨機化檢定</a></p>
+<p><a href="#/learning/statistics">回到統計學習地圖</a> · <a href="#/post/bayesian-causal-inference-week-04">上一篇：Fisher 隨機化檢定</a> · <a href="#/post/bayesian-causal-inference-week-06">下一篇：Combined FRT 與 Monte Carlo</a></p>
 <h2>好心分組，為什麼可能造成偏差？</h2>
 <p>假設醫師把看起來最可能受益的人優先安排治療。這在臨床直覺上可能合理，但治療組與對照組從一開始就不同。最後的兩組平均差混合了治療效果與選擇機制，不能只靠增加樣本數消除。</p>
 <p>因此，要解讀效果，必須先問：每位受試者如何進入某一組？哪一些分派向量可能出現？機率是否已知？</p>
@@ -155,7 +155,7 @@
 <p>本文依課堂錄音、作業與講義整理，不是課程逐字稿；公式應連同分派機制與適用條件一起使用。</p>
 </blockquote>
 </div>
-    <div class="article-version markdown-body" data-version-content="professional"><p><a href="#/learning/statistics">回到統計學習地圖</a></p>
+    <div class="article-version markdown-body" data-version-content="professional"><p><a href="#/learning/statistics">回到統計學習地圖</a> · <a href="#/post/bayesian-causal-inference-week-06">下一篇</a></p>
 <h2>1. Estimand 先於 estimator</h2>
 <p>Estimand 是由科學問題定義的目標量；estimator 是觀察資料的函數。以 finite-population average treatment effect 為例：</p>
 <div class="article-equation">τ = (1/n) Σᵢ [Yᵢ(1) − Yᵢ(0)]</div><p>在適當隨機設計下，difference-in-means 可估計此線性 estimand。但 median of individual effects 與 difference in medians 一般不相等；非線性 estimand 不能直接套用平均效果的推理。</p>

@@ -4,7 +4,7 @@
 > **每週課程紀錄｜2026/10/16**
 > 這週把「怎麼分組」和「想估計什麼」接在一起：隨機化的核心不是每個人機率都一樣，而是研究者事先知道並遵守分派機制。
 
-[回到統計學習地圖](#/learning/statistics) · [上一篇：Fisher 隨機化檢定](#/post/bayesian-causal-inference-week-04)
+[回到統計學習地圖](#/learning/statistics) · [上一篇：Fisher 隨機化檢定](#/post/bayesian-causal-inference-week-04) · [下一篇：Combined FRT 與 Monte Carlo](#/post/bayesian-causal-inference-week-06)
 
 ## 好心分組，為什麼可能造成偏差？
 
@@ -71,7 +71,7 @@
 <!-- PROFESSIONAL -->
 # 貝氏因果推論學習筆記 05：Estimand、Assignment Mechanism 與 Design-Based Estimation
 
-[回到統計學習地圖](#/learning/statistics)
+[回到統計學習地圖](#/learning/statistics) · [下一篇](#/post/bayesian-causal-inference-week-06)
 
 ## 1. Estimand 先於 estimator
 

@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261211-02';
+const SITE_VERSION = '20261211-03';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -321,6 +321,7 @@ const POSTS_DATA = [
   {"id": "hrv-device-gold-standard-comparison", "title": "12 導程 ECG 與 PPG 設備：怎麼和「黃金標準」比較？HRV 設備驗證入門", "date": "2026-11-14", "category": "research-methods", "tags": ["HRV", "12導程ECG", "PPG", "方法比較", "一致性分析", "設備驗證"], "description": "分清楚 12 導程 ECG、連續 ECG、胸帶與腕式 PPG 在驗證中的角色，並整理比較流程、一致性統計與常見錯誤。", "titleEn": "12-Lead ECG and PPG Devices: How to Compare Them With a Gold Standard—An Introduction to HRV Device Validation", "descriptionEn": "Clarifies the roles of 12-lead ECG, continuous ECG, chest straps, and wrist PPG in validation, and lays out the comparison workflow, agreement statistics, and common mistakes.", "bodyEn": true},
   {"id": "exercise-emotion-learning-map", "title": "運動與情緒學習地圖：從情緒的定義、量測到證據解讀", "date": "2026-11-14", "category": "learning-foundations", "tags": ["運動與情緒", "情感量測", "單次運動", "證據解讀", "學習地圖"], "description": "從情緒、心情與情感的區分出發，連結運動劑量、候選機制、自陳與行為與生理量測、研究設計陷阱及證據解讀。", "titleEn": "Exercise and Emotion Learning Map: From Definitions and Measurement to Reading the Evidence", "descriptionEn": "Starts from the difference between emotion, mood, and affect, then links exercise dose, candidate mechanisms, self-report, behavioral and physiological measures, design pitfalls, and how to read the evidence.", "bodyEn": true},
   {"id": "emotional-selective-stop-signal-task", "title": "停止訊號作業的來龍去脈：從延遲訊號到賽跑模型", "date": "2026-11-14", "category": "research-methods", "tags": ["認知作業", "抑制控制", "停止訊號作業", "SSRT", "研究方法"], "description": "從早期的延遲訊號研究、Logan 的賽跑模型到 SSRT 的估計，整理停止訊號作業的背景、假設、估計方法與延伸典範。", "titleEn": "The Stop-Signal Task in Context: From Delayed Signals to the Race Model", "descriptionEn": "Background on the stop-signal task: early delayed-signal studies, the race model, how SSRT is estimated and when it should not be reported, and extensions such as selective stopping and emotional stimuli.", "bodyEn": true},
+  {"id": "bayesian-causal-inference-week-06", "title": "貝氏因果推論學習筆記 06：檢定不能事後挑——Combined FRT 與 Monte Carlo 隨機化推論", "date": "2026-10-20", "category": "data-analysis", "tags": ["因果推論", "Combined FRT", "多重檢定", "Monte Carlo", "隨機化推論", "學習筆記"], "description": "從多個統計量的事後挑選風險出發，理解 Combined FRT、Bonferroni、Monte Carlo 近似，以及重排為何必須忠於原始指派機制。", "titleEn": "Bayesian Causal Inference Notes 06: You Cannot Pick a Test After Seeing the Data—Combined FRT and Monte Carlo Inference", "descriptionEn": "Why selecting the smallest p value after seeing the data inflates error, how Combined FRT and Bonferroni address multiplicity, and why Monte Carlo resampling must preserve the original assignment mechanism."},
   {"id": "bayesian-causal-inference-week-05", "title": "貝氏因果推論學習筆記 05：隨機化不只是抽籤——從估計目標到區組設計", "date": "2026-10-16", "category": "data-analysis", "tags": ["因果推論", "隨機化", "Estimand", "Neyman推論", "區組設計", "學習筆記"], "description": "從 Perfect Doctor、邊際與聯合分布、CRE 與 Bernoulli 隨機化，理解 estimand、estimator、Horvitz–Thompson 加權與區組設計。", "titleEn": "Bayesian Causal Inference Notes 05: Randomization Is More Than a Coin Flip—From Estimands to Block Designs", "descriptionEn": "From the Perfect Doctor example, marginal versus joint distributions, and completely randomized versus Bernoulli designs to estimands, estimators, Horvitz–Thompson weighting, and blocked designs."},
   {"id": "bayesian-causal-inference-week-04", "title": "貝氏因果推論學習筆記 04：只靠隨機分派，如何得到精確 p 值？", "date": "2026-10-13", "category": "data-analysis", "tags": ["因果推論", "Fisher隨機化檢定", "Sharp Null", "置換檢定", "研究設計", "學習筆記"], "description": "從 Fisher 嚴格虛無假設、隨機化分配與蒙地卡羅近似，理解不依賴常態假設的精確檢定，以及事後挑選統計量的風險。", "titleEn": "Bayesian Causal Inference Notes 04: How Can Random Assignment Alone Give an Exact p Value?", "descriptionEn": "Fisher's sharp null, the randomization distribution, and Monte Carlo approximation: how to run an exact test that does not rely on normality, and why choosing the test statistic after seeing the data is risky."},
   {"id": "bayesian-causal-inference-week-03", "title": "貝氏因果推論學習筆記 03：從風險差到因果圖——哪些變數該控制？", "date": "2026-09-29", "category": "data-analysis", "tags": ["因果推論", "二元結果", "SUTVA", "DAG", "混淆變數", "學習筆記"], "description": "從 RD、RR、OR 與 Fisher 精確檢定，進入潛在結果、SUTVA、混淆變數、對撞變數、中介與工具變數，理解控制變數必須依因果結構決定。", "titleEn": "Bayesian Causal Inference Notes 03: From Risk Difference to Causal Graphs—Which Variables Should You Control?", "descriptionEn": "From RD, RR, OR, and Fisher's exact test to potential outcomes, SUTVA, confounders, colliders, mediators, and instruments, and why covariate adjustment must follow the causal structure."},
@@ -1043,7 +1044,8 @@ const statisticsLearningMapContent = {
       ['02', '2026/09/22', '傾向分數與推論範圍', '理解觀察性資料如何處理已測量混淆，並區分有限母體與超母體。', 'bayesian-causal-inference-week-02', 'published'],
       ['03', '2026/09/29', '二元結果、潛在結果與因果圖', '從 RD、RR、OR 進入 SUTVA，並分辨混淆、對撞、中介與工具變數。', 'bayesian-causal-inference-week-03', 'published'],
       ['04', '2026/10/13', 'Fisher 隨機化檢定', '從嚴格虛無假設建立隨機化分配、精確 p 值與蒙地卡羅近似。', 'bayesian-causal-inference-week-04', 'published'],
-      ['05', '2026/10/16', '估計目標、隨機化機制與區組', '區分 estimand 與 estimator，並理解不等機率指派、HT 加權及區組設計。', 'bayesian-causal-inference-week-05', 'published']
+      ['05', '2026/10/16', '估計目標、隨機化機制與區組', '區分 estimand 與 estimator，並理解不等機率指派、HT 加權及區組設計。', 'bayesian-causal-inference-week-05', 'published'],
+      ['06', '2026/10/20', '多重統計量、Combined FRT 與 Monte Carlo', '避免事後挑選最小 p 值，並讓近似抽樣忠於原始指派機制。', 'bayesian-causal-inference-week-06', 'published']
     ],
     sourceTitle: '資料來源與更新原則',
     sourceText: '目前依據國立中央大學 NS5141 課程講義、課堂錄音、作業與 Peng Ding 的因果推論教材整理。NotebookLM 用於限定來源檢索；文章內容仍以原始教材查核，課程資料不整批公開。',
@@ -1069,7 +1071,8 @@ const statisticsLearningMapContent = {
       ['02', '2026/09/22', 'Propensity scores and scope of inference', 'Address measured confounding in observational data and distinguish finite from superpopulation inference.', 'bayesian-causal-inference-week-02', 'published'],
       ['03', '2026/09/29', 'Binary outcomes, potential outcomes, and DAGs', 'Move from RD, RR, and OR to SUTVA and distinguish confounders, colliders, mediators, and instruments.', 'bayesian-causal-inference-week-03', 'published'],
       ['04', '2026/10/13', 'Fisher randomization inference', 'Build exact p values and Monte Carlo approximations from the sharp null and assignment mechanism.', 'bayesian-causal-inference-week-04', 'published'],
-      ['05', '2026/10/16', 'Estimands, assignment, and blocking', 'Separate estimands from estimators and connect unequal assignment, HT weighting, and blocked designs.', 'bayesian-causal-inference-week-05', 'published']
+      ['05', '2026/10/16', 'Estimands, assignment, and blocking', 'Separate estimands from estimators and connect unequal assignment, HT weighting, and blocked designs.', 'bayesian-causal-inference-week-05', 'published'],
+      ['06', '2026/10/20', 'Multiple statistics, Combined FRT, and Monte Carlo', 'Avoid choosing the smallest p value after the fact and preserve the original assignment mechanism in approximate resampling.', 'bayesian-causal-inference-week-06', 'published']
     ],
     sourceTitle: 'Sources and update policy',
     sourceText: 'The map draws on NCU NS5141 slides, class recordings, assignments, and Peng Ding’s causal-inference text. NotebookLM supports source-bounded retrieval; original materials remain the authority and are not republished in bulk.',
@@ -1121,7 +1124,7 @@ function renderDataAnalysisGuide(posts) {
     ['research-data-visualization'],
     ['p-value-hypothesis-testing', 'effect-size-confidence-interval-sample-size', 'post-hoc-power-confidence-interval'],
     ['python-statistics-pipeline', 'audit-ai-statistical-analysis-results', 'garmin-raw-data-hrv'],
-    ['bayesian-causal-inference-week-01', 'bayesian-causal-inference-week-02', 'bayesian-causal-inference-week-03', 'bayesian-causal-inference-week-04', 'bayesian-causal-inference-week-05']
+    ['bayesian-causal-inference-week-01', 'bayesian-causal-inference-week-02', 'bayesian-causal-inference-week-03', 'bayesian-causal-inference-week-04', 'bayesian-causal-inference-week-05', 'bayesian-causal-inference-week-06']
   ];
   const tracks = c.dataGuideTracks.map(([title, description], index) => {
     const links = trackPostIds[index]
