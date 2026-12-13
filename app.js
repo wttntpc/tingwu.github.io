@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261211-03';
+const SITE_VERSION = '20261213-01';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -153,9 +153,9 @@ const copy = {
     disclaimerTitle: 'Website Statement & Terms of Use',
     disclaimerLead: 'How this site handles AI-assisted work, verification, professional advice, copyright, privacy, and limitations of responsibility.',
     disclaimerUpdated: 'Last updated: August 25, 2026',
-    heroLead: 'I am a Ph.D. student in Cognitive Neuroscience and a certified athletic trainer. I study how exercise shapes emotion and cognition, combining EEG, heart rate variability (HRV), behavioral tasks, and reproducible data analysis.',
+    heroLead: 'I am a Ph.D. student in Cognitive Neuroscience and a certified athletic trainer. I study how exercise influences emotion and cognition, combining EEG, heart rate variability (HRV), behavioral tasks, and reproducible data analysis.',
     profileRole: 'Ph.D. Student in Cognitive Neuroscience · National Central University',
-    heroTagline: 'How exercise shapes emotion and cognition, through the brain and the body.',
+    heroTagline: 'How exercise influences emotion and cognition through the brain and the body.',
     contact: 'Contact me',
     profilePillars: 'Exercise Prescription × Cognitive Neuroscience × Biosignal & Data Analysis',
     fullProfile: 'Full profile →',
@@ -659,7 +659,7 @@ const researchAgenda = {
     eyebrow: 'Research interests',
     title: 'Research interests & direction',
     purposeLabel: 'Direction',
-    purpose: 'I am interested in how exercise shapes emotion and cognition, and in the brain–body mechanisms behind it. My work brings together exercise science and cognitive neuroscience and uses multimodal measures—EEG, heart rate variability (HRV), behavioral tasks, and fitness assessment—to ask not only whether exercise helps, but how, and for whom.',
+    purpose: 'I am interested in how exercise influences emotion and cognition, and in the brain–body mechanisms behind it. My work brings together exercise science and cognitive neuroscience and uses multimodal measures—EEG, heart rate variability (HRV), behavioral tasks, and fitness assessment—to ask not only whether exercise helps, but how, and for whom.',
     areasLabel: 'Research areas',
     areas: [
       ['Exercise, emotion & cognition', 'How exercise influences emotional processing, executive function, and mental health, from young adults to older adults.'],
@@ -799,7 +799,7 @@ async function renderAbout(section = '') {
     agenda: 'Research trajectory', methods: 'How I work', background: 'Background', education: 'Education', experience: 'Experience',
     credentials: 'Credentials, scholarships & honors', certifications: 'Certifications', scholarships: 'Scholarships', honorsGroup: 'Honors & awards', contact: 'Contact',
     awardsNote: 'Conference best-presentation awards are listed under', awardsLink: 'Publications', pubLink: 'See the full publication list →',
-    lead: 'Ph.D. student in cognitive neuroscience and certified athletic trainer. I study how exercise, physical activity, and fitness shape cognition and emotion, and I use brain and autonomic signals to ask about the neural mechanisms behind these effects.',
+    lead: 'Ph.D. student in cognitive neuroscience and certified athletic trainer. I study how exercise, physical activity, and fitness influence cognition and emotion, and I use brain and autonomic signals to ask about the neural mechanisms behind these effects.',
     profile: 'I am a Ph.D. student at the Institute of Cognitive Neuroscience, National Central University (since 2025). I am interested not only in whether exercise helps, but in how it acts on the brain and body. To address this, I combine behavioral tasks, EEG, and heart rate variability (HRV), and use advanced nonlinear methods such as Holo-Hilbert Spectral Analysis (HHSA) to describe cross-frequency amplitude modulation in brain activity. My training began in sports medicine and athletic training, so I tend to frame research questions from real exercise settings and measurement conditions.',
     trajectory: 'My master\u2019s-level work focused on exercise and executive function, including older adults, resistance exercise, and physical activity and sedentary behavior. In my doctoral work I am extending this to exercise and emotion, adding neurophysiological measures such as HRV and EEG to ask how exercise acts on the brain and body.',
     methodMeasure: 'Measurement', methodAnalysis: 'Analysis', methodWorkflow: 'Workflow',
