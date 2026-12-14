@@ -36,7 +36,7 @@ def main():
     d.text((s(134) - (box[2] - box[0]) / 2 - box[0], s(134) - (box[3] - box[1]) / 2 - box[1]), "TW", font=mono, fill=CREAM)
 
     d.text((s(84), s(250)), "Ting-Ting Wu", font=font(BOLD, 92), fill=CREAM)
-    d.text((s(88), s(372)), "Exploring how physical activity shapes the mind.", font=font(REGULAR, 38), fill=MUTED)
+    d.text((s(88), s(372)), "Exploring how physical activity influences the mind.", font=font(REGULAR, 38), fill=MUTED)
 
     d.line([s(88), s(468), s(188), s(468)], fill=CREAM, width=s(3))
     d.text((s(88), s(494)), "Exercise  ·  Emotion  ·  Cognitive neuroscience", font=font(REGULAR, 30), fill=CREAM)

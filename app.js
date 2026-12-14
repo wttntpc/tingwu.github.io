@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261213-01';
+const SITE_VERSION = '20261214-01';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -147,7 +147,7 @@ const copy = {
   },
   en: {
     nav: [['Home', '/'], ['About', '/about'], ['Research', '/research'], ['Publications', '/publications'], ['Writing', '/blog'], ['Learning map', '/learning'], ['Interactive lab', '/lab']],
-    footer: 'Exploring how physical activity shapes the mind.',
+    footer: 'Exploring how physical activity influences the mind.',
     disclaimerLink: 'Website statement',
     disclaimerNote: 'This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.',
     disclaimerTitle: 'Website Statement & Terms of Use',
