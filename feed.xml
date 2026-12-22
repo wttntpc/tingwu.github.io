@@ -5,7 +5,14 @@
     <link>https://wttntpc.github.io/tingwu.github.io/</link>
     <description>運動、情緒與認知的研究筆記與科普文章 / Research notes and popular-science articles on exercise, emotion, and cognition.</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Fri, 20 Nov 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>為什麼明明有機會，卻不想再試？認識「習得性無助」</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/learned-helplessness/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/learned-helplessness/</guid>
+      <pubDate>Mon, 21 Dec 2026 16:00:00 GMT</pubDate>
+      <description>用三組實驗示意圖和一個按鈕的機率例子，讀懂習得性無助、行動能否改變結果，以及五十年後的神經科學修正。</description>
+    </item>
     <item>
       <title>趁年輕累積什麼？一項追蹤 30 年的研究，談「自我控制」</title>
       <link>https://wttntpc.github.io/tingwu.github.io/p/self-control-life-course-dunedin/</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/garmin-ecg-validation-study-design/</guid>
       <pubDate>Wed, 02 Sep 2026 16:00:00 GMT</pubDate>
       <description>整合Garmin公開驗證研究與兩人三設備先導結果，分層解讀靜息Mean HR、Mean NN、SDNN、RMSSD及動作QC，並建立正式方法比較研究路徑。</description>
-    </item>
-    <item>
-      <title>從一次心跳開始：BBI、RRI、IBI 與 NNI 到底有什麼不同？</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/hrv-bbi-rri-ibi-nni/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/hrv-bbi-rri-ibi-nni/</guid>
-      <pubDate>Tue, 25 Aug 2026 16:00:00 GMT</pubDate>
-      <description>HRV 每日學習第一篇：從 ECG R peak、腕式 PPG 脈搏波與品質控制，分清 IBI、BBI、RRI、PPI 與 NNI。</description>
     </item>
   </channel>
 </rss>

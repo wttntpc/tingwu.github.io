@@ -1,5 +1,16 @@
 [
   {
+    "id": "learned-helplessness",
+    "title": "為什麼明明有機會，卻不想再試？認識「習得性無助」",
+    "date": "2026-12-22",
+    "category": "popular-science",
+    "tags": ["習得性無助", "心理學", "可控制性", "壓力", "學習"],
+    "description": "用三組實驗示意圖和一個按鈕的機率例子，讀懂習得性無助、行動能否改變結果，以及五十年後的神經科學修正。",
+    "titleEn": "Why Do We Stop Trying Even When Things Change? Understanding Learned Helplessness",
+    "descriptionEn": "A three-group experiment diagram and a simple probability example explain learned helplessness, controllability, and the later neuroscience reinterpretation.",
+    "bodyEn": true
+  },
+  {
     "id": "self-control-life-course-dunedin",
     "title": "趁年輕累積什麼？一項追蹤 30 年的研究，談「自我控制」",
     "date": "2026-11-21",
