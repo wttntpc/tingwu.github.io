@@ -799,6 +799,19 @@ h1, h2, h3 { text-wrap: balance; }
 .markdown-body .lh-formula { margin: 1.25rem 0; padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--accent-soft); color: var(--primary); font-weight: 700; }
 .markdown-body .lh-formula p { margin: 0; }
 .markdown-body .lh-example { margin: 1rem 0; padding-inline-start: 1.25rem; }
+.markdown-body .lh-explorer { margin: 1.5rem 0; border: 1px solid var(--tertiary); border-radius: var(--radius); background: var(--paper); }
+.lh-explorer-body { padding: 1rem; }
+.markdown-body .lh-explorer-body p { margin: 0; }
+.lh-explorer-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; margin: 1rem 0; }
+.lh-scenario { min-width: 0; padding: .75rem; border: 1px solid var(--tertiary); border-radius: var(--radius); }
+.lh-scenario label { display: block; }
+.lh-scenario input { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
+.lh-count { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--secondary); }
+.lh-cells { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: .25rem; margin-top: .5rem; }
+.lh-cells span { height: .75rem; border: 1px solid var(--secondary); border-radius: 2px; }
+.lh-cells span.is-filled { background: var(--accent); border-color: var(--accent); }
+.lh-explorer-result { padding: .75rem; border-inline-start: 3px solid var(--accent); background: var(--accent-soft); font-variant-numeric: tabular-nums; }
+.markdown-body .lh-explorer-body .lh-explorer-note { margin-top: .75rem; color: var(--secondary); font-size: .85rem; }
 @media (max-width: 640px) {
   .markdown-body .lh-row { grid-template-columns: minmax(0, 1fr); row-gap: .25rem; }
   .markdown-body .lh-arrow { display: none; }

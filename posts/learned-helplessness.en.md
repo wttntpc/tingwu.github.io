@@ -34,6 +34,8 @@ Think of a harmless example: pressing a button to turn off a light. Does the lig
 <li><strong>5 out of 10 vs. 5 out of 10:</strong> no difference in this example.</li>
 </ul>
 
+<div data-lh-explorer></div>
+
 ## What changed in the scientific explanation?
 
 The original explanation was that animals learned their responses did not matter and carried that expectation forward. Fifty years later, Maier and Seligman drew on rat experiments to offer a different explanation: passivity can arise from prolonged unpleasant stimulation without any prior learning of helplessness. What animals can learn is that their actions **do** matter, and that experience can reduce certain stress responses in the model. [Amat et al., 2005](https://doi.org/10.1038/nn1399); [Maier & Seligman, 2016](https://doi.org/10.1037/rev0000033)
@@ -89,6 +91,8 @@ Let <em>R</em> denote a specific response and <em>O</em> a defined outcome (e.g.
 <li><strong>8/10 vs. 2/10:</strong> ΔP = 0.60, or 60 percentage points.</li>
 <li><strong>5/10 vs. 5/10:</strong> ΔP = 0 for this illustration.</li>
 </ul>
+
+<div data-lh-explorer></div>
 
 A nonzero difference describes dependence for the specified response and outcome; an observed association in uncontrolled data is not, on its own, evidence of causality. A zero difference for one response also does not establish that every other action is ineffective, and a small sample with equal proportions is not proof that the population probabilities are equal. This formula illustrates contingency; it is not a clinical score.
 

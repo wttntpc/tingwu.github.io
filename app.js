@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261222-01';
+const SITE_VERSION = '20261222-02';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -2219,6 +2219,63 @@ function initFilterDemo() {
   render();
 }
 
+function mountControllabilityExplorer(root, language) {
+  const copy = language === 'zh' ? {
+    title: '試試看：這顆按鈕有用嗎？',
+    instructions: '想像你想讓燈熄掉。拖動兩個滑桿，設定各做 10 次時，分別有幾次熄燈。每個實心方格代表 1 次熄燈。',
+    labels: ['有按按鈕', '沒有按按鈕'],
+    count: n => `${n}／10 次熄燈`,
+    difference: n => `熄燈機率差 ΔP：${n} 個百分點`,
+    interpretations: ['這組設定下，不按反而比較容易熄燈。', '這組設定下，按與不按的熄燈機率相同。', '這組設定下，按了比較容易熄燈。'],
+    note: '這是假設情境，不是實驗數據，也不能單靠機率差證明因果。'
+  } : {
+    title: 'Try it: Does the button help?',
+    instructions: 'Imagine you want to turn off a light. Use the sliders to set how often it goes out in 10 tries with and without pressing. Each filled box means the light went out once.',
+    labels: ['Press the button', 'Do not press the button'],
+    count: n => `${n} out of 10 times the light goes out`,
+    difference: n => `Difference in lights-out probability (ΔP): ${n} percentage points`,
+    interpretations: ['In this example, the light is more likely to go out without pressing.', 'In this example, the light is equally likely to go out with or without pressing.', 'In this example, the light is more likely to go out when you press.'],
+    note: 'These are hypothetical values, not study data. A probability difference alone does not establish causation.'
+  };
+  root.innerHTML = `<figure class="lh-explorer">
+    <figcaption class="lh-title">${copy.title}</figcaption>
+    <div class="lh-explorer-body">
+      <p>${copy.instructions}</p>
+      <div class="lh-explorer-controls">${copy.labels.map((label, index) => `
+        <div class="lh-scenario">
+          <label><strong>${label}</strong><input type="range" min="0" max="10" step="1" value="${index ? 2 : 8}"></label>
+          <div class="lh-count"></div>
+          <div class="lh-cells" aria-hidden="true">${'<span></span>'.repeat(10)}</div>
+        </div>`).join('')}</div>
+      <div class="lh-explorer-result" role="status"><strong></strong><p></p></div>
+      <p class="lh-explorer-note">${copy.note}</p>
+    </div></figure>`;
+
+  const scenarios = Array.from(root.querySelectorAll('.lh-scenario'), scenario => ({
+    slider: scenario.querySelector('input'),
+    count: scenario.querySelector('.lh-count'),
+    cells: scenario.querySelectorAll('.lh-cells span')
+  }));
+  const differenceLabel = root.querySelector('.lh-explorer-result strong');
+  const interpretation = root.querySelector('.lh-explorer-result p');
+  function update() {
+    const [pressed, notPressed] = scenarios.map(({ slider, count, cells }) => {
+      const n = slider.valueAsNumber;
+      const label = copy.count(n);
+      count.textContent = label;
+      slider.setAttribute('aria-valuetext', label);
+      cells.forEach((cell, index) => cell.classList.toggle('is-filled', index < n));
+      return n;
+    });
+    const difference = (pressed - notPressed) * 10;
+    const sign = difference > 0 ? '+' : difference < 0 ? '−' : '';
+    differenceLabel.textContent = copy.difference(`${sign}${Math.abs(difference)}`);
+    interpretation.textContent = copy.interpretations[Math.sign(difference) + 1];
+  }
+  scenarios.forEach(({ slider }) => slider.addEventListener('input', update));
+  update();
+}
+
 async function renderPost(id) {
   const posts = await getPosts();
   const meta = posts.find(post => post.id === id);
@@ -2232,6 +2289,9 @@ async function renderPost(id) {
     <div class="version-bar"><div class="version-toggle" role="group" aria-label="${lang === 'zh' ? '文章版本切換' : 'Article version'}"><button type="button" data-version="simple" aria-pressed="${selectedVersion === 'simple'}">${c.simpleVersion}</button><button type="button" data-version="professional" aria-pressed="${selectedVersion === 'professional'}">${c.professionalVersion}</button></div><p>${c.versionHint}</p></div>
     <div class="article-version markdown-body" data-version-content="simple" ${selectedVersion !== 'simple' ? 'hidden' : ''}>${safeMarkdownParse(versions.simple)}</div>
     <div class="article-version markdown-body" data-version-content="professional" ${selectedVersion !== 'professional' ? 'hidden' : ''}>${safeMarkdownParse(versions.professional)}</div></article>`;
+  if (id === 'learned-helplessness') {
+    app.querySelectorAll('[data-lh-explorer]').forEach(root => mountControllabilityExplorer(root, lang));
+  }
   // Share the pre-rendered article page (p/<id>/), which has its own title and preview card; the #/post route has neither.
   document.querySelectorAll('[data-share-link]').forEach(button => button.addEventListener('click', async () => {
     const url = new URL(`p/${button.dataset.shareLink}/`, new URL('./', location.href.replace(/\/p\/[^/]+\/.*$/, '/'))).href;
