@@ -1,5 +1,16 @@
 [
   {
+    "id": "fibonacci-rabbits-model",
+    "title": "費波納契的兔子：每月增加的兔子從哪裡來？",
+    "date": "2026-12-23",
+    "category": "popular-science",
+    "tags": ["動物科普系列", "費波納契數列", "數學模型", "遞迴", "科學史"],
+    "description": "用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。",
+    "titleEn": "Fibonacci’s Rabbits: Where Do the New Pairs Come From?",
+    "descriptionEn": "Count rabbit pairs in a diagram, see why the two preceding terms add up, and distinguish the model from what researchers observe in sunflowers.",
+    "bodyEn": true
+  },
+  {
     "id": "learned-helplessness",
     "title": "為什麼明明有機會，卻不想再試？認識「習得性無助」",
     "date": "2026-12-22",

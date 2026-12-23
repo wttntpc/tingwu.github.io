@@ -5,7 +5,14 @@
     <link>https://wttntpc.github.io/tingwu.github.io/</link>
     <description>運動、情緒與認知的研究筆記與科普文章 / Research notes and popular-science articles on exercise, emotion, and cognition.</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Mon, 21 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>費波納契的兔子：每月增加的兔子從哪裡來？</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/</guid>
+      <pubDate>Tue, 22 Dec 2026 16:00:00 GMT</pubDate>
+      <description>用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。</description>
+    </item>
     <item>
       <title>為什麼明明有機會，卻不想再試？認識「習得性無助」</title>
       <link>https://wttntpc.github.io/tingwu.github.io/p/learned-helplessness/</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-01/</guid>
       <pubDate>Mon, 14 Sep 2026 16:00:00 GMT</pubDate>
       <description>從 TMS 例子理解潛在結果、反事實、隨機分派、混淆與因果識別，並釐清 Bayesian 建模之前必須先回答的研究問題。</description>
-    </item>
-    <item>
-      <title>Garmin 可以取代 ECG 嗎？從公開證據到兩人三設備先導實驗</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/garmin-ecg-validation-study-design/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/garmin-ecg-validation-study-design/</guid>
-      <pubDate>Wed, 02 Sep 2026 16:00:00 GMT</pubDate>
-      <description>整合Garmin公開驗證研究與兩人三設備先導結果，分層解讀靜息Mean HR、Mean NN、SDNN、RMSSD及動作QC，並建立正式方法比較研究路徑。</description>
     </item>
   </channel>
 </rss>

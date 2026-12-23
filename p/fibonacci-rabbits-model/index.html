@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e8" />
+    <meta name="description" content="用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。" />
+    <base href="../../" />
+    <link rel="canonical" href="https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/" />
+    <meta property="og:title" content="費波納契的兔子：每月增加的兔子從哪裡來？" />
+    <meta property="og:description" content="用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/" />
+    <meta property="og:image" content="https://wttntpc.github.io/tingwu.github.io/og/fibonacci-rabbits-model.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="費波納契的兔子：每月增加的兔子從哪裡來？" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="費波納契的兔子：每月增加的兔子從哪裡來？" />
+    <meta name="twitter:description" content="用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。" />
+    <meta name="twitter:image" content="https://wttntpc.github.io/tingwu.github.io/og/fibonacci-rabbits-model.png" />
+    <title>費波納契的兔子：每月增加的兔子從哪裡來？ | Ting-Ting Wu 吳亭葶</title>
+    <link rel="alternate" type="application/rss+xml" title="Ting-Ting Wu 吳亭葶" href="feed.xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261223-01" />
+    <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
+    <script src="conflict-task.js?v=20261223-01" defer></script>
+    <script src="posner-task.js?v=20261223-01" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261223-01" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261223-01" defer></script>
+    <script src="face-images.js?v=20261223-01" defer></script>
+    <script src="face-judgment-task.js?v=20261223-01" defer></script>
+    <script src="lab-games-ui.js?v=20261223-01" defer></script>
+    <script src="emotional-conflict-task.js?v=20261223-01" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261223-01" defer></script>
+    <script src="hhsa-intuition.js?v=20261223-01" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261223-01" defer></script>
+    <script src="ecg-progress.js?v=20261223-01" defer></script>
+    <script src="face-squish.js?v=20261223-01" defer></script>
+    <script src="face-squish-ui.js?v=20261223-01" defer></script>
+    <script src="interactive-lab.js?v=20261223-01" defer></script>
+    <script src="app.js?v=20261223-01" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
+    <script type="module" async>
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+      window.__mermaid = mermaid;
+      window.dispatchEvent(new Event('mermaidready'));
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "吳亭葶",
+        "alternateName": "Ting-Ting Wu",
+        "jobTitle": "Ph.D. Student in Cognitive Neuroscience",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Central University"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "National Tsing Hua University" },
+          { "@type": "CollegeOrUniversity", "name": "China Medical University" }
+        ],
+        "url": "https://wttntpc.github.io/tingwu.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0003-2432-9812",
+          "https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&hl=zh-TW"
+        ],
+        "knowsAbout": ["Kinesiology", "Cognitive Neuroscience", "Emotion", "Healthy Aging", "Exercise Prescription", "EEG", "Heart Rate Variability", "Athletic Training"]
+      }
+    </script>
+      <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta property="article:published_time" content="2026-12-23" />
+    <meta property="article:author" content="Ting-Ting Wu 吳亭葶" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"費波納契的兔子：每月增加的兔子從哪裡來？","description":"用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。","datePublished":"2026-12-23","inLanguage":"zh-Hant","url":"https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/","mainEntityOfPage":"https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/","image":"https://wttntpc.github.io/tingwu.github.io/og/fibonacci-rabbits-model.png","author":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶","url":"https://wttntpc.github.io/tingwu.github.io/"},"publisher":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶"},"keywords":"動物科普系列, 費波納契數列, 數學模型, 遞迴, 科學史"}</script>
+    <script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+'#/post/fibonacci-rabbits-model');}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to main content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#/" aria-label="Back to home">
+          <span class="brand-mark">TW</span>
+          <span class="brand-name">Ting-Ting Wu</span>
+        </a>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese" title="Switch to Chinese"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lang-label">中文</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+        </button>
+        <div class="nav-panel" id="nav-panel">
+          <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"></ul></nav>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">學術科普 · 2026-12-23</div><h1>費波納契的兔子：每月增加的兔子從哪裡來？</h1><p>用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。</p><div class="tag-list"><span>動物科普系列</span><span>費波納契數列</span><span>數學模型</span><span>遞迴</span><span>科學史</span></div></header>
+    <div class="article-version markdown-body" data-version-content="simple"><p><em>動物科普系列・01｜數學模型</em></p>
+<p>想像你在桌上用紙牌養兔子：一張牌代表一對兔子。你從一張新生兔對的牌開始，每到月底就數一次。牌不會消失，但不是每一張牌都能立刻生出下一張。你能猜出兔對會怎麼增加嗎？</p>
+<p>這個點子源自比薩的李奧納多，也就是費波納契。他在 1202 年首版的《計算之書》（<em>Liber Abaci</em>）裡提出兔子問題。那是一道<strong>數學題</strong>，不是他真的養了一群兔子後寫下的觀察紀錄。原書讓第一對兔子在第一個月就生育；下面先用從一對新生兔出發的現代教學版來看。(<a href="https://doi.org/10.1007/978-1-4613-0079-3">Leonardo of Pisa, 1202/2002</a>；<a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">Emory University, n.d.</a>)</p>
+<h2>為什麼不是每個月都翻倍？</h2>
+<p>現代教學版有三個約定：<strong>從一對新生兔開始</strong>、<strong>兔對不會死亡</strong>、<strong>每對兔子出生滿兩個月時第一次生出一對，之後每月再生一對</strong>。因此一開始和滿一個月時都只有一對；滿兩、三、四個月時，依序有 2、3、5 對。(<a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">Emory University, n.d.</a>)</p>
+<p>最容易看懂的是第 4 個月：第 3 個月底已經有 <strong>3 對</strong>，牠們都留下來；但只有第 2 個月底就已經在場的 <strong>2 對</strong>，到了第 4 個月底夠成熟能繁殖。所以是 <strong>3 對留下＋2 對新生＝5 對</strong>。</p>
+<figure class="article-figure">
+  <img src="assets/fibonacci-rabbit-pairs.svg" width="520" height="180" loading="lazy" alt="三個實線框代表原有的三對兔，兩個虛線框代表新生的兩對兔；合計五對。">
+  <figcaption>圖 1｜第 4 個月底怎麼得到 5 對？每格代表一對兔子。實線框是上月底留下來的兔對；虛線框是本月新生的兔對。依 <a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">Emory University（n.d.）</a> 的教學模型自繪，非觀察數據。</figcaption>
+</figure><p><strong>換你算：</strong>如果第 4 個月底有 5 對，第 5 個月底有幾對？答案是 <strong>8 對</strong>。原有 5 對全留下，本月的新生數等於第 3 個月底的 3 對。關鍵不是背下 5、8、13，而是知道<strong>回頭兩個月，才能數出這個月有哪些兔對可以生育</strong>。</p>
+<h2>看見相同的數字，就代表同一條自然法則嗎？</h2>
+<p>不一定。相鄰兩項的比值會逐漸接近約 1.618 的黃金比例，但那是數列的數學性質。有人真的數過向日葵種子排列形成的螺旋，發現有些螺旋數符合費波納契數，也有些不符合，甚至有些樣本很難數出明確的螺旋。兔子的故事教我們如何由規則推出數字；向日葵研究則提醒我們，<strong>自然界是否吻合，要用資料檢驗</strong>。(<a href="https://doi.org/10.1098/rsos.160091">Swinton et al., 2016</a>)</p>
+<h2>參考文獻</h2>
+<ul>
+<li>Emory University. (n.d.). <em>Fibonacci’s rabbits</em>. <a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">https://math.oxford.emory.edu/site/math125/fibonacciRabbits/</a></li>
+<li>Leonardo of Pisa. (2002). <em>Fibonacci’s Liber Abaci: A translation into modern English of Leonardo Pisano’s book of calculation</em> (L. E. Sigler, Trans.). Springer. <a href="https://doi.org/10.1007/978-1-4613-0079-3">https://doi.org/10.1007/978-1-4613-0079-3</a> (Original work published 1202)</li>
+<li>Swinton, J., Ochu, E., &amp; The MSI Turing’s Sunflower Consortium. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: Results of a citizen science experiment. <em>Royal Society Open Science, 3</em>(5), Article 160091. <a href="https://doi.org/10.1098/rsos.160091">https://doi.org/10.1098/rsos.160091</a></li>
+</ul>
+</div>
+    <div class="article-version markdown-body" data-version-content="professional"><p><em>動物科普系列・01｜數學模型</em></p>
+<p>兔子問題是一個<strong>離散時間、包含成熟延遲的族群模型</strong>。它的用途是說明遞迴如何從假設推出來，而不是估計真實兔子的繁殖率。</p>
+<h2>居留的兔對加上新生的兔對</h2>
+<p>設 <var>R</var><sub>m</sub> 為從一對新生兔出發、經過 <var>m</var> 個月後的總兔對數。每對出生滿兩個月時第一胎、此後每月新增一對，且沒有死亡或移出；第一個月還沒有新生兔對，所以 <var>R</var><sub>0</sub>＝<var>R</var><sub>1</sub>＝1。第 <var>m</var> 個月能繁殖的兔對恰好是第 <var>m</var>−2 個月底已經存在的兔對，因此第 <var>m</var> 個月底的總數可拆成：(<a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">Emory University, n.d.</a>)</p>
+<blockquote>
+<p><strong><var>R</var><sub>m</sub> ＝ <var>R</var><sub>m−1</sub> ＋ <var>R</var><sub>m−2</sub>，<var>m</var> ≥ 2。</strong></p>
+<p>本月底總數＝上月底留下來的兔對＋本月新生的兔對。</p>
+</blockquote>
+<figure class="article-figure">
+  <img src="assets/fibonacci-rabbit-pairs.svg" width="520" height="180" loading="lazy" alt="三個實線框表示 R3 的三對兔，兩個虛線框表示數量等於 R2 的新生兔對；R4 等於五對。">
+  <figcaption>圖 1｜以 <var>m</var>＝4 驗算。實線框表示 <var>R</var><sub>3</sub>＝3，虛線框表示本月的 2 對新生兔，數量等於 <var>R</var><sub>2</sub>。依 <a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">Emory University（n.d.）</a> 的教學模型自繪。</figcaption>
+</figure><h2>同一個遞迴，為什麼一年有兩種答案？</h2>
+<p>現代常用 <var>F</var><sub>0</sub>＝0、<var>F</var><sub>1</sub>＝1，並定義 <var>F</var><sub>n</sub>＝<var>F</var><sub>n−1</sub>＋<var>F</var><sub>n−2</sub>。由於教學版的起點是 1、1，其兔對數對應到 <var>R</var><sub>m</sub>＝<var>F</var><sub>m＋1</sub>，不是從 0 對開始。按這個定義，12 個月後是 <var>F</var><sub>13</sub>＝233 對。如果改用原書第 12 章的起始條件，第一對在第一個月就能生育，起始計數是 1、2，12 個月後成為 <var>F</var><sub>14</sub>＝377 對。<strong>差別在起始條件，不在遞迴規則。</strong> (<a href="https://doi.org/10.1007/978-1-4613-0079-3">Leonardo of Pisa, 1202/2002, 第 12 章</a>；<a href="https://www.math.stonybrook.edu/~tony/archive/118s13/fibonacci.html">Phillips, 2013：拉丁原題及月份表</a>)</p>
+<p>這個遞迴的相鄰比值極限為黃金比例：若比值收斂到正數 <var>r</var>，則有 <var>r</var>＝1＋1/<var>r</var>，正根是 (1＋√5)/2。這個等式說明極限為何是這個值，本身不是收斂的證明。任何解讀都要留在模型的界線內：如果兔對可能死亡、每次後代數不固定，便不能直接沿用上述兩項相加來預測族群。</p>
+<h2>用向日葵練習區分模型與資料</h2>
+<p><a href="https://doi.org/10.1098/rsos.160091">Swinton et al.（2016）</a> 的公民科學研究蒐集向日葵種盤資料，依明示的規則辨識順、逆時針的螺旋族。在可信度最高的資料子集中，<strong>768 筆螺旋數有 565 筆是費波納契數</strong>；這裡數的是螺旋計數，<strong>不是 768 朵向日葵</strong>。研究也記錄了不符合費波納契結構的種盤，以及無法指派明確螺旋數的種盤。看到費波納契數是一項觀察；要解釋植物如何長出這些圖樣，還需要能接受例外檢驗的生長模型。</p>
+<h2>參考文獻</h2>
+<ul>
+<li>Emory University. (n.d.). <em>Fibonacci’s rabbits</em>. <a href="https://math.oxford.emory.edu/site/math125/fibonacciRabbits/">https://math.oxford.emory.edu/site/math125/fibonacciRabbits/</a></li>
+<li>Leonardo of Pisa. (2002). <em>Fibonacci’s Liber Abaci: A translation into modern English of Leonardo Pisano’s book of calculation</em> (L. E. Sigler, Trans.). Springer. <a href="https://doi.org/10.1007/978-1-4613-0079-3">https://doi.org/10.1007/978-1-4613-0079-3</a> (Original work published 1202)</li>
+<li>Phillips, T. (2013, March). <em>Fibonacci on rabbits</em>. Stony Brook University. <a href="https://www.math.stonybrook.edu/~tony/archive/118s13/fibonacci.html">https://www.math.stonybrook.edu/~tony/archive/118s13/fibonacci.html</a></li>
+<li>Swinton, J., Ochu, E., &amp; The MSI Turing’s Sunflower Consortium. (2016). Novel Fibonacci and non-Fibonacci structure in the sunflower: Results of a citizen science experiment. <em>Royal Society Open Science, 3</em>(5), Article 160091. <a href="https://doi.org/10.1098/rsos.160091">https://doi.org/10.1098/rsos.160091</a></li>
+</ul>
+</div></article>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p class="footer-name">Ting-Ting Wu</p>
+        <p id="footer-tagline">Exploring how physical activity influences the mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:tingwu.new@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+        <a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+        <a id="footer-disclaimer-link" href="#/disclaimer">Website statement</a>
+      </div>
+      <p id="footer-disclaimer-note" class="footer-disclaimer">This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.</p>
+      <p class="copyright">© <span id="year"></span> Ting-Ting Wu</p>
+    </footer>
+    <button id="top-link" class="top-link" type="button" aria-label="Back to top">↑</button>
+  </body>
+</html>

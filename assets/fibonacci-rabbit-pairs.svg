@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="180" viewBox="0 0 520 180" role="img" aria-labelledby="title desc">
+  <title id="title">Three existing pairs plus two newborn pairs equals five pairs</title>
+  <desc id="desc">Each tile stands for one pair. The three solid tiles show the pairs carried over, and the two dashed tiles show the new pairs.</desc>
+  <defs>
+    <g id="rabbit">
+      <path d="M-6-5c-3-9-4-16-1-17 3-1 5 6 6 13 1-7 3-14 6-13 3 1 2 8-1 17a12 11 0 1 1-10 0Z" fill="currentColor"/>
+      <circle cx="-4" cy="4" r="1.2" fill="#fcfaf3"/>
+      <circle cx="4" cy="4" r="1.2" fill="#fcfaf3"/>
+    </g>
+    <g id="pair">
+      <use href="#rabbit" x="-12" y="3"/>
+      <use href="#rabbit" x="12" y="3"/>
+    </g>
+    <g id="existing">
+      <rect x="-26" y="-30" width="52" height="60" rx="5" fill="#e1e8ee" stroke="#1e3a5f" stroke-width="2"/>
+      <use href="#pair" color="#1e3a5f"/>
+    </g>
+    <g id="newborn">
+      <rect x="-26" y="-30" width="52" height="60" rx="5" fill="#f5e7cf" stroke="#795020" stroke-width="2" stroke-dasharray="5 3"/>
+      <use href="#pair" color="#795020"/>
+    </g>
+  </defs>
+  <rect width="520" height="180" fill="#fcfaf3"/>
+  <g font-family="Georgia, serif" text-anchor="middle" fill="#132740">
+    <use href="#existing" x="54" y="68"/>
+    <use href="#existing" x="114" y="68"/>
+    <use href="#existing" x="174" y="68"/>
+    <use href="#newborn" x="268" y="68"/>
+    <use href="#newborn" x="328" y="68"/>
+    <path d="M28 108v7h172v-7m42 0v7h112v-7" fill="none" stroke="#56697d" stroke-width="2"/>
+    <text y="147" font-size="34"><tspan x="114">3</tspan><tspan x="221">+</tspan><tspan x="298">2</tspan><tspan x="387">=</tspan><tspan x="453" font-weight="bold">5</tspan></text>
+  </g>
+</svg>
