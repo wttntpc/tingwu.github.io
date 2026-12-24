@@ -1301,3 +1301,24 @@ body:has(.ecg-progress:not([hidden])) .version-bar { top: 96px; }
 .home-editorial-grid .latest-section .post-list { grid-template-columns: 1fr; }
 .home-editorial-grid .latest-section .post-card { min-height: 0; padding: 1.1rem 1rem 1.2rem 0; border-right: 0; border-bottom: 1px solid var(--tertiary); }
 .home-editorial-grid .latest-section .post-card:last-child { border-bottom: 0; }
+
+/* HHSA step-by-step lab (hhsa-steps-ui.js) */
+.hs-steps { margin: 1.4rem 0 .5rem; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.hs-steps button { width: 100%; min-height: 56px; padding: .5rem .4rem; display: grid; gap: .15rem; justify-items: center; border: 1px solid var(--tertiary); border-radius: var(--radius); background: var(--paper); color: var(--secondary); font: inherit; font-size: .72rem; cursor: pointer; }
+.hs-steps button b { font-family: var(--font-display); font-size: 1rem; color: var(--primary); }
+.hs-steps button[aria-current="step"] { border-color: var(--accent); background: var(--accent); color: var(--paper); }
+.hs-steps button[aria-current="step"] b { color: var(--paper); }
+.hs-count { margin: 0 0 .2rem; color: var(--secondary); font-size: .74rem; }
+.hs-sub { margin: 1.2rem 0 .3rem; font-family: var(--font-display); font-size: .98rem; }
+.hs-pager { margin-top: 1.4rem; display: flex; justify-content: space-between; gap: .8rem; }
+.hs-pager button { min-height: 44px; padding: .4rem 1.1rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--paper); font: inherit; font-size: .8rem; cursor: pointer; }
+.hs-pager button:disabled { border-color: var(--tertiary); background: transparent; color: var(--secondary); cursor: default; }
+.hs-env { fill: none; stroke: #c2630b; stroke-width: 1.8; }
+.hs-am { fill: none; stroke: #7a3e9d; stroke-width: 1.4; }
+.hs-truth { fill: none; stroke: #c2630b; stroke-width: 2; }
+.hhsa-legend .hs-key-env { border-top: 2px solid #c2630b; background: none; }
+.hhsa-legend .hs-key-sig { border-top: 1.5px solid var(--accent); opacity: 1; }
+.hhsa-legend .hs-key-truth { width: 14px; height: 14px; background: transparent; border: 2px solid #c2630b; border-radius: 50%; }
+.hs-final { display: grid; gap: 1.4rem; }
+@media (max-width: 600px) { .hs-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .3rem; } .hs-steps button span { font-size: .62rem; } }
+.hs-steps { scroll-margin-top: 84px; }
