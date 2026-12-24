@@ -1,5 +1,25 @@
 [
   {
+    "id": "what-does-scalp-eeg-measure",
+    "title": "EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差",
+    "date": "2026-12-24",
+    "category": "research-methods",
+    "tags": ["EEG", "體積傳導", "參考電極", "反問題", "訊號處理"],
+    "description": "頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。",
+    "titleEn": "What Does Scalp EEG Actually Measure? From Neuronal Activity to Tiny Voltage Differences",
+    "descriptionEn": "Scalp EEG records voltage differences between electrodes, not thoughts. Follow the path from neural currents through volume conduction, referencing and preprocessing to see what EEG can and cannot answer."
+  },
+  {
+    "id": "erp-components-not-brain-buttons",
+    "title": "N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？",
+    "date": "2026-12-24",
+    "category": "research-methods",
+    "tags": ["ERP", "N2", "P3", "EEG", "事件相關電位"],
+    "description": "看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。",
+    "titleEn": "N1, N2 and P3 Are Not Three Buttons in the Brain: Where Do ERP Components Come From?",
+    "descriptionEn": "When a study reports a smaller N2 or a larger P3 after exercise, do not translate it straight into inhibition or attention. See how epoching and averaging create ERP components and where interpretation should stop."
+  },
+  {
     "id": "fibonacci-rabbits-model",
     "title": "費波納契的兔子：每月增加的兔子從哪裡來？",
     "date": "2026-12-23",

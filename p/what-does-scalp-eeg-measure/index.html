@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e8" />
+    <meta name="description" content="頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。" />
+    <base href="../../" />
+    <link rel="canonical" href="https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/" />
+    <meta property="og:title" content="EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差" />
+    <meta property="og:description" content="頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/" />
+    <meta property="og:image" content="https://wttntpc.github.io/tingwu.github.io/og/what-does-scalp-eeg-measure.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差" />
+    <meta name="twitter:description" content="頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。" />
+    <meta name="twitter:image" content="https://wttntpc.github.io/tingwu.github.io/og/what-does-scalp-eeg-measure.png" />
+    <title>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差 | Ting-Ting Wu 吳亭葶</title>
+    <link rel="alternate" type="application/rss+xml" title="Ting-Ting Wu 吳亭葶" href="feed.xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261224-01" />
+    <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
+    <script src="conflict-task.js?v=20261224-01" defer></script>
+    <script src="posner-task.js?v=20261224-01" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261224-01" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261224-01" defer></script>
+    <script src="face-images.js?v=20261224-01" defer></script>
+    <script src="face-judgment-task.js?v=20261224-01" defer></script>
+    <script src="lab-games-ui.js?v=20261224-01" defer></script>
+    <script src="emotional-conflict-task.js?v=20261224-01" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261224-01" defer></script>
+    <script src="hhsa-intuition.js?v=20261224-01" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261224-01" defer></script>
+    <script src="ecg-progress.js?v=20261224-01" defer></script>
+    <script src="face-squish.js?v=20261224-01" defer></script>
+    <script src="face-squish-ui.js?v=20261224-01" defer></script>
+    <script src="interactive-lab.js?v=20261224-01" defer></script>
+    <script src="app.js?v=20261224-01" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
+    <script type="module" async>
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+      window.__mermaid = mermaid;
+      window.dispatchEvent(new Event('mermaidready'));
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "吳亭葶",
+        "alternateName": "Ting-Ting Wu",
+        "jobTitle": "Ph.D. Student in Cognitive Neuroscience",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Central University"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "National Tsing Hua University" },
+          { "@type": "CollegeOrUniversity", "name": "China Medical University" }
+        ],
+        "url": "https://wttntpc.github.io/tingwu.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0003-2432-9812",
+          "https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&hl=zh-TW"
+        ],
+        "knowsAbout": ["Kinesiology", "Cognitive Neuroscience", "Emotion", "Healthy Aging", "Exercise Prescription", "EEG", "Heart Rate Variability", "Athletic Training"]
+      }
+    </script>
+      <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:author" content="Ting-Ting Wu 吳亭葶" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差","description":"頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。","datePublished":"2026-12-24","inLanguage":"zh-Hant","url":"https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/","mainEntityOfPage":"https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/","image":"https://wttntpc.github.io/tingwu.github.io/og/what-does-scalp-eeg-measure.png","author":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶","url":"https://wttntpc.github.io/tingwu.github.io/"},"publisher":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶"},"keywords":"EEG, 體積傳導, 參考電極, 反問題, 訊號處理"}</script>
+    <script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+'#/post/what-does-scalp-eeg-measure');}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to main content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#/" aria-label="Back to home">
+          <span class="brand-mark">TW</span>
+          <span class="brand-name">Ting-Ting Wu</span>
+        </a>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese" title="Switch to Chinese"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lang-label">中文</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+        </button>
+        <div class="nav-panel" id="nav-panel">
+          <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"></ul></nav>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">研究方法 · 2026-12-24</div><h1>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</h1><p>頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。</p><div class="tag-list"><span>EEG</span><span>體積傳導</span><span>參考電極</span><span>反問題</span><span>訊號處理</span></div></header>
+    <div class="article-version markdown-body" data-version-content="simple"><p>把 EEG 電極戴上頭，螢幕很快就會出現一條條波形。但那些線<strong>不是思想的字幕，也不是單一神經元正在放電的直播</strong>。頭皮 EEG 量到的是兩個電極之間、隨時間變動的電位差；它和大量神經細胞的群體活動有關，卻已經經過腦組織、腦脊髓液、頭骨、頭皮、參考方式與儀器處理。</p>
+<p>理解這條「從腦到資料」的路，才知道 EEG 能回答什麼，也比較不會把一張漂亮的腦波圖解釋得太遠。</p>
+<h2>先從神經元的電流說起</h2>
+<p>神經元接收訊息時，離子會穿過細胞膜，形成跨膜電流。許多排列方向相近的皮質錐體細胞若在相近時間活動，產生的微小電場比較可能相加，最後在頭皮留下可量測的變化。現有生物物理研究認為，突觸相關的跨膜電流是細胞外場的重要來源，但動作電位、其他離子通道與網路動態也可能影響訊號，因此「EEG 只等於突觸後電位」仍是過度簡化的說法（<a href="https://doi.org/10.1038/nrn3241">Buzsáki, Anastassiou, &amp; Koch, 2012</a>；<a href="https://doi.org/10.1016/j.tins.2017.02.004">Cohen, 2017</a>）。</p>
+<p>可以把它想成體育場外的麥克風：一個人的聲音太小，很多人同時、有規律地喊，才容易在場外被聽見。可是麥克風收進來的是混合後的聲音，並不能直接告訴你是哪一位觀眾說了哪一句話。</p>
+<h2>從大腦傳到頭皮，訊號會被混合</h2>
+<p>神經電流造成的電位必須穿過不同導電性質的組織，才到達頭皮。這個過程稱為<strong>體積傳導</strong>。頭骨會衰減並擴散訊號，所以某個頭皮電極正下方出現較大振幅，不代表活動就只來自它正下方的皮質（<a href="https://doi.org/10.3389/fneur.2019.00325">Michel &amp; Brunet, 2019</a>）。</p>
+<p>反過來由頭皮分布推回腦內來源，叫做 EEG 的<strong>反問題</strong>：不只一組腦內來源都可能產生相似的頭皮圖形。來源定位可以在頭部模型、電極位置與數學先驗的幫助下提出合理估計，但不是唯一答案。</p>
+<h2>每一條通道都是「相對值」</h2>
+<p>電壓必須是兩點之間的差。EEG 通道通常表示某個頭皮電極相對於參考訊號的電位差，並不存在一個完全不帶訊號的「絕對零點」。改用平均參考、乳突參考或其他參考方式，所有通道的數值與頭皮分布都可能跟著改變。因此參考不是單純的畫圖設定，而是量測定義的一部分（<a href="https://doi.org/10.1111/psyp.12147">Keil et al., 2014</a>）。</p>
+<p>波形向上或向下也不能直接翻譯成「興奮」或「抑制」。正負極性會受電流方向、神經元排列、皮質摺疊、電極與參考位置共同影響。</p>
+<h2>一條 EEG 曲線的旅行</h2>
+<ol>
+<li>神經細胞產生跨膜電流，群體活動在空間與時間上相加。</li>
+<li>電場經由腦、腦脊髓液、頭骨與頭皮傳到電極。</li>
+<li>電極與導電介面把皮膚表面的電位差送入放大器。</li>
+<li>類比訊號被放大、取樣並轉成數位資料。</li>
+<li>研究者再進行標記事件、濾波、重參考、偽影處理與統計分析。</li>
+</ol>
+<p>眼動、眨眼、咬牙、頸部肌肉、心電、電極鬆動與環境電源也會產生電位，因此原始紀錄是「腦與非腦訊號的混合物」。這也是為什麼 <a href="#/post/eeg-preprocessing-principles">EEG 前處理</a>不能只靠一個自動按鈕。</p>
+<h2>EEG 擅長與不擅長的問題</h2>
+<table>
+<thead>
+<tr>
+<th>可以較有把握地問</th>
+<th>不能只靠 EEG 宣稱</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>刺激或動作前後，訊號在何時改變？</td>
+<td>已經讀出一個人的想法或情緒</td>
+</tr>
+<tr>
+<td>兩個條件的波形、頻譜或時頻特徵是否不同？</td>
+<td>某個電極就等於正下方的一個腦區</td>
+</tr>
+<tr>
+<td>變化是否和反應時間、自陳或其他指標相關？</td>
+<td>波形向上就是興奮、向下就是抑制</td>
+</tr>
+<tr>
+<td>在清楚作業與事前假設下，比較群體神經動態</td>
+<td>只看到一個成分就能確定單一心理歷程</td>
+</tr>
+</tbody></table>
+<p>EEG 最大的優勢之一是追蹤快速的時間變化；它的空間來源則需要模型與額外假設。換句話說，它很適合協助回答「歷程何時分歧」，但若要回答「究竟在哪裡、代表哪一種心理狀態」，通常要和作業設計、行為、自陳及其他生理或影像證據一起看。</p>
+<h2>放回我的研究問題</h2>
+<p>在運動、情緒與認知研究中，看到運動後某段 EEG 或 ERP 改變，可以說明特定作業條件下的群體神經動態不同；它本身不能直接證明「心情變好」或「抑制控制提升」。下一步應先問：事件是什麼、比較條件是什麼、參考與前處理如何設定、行為或主觀經驗是否也改變。</p>
+<p>想建立完整基礎，可接著閱讀 <a href="#/post/eeg-learning-map">EEG 學習地圖</a>；想知道原始混合訊號如何變成可分析資料，可閱讀 <a href="#/post/eeg-preprocessing-principles">EEG 前處理不是按下按鈕</a>。</p>
+<h2>參考文獻（APA 7th）</h2>
+<ul>
+<li>Buzsáki, G., Anastassiou, C. A., &amp; Koch, C. (2012). The origin of extracellular fields and currents—EEG, ECoG, LFP and spikes. <em>Nature Reviews Neuroscience, 13</em>(6), 407–420. <a href="https://doi.org/10.1038/nrn3241">https://doi.org/10.1038/nrn3241</a></li>
+<li>Cohen, M. X. (2017). Where does EEG come from and what does it mean? <em>Trends in Neurosciences, 40</em>(4), 208–218. <a href="https://doi.org/10.1016/j.tins.2017.02.004">https://doi.org/10.1016/j.tins.2017.02.004</a></li>
+<li>Keil, A., Debener, S., Gratton, G., Junghöfer, M., Kappenman, E. S., Luck, S. J., Luu, P., Miller, G. A., &amp; Yee, C. M. (2014). Committee report: Publication guidelines and recommendations for studies using electroencephalography and magnetoencephalography. <em>Psychophysiology, 51</em>(1), 1–21. <a href="https://doi.org/10.1111/psyp.12147">https://doi.org/10.1111/psyp.12147</a></li>
+<li>Michel, C. M., &amp; Brunet, D. (2019). EEG source imaging: A practical review of the analysis steps. <em>Frontiers in Neurology, 10</em>, 325. <a href="https://doi.org/10.3389/fneur.2019.00325">https://doi.org/10.3389/fneur.2019.00325</a></li>
+</ul>
+</div>
+    <div class="article-version markdown-body" data-version-content="professional"><h2>EEG 是一條測量鏈，不是一扇直接看見心智的窗</h2>
+<p>頭皮 EEG 是電極間電位差的時間序列。從神經電流源到最終分析值，至少包含神經源生成、頭部體積傳導、電極與參考、放大與數位化、訊號處理、特徵擷取及統計推論。任何一層的假設都會限制下一層可以提出的主張。</p>
+<h2>生物物理來源：群體跨膜電流的疊加</h2>
+<p>細胞外電位來自跨膜電流及其回流。頭皮尺度的 EEG 通常較容易捕捉空間排列相近、時間上同步的皮質群體活動；平行排列的錐體細胞可形成較能疊加的開放場。突觸跨膜電流是主要貢獻者之一，但快速動作電位、內在膜振盪與其他離子流也可能塑造場訊號，且由微觀迴路推到頭皮特徵的對應仍不完全確定（<a href="https://doi.org/10.1038/nrn3241">Buzsáki et al., 2012</a>；<a href="https://doi.org/10.1016/j.tins.2017.02.004">Cohen, 2017</a>）。</p>
+<p>因此，研究報告宜寫成「此頭皮 EEG 特徵與某個作業操作或結果相關」，而不是把頻帶、極性或電極名稱直接等同於單一神經機制。</p>
+<h2>正向問題、體積傳導與反問題</h2>
+<p>已知腦內電流源與頭部導電模型，預測頭皮電位稱為<strong>正向問題</strong>。從頭皮電位估計來源則是<strong>反問題</strong>。腦脊髓液、頭骨與頭皮的導電差異會改變振幅與空間分布；反問題又是不適定的，必須靠來源數量、方向、平滑性、解剖位置等先驗限制解空間（<a href="https://doi.org/10.3389/fneur.2019.00325">Michel &amp; Brunet, 2019</a>）。</p>
+<p>這帶來三個推論界線：</p>
+<ol>
+<li>頭皮最大值不是來源座標。</li>
+<li>不同來源組合可能產生相似頭皮圖。</li>
+<li>來源定位結果是「資料加模型假設」的估計，應報告頭部模型、電極座標、正則化與不確定性。</li>
+</ol>
+<h2>參考定義與極性</h2>
+<p>單端通道可表示為 <code>V(active) − V(reference)</code>；改變參考等同對整個通道空間作線性轉換。所謂平均參考也不是物理上的零，而是以已取樣電極的平均建立操作性基準。電極覆蓋不均、壞道插值與參考選擇都可能影響頭皮分布，因此應把參考方式、套用時點與電極集合列入可重現紀錄（<a href="https://doi.org/10.1111/psyp.12147">Keil et al., 2014</a>）。</p>
+<p>同理，頭皮正負電位不等於神經元興奮或抑制。極性取決於源的幾何方向、皮質摺疊、電極與參考位置，無法只看波形方向推回細胞層級機制。</p>
+<h2>儀器與非腦來源也在生成資料</h2>
+<p>電極—皮膚介面、放大器動態範圍、類比濾波、取樣率、事件同步與量化精度，會共同決定可被保存的資訊。眼電與肌電往往比頭皮腦訊號更大；心電、電源、動作與接觸變化也可能混入。ICA 等方法是依統計假設拆分混合訊號的工具，不是自動辨識「真腦波」的裁判。前處理決策必須透過原始資料、成分時序與頻譜、頭皮分布及保留試次品質共同查核。</p>
+<h2>對運動—情緒—認知研究的操作化建議</h2>
+<table>
+<thead>
+<tr>
+<th>研究層級</th>
+<th>建議問題</th>
+<th>避免的捷徑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>作業</td>
+<td>哪個事件與條件差異代表假設中的歷程？</td>
+<td>把整段作業籠統稱為「情緒」或「抑制」</td>
+</tr>
+<tr>
+<td>訊號</td>
+<td>事前指定哪個電極群、時窗或頻帶？</td>
+<td>看完資料才挑最大差異</td>
+</tr>
+<tr>
+<td>行為</td>
+<td>準確率、反應時間或模型參數是否支持同一解釋？</td>
+<td>把腦訊號改變直接稱為表現改善</td>
+</tr>
+<tr>
+<td>主觀／周邊生理</td>
+<td>自陳、HRV 等各自量到哪一層？</td>
+<td>把不同構念當成互換的驗證工具</td>
+</tr>
+<tr>
+<td>推論</td>
+<td>結論是時間關係、條件差異、關聯或來源估計？</td>
+<td>從頭皮電極名稱跳到單一腦區與心理功能</td>
+</tr>
+</tbody></table>
+<p>完整分析可沿著 <a href="#/post/eeg-learning-map">EEG 學習地圖</a>建立；實際處理前，先閱讀 <a href="#/post/eeg-preprocessing-principles">EEG 前處理的八個步驟與品質檢查</a>。</p>
+<h2>結論</h2>
+<p>EEG 的價值在於以非侵入方式、細緻追蹤群體神經電活動的時間動態；它的限制則來自混合量測、相對參考、體積傳導與反問題。把這些限制明確寫進研究假設，不會削弱 EEG，反而能讓每一個結論更精確、更可重現。</p>
+<h2>參考文獻（APA 7th）</h2>
+<ul>
+<li>Buzsáki, G., Anastassiou, C. A., &amp; Koch, C. (2012). The origin of extracellular fields and currents—EEG, ECoG, LFP and spikes. <em>Nature Reviews Neuroscience, 13</em>(6), 407–420. <a href="https://doi.org/10.1038/nrn3241">https://doi.org/10.1038/nrn3241</a></li>
+<li>Cohen, M. X. (2017). Where does EEG come from and what does it mean? <em>Trends in Neurosciences, 40</em>(4), 208–218. <a href="https://doi.org/10.1016/j.tins.2017.02.004">https://doi.org/10.1016/j.tins.2017.02.004</a></li>
+<li>Keil, A., Debener, S., Gratton, G., Junghöfer, M., Kappenman, E. S., Luck, S. J., Luu, P., Miller, G. A., &amp; Yee, C. M. (2014). Committee report: Publication guidelines and recommendations for studies using electroencephalography and magnetoencephalography. <em>Psychophysiology, 51</em>(1), 1–21. <a href="https://doi.org/10.1111/psyp.12147">https://doi.org/10.1111/psyp.12147</a></li>
+<li>Michel, C. M., &amp; Brunet, D. (2019). EEG source imaging: A practical review of the analysis steps. <em>Frontiers in Neurology, 10</em>, 325. <a href="https://doi.org/10.3389/fneur.2019.00325">https://doi.org/10.3389/fneur.2019.00325</a></li>
+</ul>
+</div></article>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p class="footer-name">Ting-Ting Wu</p>
+        <p id="footer-tagline">Exploring how physical activity influences the mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:tingwu.new@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+        <a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+        <a id="footer-disclaimer-link" href="#/disclaimer">Website statement</a>
+      </div>
+      <p id="footer-disclaimer-note" class="footer-disclaimer">This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.</p>
+      <p class="copyright">© <span id="year"></span> Ting-Ting Wu</p>
+    </footer>
+    <button id="top-link" class="top-link" type="button" aria-label="Back to top">↑</button>
+  </body>
+</html>

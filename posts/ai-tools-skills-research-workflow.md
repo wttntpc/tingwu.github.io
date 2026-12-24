@@ -38,7 +38,7 @@ Gemini Notebook（原 NotebookLM）適合把選定的論文、網頁與研究筆
 
 ## 連接工具後，還需要學術研究流程
 
-[AI-tools-skills](https://github.com/wttntpc/AI-tools-skills) 解決「如何連上工具」，[AI-academic-skills](https://github.com/wttntpc/AI-academic-skills-) 則處理「連上之後如何研究」。後者可以把文獻搜尋、品質評讀、內容整理、研究寫作、同儕審查與知識同步拆成不同階段。
+[AI-tools-skills](https://github.com/wttntpc/AI-tools-skills) 解決「如何連上工具」，AI-academic-skills 則處理「連上之後如何研究」。後者可以把文獻搜尋、品質評讀、內容整理、研究寫作、同儕審查與知識同步拆成不同階段。
 
 ```text
 工具連接
@@ -130,7 +130,7 @@ GitHub 保存可執行與可追蹤的研究資產；Zotero 管理文獻收藏與
 
 ## 四、延伸到完整學術技能鏈
 
-[AI-academic-skills](https://github.com/wttntpc/AI-academic-skills-) 將研究工作拆成：
+AI-academic-skills 將研究工作拆成：
 
 ```text
 Find
@@ -155,6 +155,5 @@ Find
 
 - [AI-tools-skills：跨 Agent 工具連接](https://github.com/wttntpc/AI-tools-skills)
 - [Gemini Notebook Skill：連接與安裝說明](https://github.com/wttntpc/AI-tools-skills/tree/main/skills/01-notebooklm)
-- [AI-academic-skills：學術研究技能鏈](https://github.com/wttntpc/AI-academic-skills-)
 - [Google：NotebookLM 更名為 Gemini Notebook](https://blog.google/innovation-and-ai/products/gemini-notebook/notebooklm-gemini-notebook/)
 - [Gemini Notebook 官方功能說明](https://support.google.com/notebooklm/answer/16164461)

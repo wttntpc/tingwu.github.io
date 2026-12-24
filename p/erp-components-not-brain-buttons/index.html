@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e8" />
+    <meta name="description" content="看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。" />
+    <base href="../../" />
+    <link rel="canonical" href="https://wttntpc.github.io/tingwu.github.io/p/erp-components-not-brain-buttons/" />
+    <meta property="og:title" content="N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？" />
+    <meta property="og:description" content="看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://wttntpc.github.io/tingwu.github.io/p/erp-components-not-brain-buttons/" />
+    <meta property="og:image" content="https://wttntpc.github.io/tingwu.github.io/og/erp-components-not-brain-buttons.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？" />
+    <meta name="twitter:description" content="看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。" />
+    <meta name="twitter:image" content="https://wttntpc.github.io/tingwu.github.io/og/erp-components-not-brain-buttons.png" />
+    <title>N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？ | Ting-Ting Wu 吳亭葶</title>
+    <link rel="alternate" type="application/rss+xml" title="Ting-Ting Wu 吳亭葶" href="feed.xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261224-01" />
+    <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
+    <script src="conflict-task.js?v=20261224-01" defer></script>
+    <script src="posner-task.js?v=20261224-01" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261224-01" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261224-01" defer></script>
+    <script src="face-images.js?v=20261224-01" defer></script>
+    <script src="face-judgment-task.js?v=20261224-01" defer></script>
+    <script src="lab-games-ui.js?v=20261224-01" defer></script>
+    <script src="emotional-conflict-task.js?v=20261224-01" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261224-01" defer></script>
+    <script src="hhsa-intuition.js?v=20261224-01" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261224-01" defer></script>
+    <script src="ecg-progress.js?v=20261224-01" defer></script>
+    <script src="face-squish.js?v=20261224-01" defer></script>
+    <script src="face-squish-ui.js?v=20261224-01" defer></script>
+    <script src="interactive-lab.js?v=20261224-01" defer></script>
+    <script src="app.js?v=20261224-01" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
+    <script type="module" async>
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+      window.__mermaid = mermaid;
+      window.dispatchEvent(new Event('mermaidready'));
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "吳亭葶",
+        "alternateName": "Ting-Ting Wu",
+        "jobTitle": "Ph.D. Student in Cognitive Neuroscience",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Central University"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "National Tsing Hua University" },
+          { "@type": "CollegeOrUniversity", "name": "China Medical University" }
+        ],
+        "url": "https://wttntpc.github.io/tingwu.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0003-2432-9812",
+          "https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&hl=zh-TW"
+        ],
+        "knowsAbout": ["Kinesiology", "Cognitive Neuroscience", "Emotion", "Healthy Aging", "Exercise Prescription", "EEG", "Heart Rate Variability", "Athletic Training"]
+      }
+    </script>
+      <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta property="article:author" content="Ting-Ting Wu 吳亭葶" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？","description":"看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。","datePublished":"2026-12-24","inLanguage":"zh-Hant","url":"https://wttntpc.github.io/tingwu.github.io/p/erp-components-not-brain-buttons/","mainEntityOfPage":"https://wttntpc.github.io/tingwu.github.io/p/erp-components-not-brain-buttons/","image":"https://wttntpc.github.io/tingwu.github.io/og/erp-components-not-brain-buttons.png","author":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶","url":"https://wttntpc.github.io/tingwu.github.io/"},"publisher":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶"},"keywords":"ERP, N2, P3, EEG, 事件相關電位"}</script>
+    <script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+'#/post/erp-components-not-brain-buttons');}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to main content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#/" aria-label="Back to home">
+          <span class="brand-mark">TW</span>
+          <span class="brand-name">Ting-Ting Wu</span>
+        </a>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese" title="Switch to Chinese"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lang-label">中文</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+        </button>
+        <div class="nav-panel" id="nav-panel">
+          <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"></ul></nav>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">研究方法 · 2026-12-24</div><h1>N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？</h1><p>看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。</p><div class="tag-list"><span>ERP</span><span>N2</span><span>P3</span><span>EEG</span><span>事件相關電位</span></div></header>
+    <div class="article-version markdown-body" data-version-content="simple"><p>看到研究寫「運動後 N2 變小」或「P3 變大」，很容易立刻翻譯成「抑制力下降」或「注意力提升」。但這樣通常跳得太快。</p>
+<p><strong>N1、N2、P3 不是藏在大腦裡、各自負責一項心理功能的按鈕。</strong> 它們是研究者把連續 EEG 依事件切段、整理和平均後，在特定時間與頭皮位置觀察到的波形特徵。成分的意義必須回到作業、比較條件、時間範圍、頭皮分布和其他測量一起判斷（<a href="https://mitpress.mit.edu/9780262525855/an-introduction-to-the-event-related-potential-technique/">Luck, 2014</a>）。</p>
+<p>如果還不熟悉電極實際量到的訊號，可以先讀 <a href="#/post/what-does-scalp-eeg-measure">EEG 到底量到什麼？</a></p>
+<h2>ERP 是怎麼做出來的？</h2>
+<p>受試者看圖片、判斷箭頭或等待停止訊號時，EEG 會持續記錄頭皮電位差。原始曲線同時混合刺激處理、準備按鍵、眼動、肌肉活動、前後事件的殘留及背景波動。研究者通常經過以下步驟：</p>
+<table>
+<thead>
+<tr>
+<th>步驟</th>
+<th>做了什麼</th>
+<th>為什麼重要</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>記錄事件</td>
+<td>在刺激或反應發生時留下時間標記</td>
+<td>知道要以哪一刻為中心</td>
+</tr>
+<tr>
+<td>切段</td>
+<td>擷取事件前後的一小段 EEG</td>
+<td>把每次事件排成可比較的試次</td>
+</tr>
+<tr>
+<td>基線校正</td>
+<td>以事件前的一段時間作為相對基準</td>
+<td>降低試次起始位準差異</td>
+</tr>
+<tr>
+<td>處理偽影</td>
+<td>檢查眨眼、眼動、肌電、壞道等</td>
+<td>降低非目標訊號的干擾</td>
+</tr>
+<tr>
+<td>分條件平均</td>
+<td>對齊同一條件的多個試次後平均</td>
+<td>估計與事件穩定相關的波形</td>
+</tr>
+<tr>
+<td>比較條件</td>
+<td>比較不同刺激、反應或時間點</td>
+<td>檢驗事前的研究假設</td>
+</tr>
+</tbody></table>
+<p>如果某項反應每次都大致在事件後的相近時間出現，對齊平均後比較容易保留下來；沒有穩定對齊的活動則可能部分抵銷。但平均不保證留下來的全是真正腦訊號，也不保證所有重要神經活動都會保留。</p>
+<h2>N、P 和數字代表什麼？</h2>
+<ul>
+<li><strong>N</strong> 表示相對於目前參考方式呈現負向偏轉。</li>
+<li><strong>P</strong> 表示相對正向偏轉。</li>
+<li><strong>數字</strong> 可能來自大約出現的時間，也可能表示同方向偏轉的先後順序。</li>
+</ul>
+<p>所以 N2 不是「第二個負向心理功能」，P3 也不是固定時刻啟動的第三個正向模組。同名成分在不同作業、受試者和分析方法下，時間與頭皮分布可能不同。</p>
+<p>一條 ERP 曲線也常是多種活動重疊的結果。看見刺激、辨識內容、注意轉移、作決定與準備動作可能在時間上交疊；曲線上的一個波峰，未必只來自一項歷程。</p>
+<h2>為什麼不能把 N2 直接翻成「抑制」？</h2>
+<p>N2 常出現在衝突、不符合預期、低機率事件及需要控制反應的作業，但不同情境中的 N2 不一定代表相同機制（<a href="https://doi.org/10.1111/j.1469-8986.2007.00602.x">Folstein &amp; Van Petten, 2008</a>）。P3 也會受到注意、刺激機率、情境更新、決策與反應需求影響（<a href="https://doi.org/10.1016/j.clinph.2007.04.019">Polich, 2007</a>）。</p>
+<p>較穩健的說法是：</p>
+<blockquote>
+<p>在這個作業與比較條件下，某個時間範圍和頭皮區域出現了電位差異；這項差異與研究假設中的某項歷程相容，但不是那項歷程的唯一證明。</p>
+</blockquote>
+<h2>振幅較大，不一定代表能力較好</h2>
+<p>ERP 振幅會受多個重疊成分、刺激機率、作業難度、注意狀態、保留試次數、資料雜訊、參考、濾波、基線與個體解剖差異影響。因此「振幅變大」不能自動翻譯成「大腦更努力」或「功能更好」；「潛伏期變早」也不一定代表整個認知歷程都加快。</p>
+<p>研究者還要問測量本身有多精確。Standardized Measurement Error（SME）可針對真正使用的振幅或潛伏期指標，估計各受試者的 ERP 測量誤差，而不是只用一個籠統的雜訊分數（<a href="https://doi.org/10.1111/psyp.13793">Luck et al., 2021</a>）。</p>
+<h2>ERP 與時頻分析看的是不同面向</h2>
+<p>ERP 平均強調與事件時間穩定對齊的電位變化。有些腦部節律會因事件增強或減弱，但每次出現的相位不完全一樣；它們可能在平均時被抵銷，較適合先分析單試次的頻率內容，再做時頻比較（<a href="https://doi.org/10.1016/j.tics.2004.03.008">Makeig et al., 2004</a>）。</p>
+<p>所以 ERP 沒有差異，不等於事件沒有影響腦部活動；時頻有差異，也不保證 ERP 一定改變。</p>
+<h2>閱讀 ERP 研究時，先問六題</h2>
+<ol>
+<li>研究者比較哪兩個條件？</li>
+<li>成分的時間窗和頭皮區域是否事先決定？</li>
+<li>每位受試者各條件保留多少可用試次？</li>
+<li>濾波、基線、參考與偽影處理怎麼做？</li>
+<li>行為、自陳或其他生理指標是否支持相同解讀？</li>
+<li>作者是在描述資料，還是把成分直接等同於心理功能？</li>
+</ol>
+<p>以本站的 <a href="#/post/acute-exercise-implicit-emotion-flanker-erp">單次運動、情緒圖片與側翼作業研究</a>為例，N1 差異改變而反應時間沒有同步改變，不是邏輯矛盾。較精確的解讀是：早期事件相關神經活動和最後可觀察的行為表現，可能反映不同層級的歷程。</p>
+<p>若想了解清理資料時有哪些關鍵決定，可接著閱讀 <a href="#/post/eeg-preprocessing-principles">EEG 前處理不是按下按鈕</a>。</p>
+<h2>一句話帶走</h2>
+<p><strong>ERP 是從多次事件中估計出的時間鎖定電位變化，不是心理功能的直接讀數。</strong> 成分名稱只是起點；真正的解讀來自作業設計、比較條件、資料品質、分析選擇，以及多種證據是否共同支持同一個說法。</p>
+<h2>參考文獻（APA 7th）</h2>
+<ul>
+<li>Folstein, J. R., &amp; Van Petten, C. (2008). Influence of cognitive control and mismatch on the N2 component of the ERP: A review. <em>Psychophysiology, 45</em>(1), 152–170. <a href="https://doi.org/10.1111/j.1469-8986.2007.00602.x">https://doi.org/10.1111/j.1469-8986.2007.00602.x</a></li>
+<li>Luck, S. J. (2014). <em>An introduction to the event-related potential technique</em> (2nd ed.). MIT Press. <a href="https://mitpress.mit.edu/9780262525855/an-introduction-to-the-event-related-potential-technique/">https://mitpress.mit.edu/9780262525855/an-introduction-to-the-event-related-potential-technique/</a></li>
+<li>Luck, S. J., Stewart, A. X., Simmons, A. M., &amp; Rhemtulla, M. (2021). Standardized measurement error: A universal metric of data quality for averaged event-related potentials. <em>Psychophysiology, 58</em>(6), e13793. <a href="https://doi.org/10.1111/psyp.13793">https://doi.org/10.1111/psyp.13793</a></li>
+<li>Makeig, S., Debener, S., Onton, J., &amp; Delorme, A. (2004). Mining event-related brain dynamics. <em>Trends in Cognitive Sciences, 8</em>(5), 204–210. <a href="https://doi.org/10.1016/j.tics.2004.03.008">https://doi.org/10.1016/j.tics.2004.03.008</a></li>
+<li>Polich, J. (2007). Updating P300: An integrative theory of P3a and P3b. <em>Clinical Neurophysiology, 118</em>(10), 2128–2148. <a href="https://doi.org/10.1016/j.clinph.2007.04.019">https://doi.org/10.1016/j.clinph.2007.04.019</a></li>
+</ul>
+</div>
+    <div class="article-version markdown-body" data-version-content="professional"><h2>ERP 是估計量，不是藏在原始資料裡的固定物件</h2>
+<p>事件相關電位是連續 EEG 經事件對齊、分段、前處理及跨試次彙整後得到的電位估計。它強調和事件具有穩定時間關係的活動，不能被視為單一神經源或單一心理操作的直接讀值（<a href="https://mitpress.mit.edu/9780262525855/an-introduction-to-the-event-related-potential-technique/">Luck, 2014</a>）。</p>
+<p>只有當目標活動在各試次具有足夠一致的時間與極性，平均才容易保留它。非時間鎖定活動、潛伏期變異、振幅變異及重疊歷程都會影響結果。因此 ERP 是帶有不確定性的統計摘要，而不是沒有誤差的「真實波形」。</p>
+<h2>從連續資料到 ERP 的推論鏈</h2>
+<p>一個可解釋的 ERP 分析至少需要清楚交代：</p>
+<ol>
+<li><strong>事件定義</strong>：刺激、反應或回饋的標記是否正確同步。</li>
+<li><strong>分段範圍</strong>：epoch 是否包含前一事件或下一反應的重疊活動。</li>
+<li><strong>基線策略</strong>：基線是相對校正區間，不是沒有腦活動的生理零點。</li>
+<li><strong>濾波設定</strong>：截止頻率、濾波器類型、階數與方向可能改變波形形狀與時間。</li>
+<li><strong>參考方式</strong>：重參考會改變所有通道的數值與頭皮分布。</li>
+<li><strong>偽影處理</strong>：眨眼、眼動、肌電、動作與壞道如何辨認、排除或修正。</li>
+<li><strong>試次保留</strong>：不同條件的試次數與雜訊程度是否可比。</li>
+<li><strong>量化規則</strong>：測量平均振幅、峰值、潛伏期、面積或差分波的理由。</li>
+<li><strong>統計搜尋空間</strong>：時間點、通道與條件的多重比較如何控制。</li>
+</ol>
+<p>EEG／MEG 報告指南強調，這些選擇不是附錄中的技術細節，而是影響結論可重現性與可解釋性的核心資訊（<a href="https://doi.org/10.1111/psyp.12147">Keil et al., 2014</a>）。</p>
+<h2>成分是操作化結果，不是一對一心理模組</h2>
+<p>N1、N2、P3 等名稱通常結合極性、時間或出現順序，但名稱本身不提供唯一的生成源或心理意義。</p>
+<h3>成分會在時間上重疊</h3>
+<p>在某一時窗量到的電壓可能是早期成分尾端、目標成分與較晚成分起始的線性組合。差分波可去除兩條件共有的活動，但也會保留兩條件間所有其他系統性差異，不能自動隔離唯一歷程。</p>
+<h3>一個歷程可能影響多個成分，同一成分也可能反映多種操作</h3>
+<p>注意、衝突、記憶更新與反應準備不一定只改變一個波峰。相反地，N2 會受到控制需求、知覺不匹配、刺激機率與作業結構影響（<a href="https://doi.org/10.1111/j.1469-8986.2007.00602.x">Folstein &amp; Van Petten, 2008</a>）；P3 的振幅與潛伏期也會隨刺激評估、機率、任務相關性和情境更新改變（<a href="https://doi.org/10.1016/j.clinph.2007.04.019">Polich, 2007</a>）。</p>
+<h3>頭皮位置不等於正下方腦區</h3>
+<p>體積傳導使多個來源的電場在頭皮混合；一個電極的位置不能直接指定訊號來自其下方皮質。完整物理背景可見 <a href="#/post/what-does-scalp-eeg-measure">EEG 到底量到什麼？</a></p>
+<p>因此，成分的操作性定義應包含比較條件、時間窗、電極或區域、量化方式及預期方向，而不只是「N2」或「P3」標籤。</p>
+<h2>相位鎖定與非相位鎖定活動</h2>
+<p>跨試次 ERP 平均主要保留相對事件具有穩定相位或時序的活動。事件也可能改變某頻帶的功率，但其相位在每個試次不一致；這類誘發活動可能在電壓平均中抵銷，卻能在單試次時頻分解後被觀察到（<a href="https://doi.org/10.1016/j.tics.2004.03.008">Makeig et al., 2004</a>）。</p>
+<table>
+<thead>
+<tr>
+<th>分析</th>
+<th>主要保留的資訊</th>
+<th>常見限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>ERP</td>
+<td>與事件時間穩定對齊的電位變化</td>
+<td>可能掩蓋非相位鎖定活動與單試次變異</td>
+</tr>
+<tr>
+<td>時頻分析</td>
+<td>事件相關功率、相位及節律變化</td>
+<td>時間與頻率解析度互相制約，也受基線與邊界影響</td>
+</tr>
+<tr>
+<td>單試次模型</td>
+<td>試次間變異與行為共變</td>
+<td>對資料品質、模型規格與試次數要求較高</td>
+</tr>
+</tbody></table>
+<h2>ICA 是分解模型，不是自動清潔按鈕</h2>
+<p>ICA 將多通道資料分解成統計上較獨立的成分，常用來辨認眼動或肌肉活動。它並不知道何者是「腦」、何者是「雜訊」；結果取決於資料秩、前處理、輸入品質與模型假設（<a href="https://doi.org/10.1016/j.jneumeth.2003.10.009">Delorme &amp; Makeig, 2004</a>）。</p>
+<p>研究報告應保留 ICA 輸入資料、資料秩、通道處理方式、排除哪些成分及其依據，並檢查移除前後的頭皮圖、頻譜與時間特徵。完整流程可見 <a href="#/post/eeg-preprocessing-principles">EEG 前處理不是按下按鈕</a>。</p>
+<h2>資料品質要對準實際測量值</h2>
+<p>只報告「每條件至少保留若干試次」不足以表示測量精確。平均振幅、峰值振幅與峰值潛伏期對雜訊的敏感度不同。SME 針對研究真正使用的振幅或潛伏期指標，估計各受試者的測量精確度，因此比通用雜訊指標更貼近最終推論（<a href="https://doi.org/10.1111/psyp.13793">Luck et al., 2021</a>）。</p>
+<p>研究者宜報告各條件保留試次的分布、主要 ERP 指標的 SME、排除規則、條件間品質差異，以及結果對合理前處理選擇是否穩健。</p>
+<h2>大型時空資料的多重比較問題</h2>
+<p>ERP 同時包含大量時間點、電極與條件。若先檢查所有位置，再只報告顯著區域，第一類錯誤會膨脹。預先設定時窗與感興趣區域、在獨立資料上定義量測，或採用適當的 mass-univariate 方法，都能降低選擇性報告風險（<a href="https://doi.org/10.1111/psyp.13468">Fields &amp; Kuperberg, 2020</a>）。</p>
+<p>叢集式置換檢定顯示一個時空叢集達到整體顯著，不表示其中每個電極或每一毫秒都能分別宣稱顯著，也不能把叢集邊界直接當成效果精確的起迄時間。</p>
+<h2>對運動—情緒—認知研究的實際意義</h2>
+<p>以 <a href="#/post/acute-exercise-implicit-emotion-flanker-erp">單次運動、隱性情緒與側翼作業研究</a>為例，若 N1 條件差異改變，但反應時間、自陳或較晚 ERP 指標沒有同步改變，至少可能表示：早期處理改變但尚未轉化為行為、ERP 較敏感、結果受重疊成分或資料品質影響，或估計仍需獨立重現。</p>
+<p>專業寫法不應是「運動改善了 N1，因此改善情緒控制」，而可寫成：</p>
+<blockquote>
+<p>在預先指定的時窗與頭皮區域，A 條件相對 B 條件的平均振幅出現差異。依據作業操作與既有文獻，此結果與 X 歷程改變相容；但因該成分也可能受 Y 與 Z 影響，且行為結果未提供相同方向的證據，因此不能把此電位差異視為 X 的直接或唯一量測。</p>
+</blockquote>
+<p>這種寫法把觀察、理論與不確定性分開，也更接近 ERP 真正能支持的推論。</p>
+<h2>參考文獻（APA 7th）</h2>
+<ul>
+<li>Delorme, A., &amp; Makeig, S. (2004). EEGLAB: An open source toolbox for analysis of single-trial EEG dynamics including independent component analysis. <em>Journal of Neuroscience Methods, 134</em>(1), 9–21. <a href="https://doi.org/10.1016/j.jneumeth.2003.10.009">https://doi.org/10.1016/j.jneumeth.2003.10.009</a></li>
+<li>Fields, E. C., &amp; Kuperberg, G. R. (2020). Having your cake and eating it too: Flexibility and power with mass univariate statistics for ERP data. <em>Psychophysiology, 57</em>(2), e13468. <a href="https://doi.org/10.1111/psyp.13468">https://doi.org/10.1111/psyp.13468</a></li>
+<li>Folstein, J. R., &amp; Van Petten, C. (2008). Influence of cognitive control and mismatch on the N2 component of the ERP: A review. <em>Psychophysiology, 45</em>(1), 152–170. <a href="https://doi.org/10.1111/j.1469-8986.2007.00602.x">https://doi.org/10.1111/j.1469-8986.2007.00602.x</a></li>
+<li>Keil, A., Debener, S., Gratton, G., Junghöfer, M., Kappenman, E. S., Luck, S. J., Luu, P., Miller, G. A., &amp; Yee, C. M. (2014). Committee report: Publication guidelines and recommendations for studies using electroencephalography and magnetoencephalography. <em>Psychophysiology, 51</em>(1), 1–21. <a href="https://doi.org/10.1111/psyp.12147">https://doi.org/10.1111/psyp.12147</a></li>
+<li>Luck, S. J. (2014). <em>An introduction to the event-related potential technique</em> (2nd ed.). MIT Press. <a href="https://mitpress.mit.edu/9780262525855/an-introduction-to-the-event-related-potential-technique/">https://mitpress.mit.edu/9780262525855/an-introduction-to-the-event-related-potential-technique/</a></li>
+<li>Luck, S. J., Stewart, A. X., Simmons, A. M., &amp; Rhemtulla, M. (2021). Standardized measurement error: A universal metric of data quality for averaged event-related potentials. <em>Psychophysiology, 58</em>(6), e13793. <a href="https://doi.org/10.1111/psyp.13793">https://doi.org/10.1111/psyp.13793</a></li>
+<li>Makeig, S., Debener, S., Onton, J., &amp; Delorme, A. (2004). Mining event-related brain dynamics. <em>Trends in Cognitive Sciences, 8</em>(5), 204–210. <a href="https://doi.org/10.1016/j.tics.2004.03.008">https://doi.org/10.1016/j.tics.2004.03.008</a></li>
+<li>Polich, J. (2007). Updating P300: An integrative theory of P3a and P3b. <em>Clinical Neurophysiology, 118</em>(10), 2128–2148. <a href="https://doi.org/10.1016/j.clinph.2007.04.019">https://doi.org/10.1016/j.clinph.2007.04.019</a></li>
+</ul>
+</div></article>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p class="footer-name">Ting-Ting Wu</p>
+        <p id="footer-tagline">Exploring how physical activity influences the mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:tingwu.new@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+        <a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+        <a id="footer-disclaimer-link" href="#/disclaimer">Website statement</a>
+      </div>
+      <p id="footer-disclaimer-note" class="footer-disclaimer">This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.</p>
+      <p class="copyright">© <span id="year"></span> Ting-Ting Wu</p>
+    </footer>
+    <button id="top-link" class="top-link" type="button" aria-label="Back to top">↑</button>
+  </body>
+</html>

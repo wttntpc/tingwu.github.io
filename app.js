@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261223-01';
+const SITE_VERSION = '20261224-01';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -313,6 +313,8 @@ function closeMenu(returnFocus = false) {
 }
 
 const POSTS_DATA = [
+  {"id": "what-does-scalp-eeg-measure", "title": "EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差", "date": "2026-12-24", "category": "research-methods", "tags": ["EEG", "體積傳導", "參考電極", "反問題", "訊號處理"], "description": "頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。", "titleEn": "What Does Scalp EEG Actually Measure? From Neuronal Activity to Tiny Voltage Differences", "descriptionEn": "Scalp EEG records voltage differences between electrodes, not thoughts. Follow the path from neural currents through volume conduction, referencing and preprocessing to see what EEG can and cannot answer."},
+  {"id": "erp-components-not-brain-buttons", "title": "N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？", "date": "2026-12-24", "category": "research-methods", "tags": ["ERP", "N2", "P3", "EEG", "事件相關電位"], "description": "看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。", "titleEn": "N1, N2 and P3 Are Not Three Buttons in the Brain: Where Do ERP Components Come From?", "descriptionEn": "When a study reports a smaller N2 or a larger P3 after exercise, do not translate it straight into inhibition or attention. See how epoching and averaging create ERP components and where interpretation should stop."},
   {"id": "fibonacci-rabbits-model", "title": "費波納契的兔子：每月增加的兔子從哪裡來？", "date": "2026-12-23", "category": "popular-science", "tags": ["動物科普系列", "費波納契數列", "數學模型", "遞迴", "科學史"], "description": "用一張數兔對的圖拆解前兩項相加的由來，分清原書與現代教材的起始條件，再看向日葵為什麼不一定遵循同一個數列。", "titleEn": "Fibonacci’s Rabbits: Where Do the New Pairs Come From?", "descriptionEn": "Count rabbit pairs in a diagram, see why the two preceding terms add up, and distinguish the model from what researchers observe in sunflowers.", "bodyEn": true},
   {"id": "learned-helplessness", "title": "為什麼明明有機會，卻不想再試？認識「習得性無助」", "date": "2026-12-22", "category": "popular-science", "tags": ["習得性無助", "心理學", "可控制性", "壓力", "學習"], "description": "用三組實驗示意圖和一個按鈕的機率例子，讀懂習得性無助、行動能否改變結果，以及五十年後的神經科學修正。", "titleEn": "Why Do We Stop Trying Even When Things Change? Understanding Learned Helplessness", "descriptionEn": "A three-group experiment diagram and a simple probability example explain learned helplessness, controllability, and the later neuroscience reinterpretation.", "bodyEn": true},
   {"id": "self-control-life-course-dunedin", "title": "趁年輕累積什麼？一項追蹤 30 年的研究，談「自我控制」", "date": "2026-11-21", "category": "popular-science", "tags": ["人生成長", "自我控制", "長期追蹤", "執行功能", "文獻導讀"], "description": "追蹤 1,037 位孩子到 32 歲：童年的自我控制預測成年後的健康、財富與犯罪紀錄，呈現連續的梯度；本文整理發現、青少年「陷阱」與重要限制，並說明哪些延伸是推論。", "titleEn": "What Should You Build While You Are Young? A 30-Year Study on Self-Control", "descriptionEn": "A cohort of 1,037 children followed to age 32: childhood self-control predicted adult health, wealth, and criminal records along a continuous gradient. This guide covers the findings, the adolescent \"snares,\" the key limits, and which extensions are inference.", "bodyEn": true},

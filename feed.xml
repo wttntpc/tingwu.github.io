@@ -5,7 +5,21 @@
     <link>https://wttntpc.github.io/tingwu.github.io/</link>
     <description>運動、情緒與認知的研究筆記與科普文章 / Research notes and popular-science articles on exercise, emotion, and cognition.</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Tue, 22 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/</guid>
+      <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+      <description>頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。</description>
+    </item>
+    <item>
+      <title>N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/erp-components-not-brain-buttons/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/erp-components-not-brain-buttons/</guid>
+      <pubDate>Wed, 23 Dec 2026 16:00:00 GMT</pubDate>
+      <description>看到「運動後 N2 變小」或「P3 變大」，不要急著翻成抑制力或注意力。從 EEG 切段與平均，說明 ERP 成分的判讀界線。</description>
+    </item>
     <item>
       <title>費波納契的兔子：每月增加的兔子從哪裡來？</title>
       <link>https://wttntpc.github.io/tingwu.github.io/p/fibonacci-rabbits-model/</link>
@@ -131,20 +145,6 @@
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/hrv-three-device-analysis-practice/</guid>
       <pubDate>Tue, 22 Sep 2026 16:00:00 GMT</pubDate>
       <description>以兩人三設備先導專案為例，拆解共同時間窗、R peak、BBI／RRI 品質控制、HRV 指標、敏感度分析與重複量測一致性限制。</description>
-    </item>
-    <item>
-      <title>貝氏因果推論學習筆記 02：沒有隨機實驗，傾向分數能幫上什麼忙？</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-02/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-02/</guid>
-      <pubDate>Mon, 21 Sep 2026 16:00:00 GMT</pubDate>
-      <description>從觀察性資料的混淆問題出發，理解傾向分數、交換性與重疊性，並區分有限母體和超母體推論回答的不同問題。</description>
-    </item>
-    <item>
-      <title>貝氏因果推論學習筆記 01：兩組平均數不同，為什麼還不等於因果效果？</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-01/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-01/</guid>
-      <pubDate>Mon, 14 Sep 2026 16:00:00 GMT</pubDate>
-      <description>從 TMS 例子理解潛在結果、反事實、隨機分派、混淆與因果識別，並釐清 Bayesian 建模之前必須先回答的研究問題。</description>
     </item>
   </channel>
 </rss>
