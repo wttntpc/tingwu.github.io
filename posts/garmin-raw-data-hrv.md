@@ -5,7 +5,7 @@
 > **先記住三句話**：HRV 是心搏間期的變異，不是平均心率；腕式手錶 PPG 量到的是脈搏波，因此嚴格說是 PRV；任何指標都必須連同設備、姿勢、呼吸、量測長度與資料清理方式一起解讀。
 
 <figure class="article-figure">
-  <img src="assets/hrv-ecg-ppg-measurement-chain.png" alt="ECG 由相鄰 R 波得到 RRI，腕式 PPG 由相鄰脈搏波得到 BBI；脈搏到達時間與動作、壓力及汗水使兩者不能直接畫上等號" loading="lazy">
+  <img src="assets/hrv-ecg-ppg-measurement-chain.webp" alt="ECG 由相鄰 R 波得到 RRI，腕式 PPG 由相鄰脈搏波得到 BBI；脈搏到達時間與動作、壓力及汗水使兩者不能直接畫上等號" loading="lazy">
   <figcaption>ECG-HRV 與 PPG-PRV 的測量鏈概念圖。這是教學示意，不是原始實驗資料；PPG 與 ECG 之間還隔著脈搏到達時間與裝置演算法。</figcaption>
 </figure>
 
@@ -193,7 +193,7 @@ BBI 不可 forward fill。把上一個 BBI 複製到其他 timestamps，會憑�
 本篇以 Garmin 腕式 PPG 匯出的 beat-to-beat interval（BBI）為主要資料情境，目的不是把消費型穿戴裝置包裝成臨床 ECG，而是建立一條可重現的分析鏈：明確定義測量構念、保留原始時間與缺口、分開處理 peak-detection artifact 與真正 missing segment，再選擇和資料長度、設備效度及研究問題相符的 HRV／PRV 指標。
 
 <figure class="article-figure">
-  <img src="assets/hrv-ecg-ppg-measurement-chain.png" alt="ECG RRI 與腕式 PPG BBI 量測鏈及 PPG 的動作、接觸壓力和汗水干擾" loading="lazy">
+  <img src="assets/hrv-ecg-ppg-measurement-chain.webp" alt="ECG RRI 與腕式 PPG BBI 量測鏈及 PPG 的動作、接觸壓力和汗水干擾" loading="lazy">
   <figcaption>概念圖：ECG 的 electrical fiducial point 與 PPG 的 peripheral pulse fiducial point 不同；pulse arrival time variability 與訊號處理使 PRV 不能被假定為 HRV。</figcaption>
 </figure>
 

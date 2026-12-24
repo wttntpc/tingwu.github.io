@@ -110,7 +110,7 @@
 </blockquote>
 <p>我希望 AI 不只在我打開電腦時回答問題，而是每天早上主動把值得閱讀的學術文章送到手機。這篇文章記錄我的實際做法：讓 Hermes Agent 搜尋與整理文獻、用 cron 在每天上午 8 點啟動任務，再透過 Telegram 把結果送給我。</p>
 <figure class="article-figure">
-  <img src="assets/hermes-academic-brief-workflow.png" alt="學術文獻經過搜尋、查核與排程後，由電腦上的 AI Agent 傳送到手機" loading="lazy">
+  <img src="assets/hermes-academic-brief-workflow.webp" alt="學術文獻經過搜尋、查核與排程後，由電腦上的 AI Agent 傳送到手機" loading="lazy">
   <figcaption>我的每日流程：找文獻 → 核對來源 → 定時執行 → 傳送到手機。</figcaption>
 </figure><blockquote>
 <p>這不是「讓 AI 每天替我讀完論文」，而是建立一份準時送達、保留來源、可以再人工判斷的閱讀清單。</p>
@@ -270,11 +270,11 @@ hermes
 <p><strong>成功長這樣 👉 Bot 已建立</strong>：BotFather 會顯示建立完成、提供 bot 連結，並回傳一串類似 <code>123456789:[已遮蔽]</code> 的 token。若要截圖，只保留「建立完成」與 bot username；完整 token 不應出現在圖片裡。</p>
 </blockquote>
 <figure class="article-figure">
-  <img src="assets/hermes-botfather-public-guide.png" alt="Telegram 官方 BotFather 的公開指令畫面，包含 newbot 與 token 等命令" loading="lazy">
+  <img src="assets/hermes-botfather-public-guide.webp" alt="Telegram 官方 BotFather 的公開指令畫面，包含 newbot 與 token 等命令" loading="lazy">
   <figcaption>成功畫面 1：確認帳號是有藍色驗證標章的官方 BotFather，再使用 <code>/newbot</code> 建立 bot。這張公開版截圖不含任何私人 token。</figcaption>
 </figure><p>接著查出自己的數字型 Telegram user ID。這不是 <code>@username</code>，而是一串數字；可用 Telegram 的 <code>@userinfobot</code> 查詢。</p>
 <figure class="article-figure">
-  <img src="assets/hermes-telegram-user-id-redacted.png" alt="Telegram ID 查詢結果，數字型 user ID 已以不透明色塊完整遮蔽" loading="lazy">
+  <img src="assets/hermes-telegram-user-id-redacted.webp" alt="Telegram ID 查詢結果，數字型 user ID 已以不透明色塊完整遮蔽" loading="lazy">
   <figcaption>成功畫面 2：查詢結果會出現數字型 user ID。圖中兩處 ID 均已完整遮蔽；實際數字只應填入 Hermes 的 allowed users 設定，不應放進文章或 GitHub。</figcaption>
 </figure><h2>第四步：讓 Hermes 連上 Telegram</h2>
 <p>回到電腦執行：</p>
@@ -285,14 +285,14 @@ hermes
 <pre><code class="language-bash">hermes gateway
 </code></pre>
 <figure class="article-figure">
-  <img src="assets/hermes-gateway-start-public.png" alt="Windows PowerShell 顯示 Hermes Gateway Starting 與 cron scheduler 啟動畫面" loading="lazy">
+  <img src="assets/hermes-gateway-start-public.webp" alt="Windows PowerShell 顯示 Hermes Gateway Starting 與 cron scheduler 啟動畫面" loading="lazy">
   <figcaption>成功畫面 3：終端機出現 <code>Hermes Gateway Starting</code>，並顯示 messaging platforms 與 cron scheduler。這只代表 gateway 程序已開始；仍須用下一張圖的 Telegram 實際回覆確認連線成功。</figcaption>
 </figure><p>回到 Telegram，開啟剛建立的 bot 並傳送一則測試訊息。收到 Hermes 回覆後，在同一個對話輸入：</p>
 <blockquote>
 <p><strong>成功長這樣 👉 第一次測試回覆</strong>：你傳送「請只回覆：連線成功」，bot 在同一個聊天室回覆「連線成功」。如果看到 <code>Unauthorized</code>、<code>Forbidden</code> 或完全沒有回覆，尚未成功，先檢查 gateway、token 與 allowed user ID。</p>
 </blockquote>
 <figure class="article-figure">
-  <img src="assets/hermes-telegram-first-reply-redacted.png" alt="Hermes Telegram bot 第一次測試回覆，bot 名稱、帳號、姓名與聊天資訊均已遮蔽" loading="lazy">
+  <img src="assets/hermes-telegram-first-reply-redacted.webp" alt="Hermes Telegram bot 第一次測試回覆，bot 名稱、帳號、姓名與聊天資訊均已遮蔽" loading="lazy">
   <figcaption>成功畫面 4：bot 已能在同一個 Telegram 聊天室回覆。公開版已裁除帳號側欄與頭像，並遮蔽自建 bot 名稱、個人姓名及私人引用內容；畫面只保留不具識別性的測試問候。</figcaption>
 </figure><pre><code class="language-text">/sethome
 </code></pre>
@@ -413,7 +413,7 @@ hermes gateway status
 </blockquote>
 <p>這個工作流把 Hermes Agent 當作長時間運行的執行層，以支援工具呼叫的雲端免費模型或本機模型作為推理層，使用 Hermes cron 建立每日排程，最後由 Telegram gateway 把結果送到指定 home channel。</p>
 <figure class="article-figure">
-  <img src="assets/hermes-academic-brief-workflow.png" alt="文獻來源經 AI Agent 查核與排程後傳送至手機的系統架構" loading="lazy">
+  <img src="assets/hermes-academic-brief-workflow.webp" alt="文獻來源經 AI Agent 查核與排程後傳送至手機的系統架構" loading="lazy">
   <figcaption>系統邊界：模型負責整理，Hermes 負責工具與排程，Telegram 負責傳送；原始來源仍需由研究者核對。</figcaption>
 </figure><figure class="telegram-preview">
   <div class="telegram-phone" role="img" aria-label="Telegram 每日學術文獻推送格式示意">
@@ -522,10 +522,10 @@ hermes config set cron.model &lt;目前已驗證的免費模型-id&gt;
 <p><strong>成功長這樣 👉 BotFather 已完成</strong>：畫面會顯示 bot 建立完成、bot 連結與 token。token 只存入 Hermes 的安全設定；教學截圖應把整串 token 完全遮住，而不是只遮其中幾碼。</p>
 </blockquote>
 <figure class="article-figure">
-  <img src="assets/hermes-botfather-public-guide.png" alt="Telegram 官方 BotFather 的公開指令畫面，包含 newbot 與 token 等命令" loading="lazy">
+  <img src="assets/hermes-botfather-public-guide.webp" alt="Telegram 官方 BotFather 的公開指令畫面，包含 newbot 與 token 等命令" loading="lazy">
   <figcaption>BotFather 公開教學畫面：確認藍色驗證標章後使用 <code>/newbot</code>；圖中沒有私人 token。</figcaption>
 </figure><figure class="article-figure">
-  <img src="assets/hermes-telegram-user-id-redacted.png" alt="Telegram ID 查詢結果，數字型 user ID 已以不透明色塊完整遮蔽" loading="lazy">
+  <img src="assets/hermes-telegram-user-id-redacted.webp" alt="Telegram ID 查詢結果，數字型 user ID 已以不透明色塊完整遮蔽" loading="lazy">
   <figcaption>Numeric user ID 查詢範例：兩處 ID 都已完整遮蔽。實際值只用於 allowed users 設定，不進文章或 GitHub。</figcaption>
 </figure><p>推薦使用互動式設定：</p>
 <pre><code class="language-bash">hermes gateway setup
@@ -547,14 +547,14 @@ TELEGRAM_ALLOWED_USERS=&lt;your-numeric-user-id&gt;
 <pre><code class="language-bash">hermes gateway
 </code></pre>
 <figure class="article-figure">
-  <img src="assets/hermes-gateway-start-public.png" alt="Windows PowerShell 顯示 Hermes Gateway Starting 與 cron scheduler 啟動畫面" loading="lazy">
+  <img src="assets/hermes-gateway-start-public.webp" alt="Windows PowerShell 顯示 Hermes Gateway Starting 與 cron scheduler 啟動畫面" loading="lazy">
   <figcaption>Gateway 前景啟動畫面：程序已開始承載 messaging platforms 與 cron scheduler；是否真正連線仍要以 Telegram 測試回覆判定。</figcaption>
 </figure><p>Telegram 能正常回覆後，在預計接收排程結果的 DM 或群組傳送：</p>
 <blockquote>
 <p><strong>成功長這樣 👉 Gateway 已連線</strong>：在 Telegram 傳送「請只回覆：連線成功」，同一個 bot 對話收到正常回答；Hermes 前景終端機沒有 <code>Unauthorized</code>、allowlist 或連線錯誤。</p>
 </blockquote>
 <figure class="article-figure">
-  <img src="assets/hermes-telegram-first-reply-redacted.png" alt="Hermes Telegram bot 第一次測試回覆，帳號側欄、bot 名稱、姓名與私人內容均已移除或遮蔽" loading="lazy">
+  <img src="assets/hermes-telegram-first-reply-redacted.webp" alt="Hermes Telegram bot 第一次測試回覆，帳號側欄、bot 名稱、姓名與私人內容均已移除或遮蔽" loading="lazy">
   <figcaption>Telegram 第一次回覆範例：公開版已裁除帳號側欄與頭像，並遮蔽自建 bot 名稱、個人姓名及私人引用內容。</figcaption>
 </figure><pre><code class="language-text">/sethome
 </code></pre>
@@ -735,13 +735,6 @@ hermes cron remove daily-science-brief
 <h2>延伸閱讀</h2>
 <ul>
 <li><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent 官方專案</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/getting-started/installation.md">Hermes 安裝文件</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/messaging/telegram.md">Hermes Telegram 設定文件</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/cron.md">Hermes Scheduled Tasks 文件</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/skills.md">Hermes Skills System 文件</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/features/honcho.md">Hermes Honcho Memory 文件</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/windows-wsl-quickstart.md">Hermes Windows WSL2 指南</a></li>
-<li><a href="https://github.com/NousResearch/hermes-agent/blob/main/website/docs/user-guide/windows-native.md">Hermes 原生 Windows 指南</a></li>
 <li><a href="https://hermes.smart4a.tw/">Smart4A：Hermes Agent 安裝速查</a>（概念與教材編排參考；版本與指令以官方文件為準）</li>
 </ul>
 </div></article>
