@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261224-02';
+const SITE_VERSION = '20261224-03';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -564,17 +564,6 @@ async function renderHome() {
   const allPosts = newestFirst((await getPosts()).filter(post => post.id !== 'publications' && post.category !== 'learning-foundations'));
   const posts = allPosts.slice(0, 2);
   const c = t();
-  const overview = lang === 'zh' ? [
-    ['研究主軸', c.focuses.length, '查看專長', '#/about/skills'],
-    ['公開文章', allPosts.length, '瀏覽文章', '#/blog'],
-    ['精選發表', c.featuredPublications.length, '查看發表', '#/publications'],
-    ['學習路徑', 8, '開始學習', '#/learning']
-  ] : [
-    ['Research areas', c.focuses.length, 'View expertise', '#/about/skills'],
-    ['Public articles', allPosts.length, 'Browse articles', '#/blog'],
-    ['Selected works', c.featuredPublications.length, 'View publications', '#/publications'],
-    ['Learning paths', 8, 'Start learning', '#/learning']
-  ];
   const portal = lang === 'zh' ? {
     eyebrow: '研究入口',
     title: '從你想做的事開始',
@@ -611,16 +600,13 @@ async function renderHome() {
         <div class="profile-links"><a class="profile-primary" href="#/research">${lang === 'zh' ? '查看研究' : 'View research'}</a><a href="#/blog">${lang === 'zh' ? '閱讀文章' : 'Read writing'}</a><a href="mailto:tingwu.new@gmail.com">${c.contact}</a><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
       </div>
     </section>
-    <nav class="home-overview" aria-label="${lang === 'zh' ? '研究與內容概覽' : 'Research and content overview'}">
-      ${overview.map((item, index) => `<a href="${item[3]}" class="overview-item${index === 1 ? ' overview-item-primary' : ''}"><span>${item[0]}</span><strong>${item[1]}</strong><small>${item[2]} →</small></a>`).join('')}
-    </nav>
     <section class="home-portal" aria-labelledby="home-portal-title">
       <header class="home-portal-intro"><p>${portal.eyebrow}</p><h2 id="home-portal-title">${portal.title}</h2><span>${portal.lead}</span></header>
       <ol class="home-portal-list">${portal.items.map((item, index) => `<li class="${index === 0 ? 'home-portal-featured' : ''}"><a href="${item[4]}" ${item[4].startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><span>${item[0]}</span><div><h3>${item[1]}</h3><p>${item[2]}</p><small>${item[3]}</small></div><i aria-hidden="true">${item[4].startsWith('http') ? '↗' : '→'}</i></a></li>`).join('')}</ol>
     </section>
     <div class="home-editorial-grid">
-      <section class="home-block research-section"><h2>${c.selectedAreas}</h2><div class="pillar-grid">${c.focuses.map(item => `<a class="pillar-card" href="#/about/skills"><b>${item[0]}</b><span>${item[1]}</span></a>`).join('')}</div></section>
-      <section class="home-block featured-publications"><div class="block-heading"><h2>${c.featuredTitle}</h2><a href="#/publications">${c.allPublications}</a></div><div class="publication-preview-list">${c.featuredPublications.map(item => `<a href="#/publications" class="publication-preview"><span>${item[0]}</span><div><b>${item[1]}</b><small>${item[2]}</small></div></a>`).join('')}</div></section>
+      <section class="home-block featured-publications"><div class="block-heading"><h2>${c.featuredTitle}</h2><a href="#/publications">${c.allPublications}</a></div><div class="publication-preview-list">${c.featuredPublications.slice(0, 3).map(item => `<a href="#/publications" class="publication-preview"><span>${item[0]}</span><div><b>${item[1]}</b><small>${item[2]}</small></div></a>`).join('')}</div></section>
+      <section class="home-block latest-section"><div class="block-heading"><h2>${c.latestTitle}</h2><a href="#/blog">${c.allPosts}</a></div><div class="post-list">${posts.map(postRow).join('')}</div></section>
     </div>
     <section class="home-projects" aria-labelledby="home-projects-title">
       <header class="home-projects-heading"><p>${lang === 'zh' ? '實作專案 · 01' : 'Built project · 01'}</p><h2 id="home-projects-title">${lang === 'zh' ? '研究工具與專案' : 'Research tools & projects'}</h2></header>
@@ -629,11 +615,6 @@ async function renderHome() {
         <div class="home-project-copy"><p>${lang === 'zh' ? '整合運動防護與緊急救護相關進修資訊，協助快速搜尋、篩選與追蹤課程。' : 'A searchable course tracker for continuing education in athletic training and emergency medical care.'}</p><ul aria-label="${lang === 'zh' ? '專案技術' : 'Project technologies'}"><li>Vercel</li><li>Supabase</li><li>${lang === 'zh' ? '資料整理' : 'Data curation'}</li></ul></div>
         <div class="home-project-actions"><a class="project-action-primary" href="https://at-emt-1-course-radar.vercel.app/" target="_blank" rel="noopener noreferrer">${lang === 'zh' ? '開啟工具 ↗' : 'Open tool ↗'}</a><a href="#/post/at-emt-1-course-radar">${lang === 'zh' ? '閱讀開發紀錄 →' : 'Read build notes →'}</a></div>
       </div>
-    </section>
-    <section class="home-block latest-section"><div class="block-heading"><h2>${c.latestTitle}</h2><a href="#/blog">${c.allPosts}</a></div><div class="post-list">${posts.map(postRow).join('')}</div></section>
-    <section class="home-lab-preview" aria-labelledby="home-lab-title">
-      <div class="home-lab-copy"><p>${lang === 'zh' ? '互動實驗 · 01' : 'Interactive experiments · 01'}</p><h2 id="home-lab-title">${lang === 'zh' ? '用自己的反應時間理解腦與行為' : 'Understand brain and behavior through your own response times'}</h2><p>${lang === 'zh' ? '先預測、親自作答、查看結果，再理解注意力如何被線索引導。第一個 Posner 空間提示作業已開放體驗。' : 'Predict, respond, inspect your result, and learn how cues guide attention. The first Posner spatial cueing task is ready to try.'}</p><a href="#/lab">${lang === 'zh' ? '進入互動實驗室 →' : 'Enter the interactive lab →'}</a></div>
-      <div class="home-lab-visual" aria-hidden="true"><span>←</span><i>+</i><b>●</b></div>
     </section>
   </div>`;
 }

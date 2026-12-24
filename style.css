@@ -1297,3 +1297,7 @@ body:has(.ecg-progress:not([hidden])) .version-bar { top: 96px; }
 .hhsa-presets button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
 @media (max-width: 460px) { .tf-table { font-size: .72rem; } .tf-table th, .tf-table td { padding: .5rem .3rem; } }
 @media (max-width: 600px) { .tf-page .hhsa-chart text { font-size: 17px; } }
+/* Home: latest posts now share a column with the featured publications */
+.home-editorial-grid .latest-section .post-list { grid-template-columns: 1fr; }
+.home-editorial-grid .latest-section .post-card { min-height: 0; padding: 1.1rem 1rem 1.2rem 0; border-right: 0; border-bottom: 1px solid var(--tertiary); }
+.home-editorial-grid .latest-section .post-card:last-child { border-bottom: 0; }

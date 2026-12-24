@@ -50,9 +50,10 @@ test('research interests are bilingual, broad, and linked from the About and Res
 
 test('home presents a clear research-first path before projects and latest posts', () => {
   const home = app.slice(app.indexOf('async function renderHome()'), app.indexOf('const researchAgenda'));
-  const order = ['home-portal', 'home-editorial-grid', 'home-projects', 'latest-section', 'home-lab-preview'].map(key => home.indexOf(key));
+  const order = ['home-portal', 'home-editorial-grid', 'latest-section', 'home-projects'].map(key => home.indexOf(key));
   assert.ok(order.every(i => i >= 0), 'all home blocks present');
   assert.deepEqual([...order].sort((a, b) => a - b), order, 'blocks appear in research-first order');
+  assert.doesNotMatch(home, /home-overview|home-lab-preview|pillar-card/, 'duplicate home blocks stay removed');
   assert.match(home, /profile-primary[^>]+href="#\/research"/);
   assert.match(home, /mailto:tingwu\.new@gmail\.com/);
   assert.match(app, /heroTagline/);
