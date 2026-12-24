@@ -86,6 +86,8 @@ Welch PSD 會把長資料切成重疊小段、每段加窗後計算 periodogram�
 
 延伸理解最後一列，可閱讀[從 EMD、瞬時頻率到 HHSA](#/post/hhsa-nonlinear-eeg)。
 
+想親手比較窗長與小波週期數如何改變時間與頻率解析度，可使用[互動示範：FFT、短時傅立葉與小波](#/lab/fft-wavelet)。
+
 ## 一份不容易漏步驟的 EEG 檢查表
 
 1. sampling rate 與 anti-aliasing filter 是否足以涵蓋目標頻率？
@@ -103,6 +105,7 @@ Welch PSD 會把長資料切成重疊小段、每段加窗後計算 periodogram�
 - [我的 EEG, ERP NotebookLM](https://notebook.google.com/notebook/20b5bdeb-f540-4ee3-82fa-818ec3f08aa9)（可能需要登入與權限）
 - [EEG 前處理不是按下按鈕](#/post/eeg-preprocessing-principles)
 - [從 EMD、瞬時頻率到 HHSA](#/post/hhsa-nonlinear-eeg)
+- [互動示範：FFT、短時傅立葉與小波，差別在「窗」](#/lab/fft-wavelet)
 
 <!-- PROFESSIONAL -->
 

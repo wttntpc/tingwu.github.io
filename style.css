@@ -1276,3 +1276,24 @@ body:has(.ecg-progress:not([hidden])) .version-bar { top: 96px; }
   .footer-links { gap: .4rem 1.1rem; }
   .footer-links a { padding: .75rem 0; }
 }
+
+/* FFT / STFT / wavelet comparison lab (tf-compare-ui.js) */
+.tf-map { position: relative; }
+.tf-map .tf-axes { position: relative; z-index: 1; background: transparent; }
+.tf-map .tf-canvas { position: absolute; z-index: 0; display: block; image-rendering: auto; }
+.tf-map { background: var(--paper); border: 1px solid var(--tertiary); border-radius: var(--radius); }
+.tf-map .tf-axes { border: 0; }
+.tf-frame { stroke: var(--secondary); stroke-width: 1; }
+.tf-edge { fill: none; stroke: var(--primary); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .75; }
+.tf-line { fill: none; stroke: var(--accent); stroke-width: 1.2; }
+.tf-line-fft { stroke-width: 1.8; }
+.tf-scale { display: flex; align-items: center; gap: .5rem; margin-top: .5rem; color: var(--secondary); font-size: .72rem; }
+.tf-scale i { width: 9rem; height: .6rem; border: 1px solid var(--tertiary); background: linear-gradient(90deg, rgb(250,247,240), rgb(14,78,96)); }
+.tf-scale em { font-style: normal; }
+.tf-table { width: 100%; border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+.tf-table th, .tf-table td { padding: .55rem .6rem; border-bottom: 1px solid var(--tertiary); text-align: left; }
+.tf-table thead th { color: var(--secondary); font-size: .74rem; }
+.tf-note { max-width: 46rem; margin: .6rem 0 0; color: var(--secondary); font-size: .76rem; line-height: 1.8; }
+.hhsa-presets button[aria-pressed="true"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+@media (max-width: 460px) { .tf-table { font-size: .72rem; } .tf-table th, .tf-table td { padding: .5rem .3rem; } }
+@media (max-width: 600px) { .tf-page .hhsa-chart text { font-size: 17px; } }

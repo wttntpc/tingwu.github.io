@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261224-01';
+const SITE_VERSION = '20261224-02';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -693,7 +693,8 @@ const researchPageContent = {
       ['emotion-gonogo', '情緒與動作：情緒臉孔 Go/No-Go', '情緒與任務目標相關時，表情才會改變反應嗎？'],
       ['face-judgment', '情緒知覺：表情判斷曲線', '模糊的臉，你會看成開心還是難過？'],
       ['emotional-conflict', '情緒控制：情緒衝突作業（ECT）', '臉孔與文字唱反調時，你會被干擾嗎？'],
-      ['hhsa', '訊號：振幅調變與包絡', '誰在調變誰？']
+      ['hhsa', '訊號：振幅調變與包絡', '誰在調變誰？'],
+      ['fft-wavelet', '訊號：FFT、短時傅立葉與小波', '三種看法，差別在「窗」']
     ],
     frameworkLabel: '研究框架', frameworkCaveat: '示意圖，簡化呈現研究變項間的關係，非統計模型或因果推論結果。',
     demoOpen: '開始 →',
@@ -710,7 +711,8 @@ const researchPageContent = {
       ['emotion-gonogo', 'Emotion and action: emotional-face Go/No-Go', 'Do expressions change responses only when emotion is relevant to the goal?'],
       ['face-judgment', 'Emotion perception: facial-expression judgment curve', 'Do you read an ambiguous face as happy or sad?'],
       ['emotional-conflict', 'Emotion control: Emotional Conflict Task (ECT)', 'Will a conflicting face and word interfere with you?'],
-      ['hhsa', 'Signals: amplitude modulation and the envelope', 'Who modulates whom?']
+      ['hhsa', 'Signals: amplitude modulation and the envelope', 'Who modulates whom?'],
+      ['fft-wavelet', 'Signals: FFT, short-time Fourier and wavelets', 'Three views; the difference is the window']
     ],
     frameworkLabel: 'Research framework', frameworkCaveat: 'Simplified schematic of how these variables relate — not a statistical model or a causal claim.',
     demoOpen: 'Start →',
@@ -2367,6 +2369,7 @@ async function router() {
     else if (path === '/lab/emotional-conflict') window.EmotionalConflictUI.renderEmotionalConflict(app, lang);
     else if (path === '/lab/face-judgment') window.LabGamesUI.renderFaceJudgment(app, lang);
     else if (path === '/lab/hhsa') window.HhsaIntuitionUI.renderHhsaIntuition(app, lang);
+    else if (path === '/lab/fft-wavelet') window.TfCompareUI.renderTfCompare(app, lang);
     else if (path === '/interests') renderInterests();
     else if (path === '/publications') await renderPublications();
     else if (path === '/blog' || path.startsWith('/blog/')) await renderBlog(path.split('/')[2] || 'all');

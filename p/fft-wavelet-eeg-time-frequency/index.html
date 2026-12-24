@@ -28,24 +28,26 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261224-01" />
+    <link rel="stylesheet" href="style.css?v=20261224-02" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261224-01" defer></script>
-    <script src="posner-task.js?v=20261224-01" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261224-01" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261224-01" defer></script>
-    <script src="face-images.js?v=20261224-01" defer></script>
-    <script src="face-judgment-task.js?v=20261224-01" defer></script>
-    <script src="lab-games-ui.js?v=20261224-01" defer></script>
-    <script src="emotional-conflict-task.js?v=20261224-01" defer></script>
-    <script src="emotional-conflict-ui.js?v=20261224-01" defer></script>
-    <script src="hhsa-intuition.js?v=20261224-01" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261224-01" defer></script>
-    <script src="ecg-progress.js?v=20261224-01" defer></script>
-    <script src="face-squish.js?v=20261224-01" defer></script>
-    <script src="face-squish-ui.js?v=20261224-01" defer></script>
-    <script src="interactive-lab.js?v=20261224-01" defer></script>
-    <script src="app.js?v=20261224-01" defer></script>
+    <script src="conflict-task.js?v=20261224-02" defer></script>
+    <script src="posner-task.js?v=20261224-02" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261224-02" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261224-02" defer></script>
+    <script src="face-images.js?v=20261224-02" defer></script>
+    <script src="face-judgment-task.js?v=20261224-02" defer></script>
+    <script src="lab-games-ui.js?v=20261224-02" defer></script>
+    <script src="emotional-conflict-task.js?v=20261224-02" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261224-02" defer></script>
+    <script src="hhsa-intuition.js?v=20261224-02" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261224-02" defer></script>
+    <script src="tf-compare.js?v=20261224-02" defer></script>
+    <script src="tf-compare-ui.js?v=20261224-02" defer></script>
+    <script src="ecg-progress.js?v=20261224-02" defer></script>
+    <script src="face-squish.js?v=20261224-02" defer></script>
+    <script src="face-squish-ui.js?v=20261224-02" defer></script>
+    <script src="interactive-lab.js?v=20261224-02" defer></script>
+    <script src="app.js?v=20261224-02" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -185,6 +187,7 @@
 </tr>
 </tbody></table>
 <p>延伸理解最後一列，可閱讀<a href="#/post/hhsa-nonlinear-eeg">從 EMD、瞬時頻率到 HHSA</a>。</p>
+<p>想親手比較窗長與小波週期數如何改變時間與頻率解析度，可使用<a href="#/lab/fft-wavelet">互動示範：FFT、短時傅立葉與小波</a>。</p>
 <h2>一份不容易漏步驟的 EEG 檢查表</h2>
 <ol>
 <li>sampling rate 與 anti-aliasing filter 是否足以涵蓋目標頻率？</li>
@@ -202,6 +205,7 @@
 <li><a href="https://notebook.google.com/notebook/20b5bdeb-f540-4ee3-82fa-818ec3f08aa9">我的 EEG, ERP NotebookLM</a>（可能需要登入與權限）</li>
 <li><a href="#/post/eeg-preprocessing-principles">EEG 前處理不是按下按鈕</a></li>
 <li><a href="#/post/hhsa-nonlinear-eeg">從 EMD、瞬時頻率到 HHSA</a></li>
+<li><a href="#/lab/fft-wavelet">互動示範：FFT、短時傅立葉與小波，差別在「窗」</a></li>
 </ul>
 </div>
     <div class="article-version markdown-body" data-version-content="professional"><p>FFT、STFT 與 wavelet transform 都可視為把訊號投影到一組分析函數，但其基底的時間支撐與參數化方式不同。方法選擇應由 estimand 決定：global spectrum、event-related power、phase consistency、burst timing 或 cross-frequency structure 不是同一個問題。</p>
