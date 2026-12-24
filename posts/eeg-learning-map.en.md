@@ -15,6 +15,10 @@ EEG measures how the electrical potential on the scalp changes over time. Its te
 
 For every processing step, answer: "What does it change? What is the basis for it? Could it remove real signal? How do I report it with before-and-after plots and counts?" If you only remember where the buttons are, you do not yet understand the analysis.
 
+## Further resource: an interactive EEG learning site
+
+[EEGSimLab](https://eegsimlab.org/) is a free teaching site from a Wayne State University team. It is in English and uses synthetic EEG to explain critical care EEG patterns (ACNS 2021 terminology) step by step, and works well on a phone. It leans clinical, so it differs from the research focus of this learning map, but it is a useful aid for seeing what the patterns look like. It is for education only and not for clinical decisions; the content and design are © Wayne State University, so please follow its [terms of use](https://eegsimlab.org/terms-of-use.html).
+
 <!-- PROFESSIONAL -->
 # EEG Learning Map: From Neurophysiology and Equipment to Reproducible Analysis
 
