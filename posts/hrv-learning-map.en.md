@@ -15,6 +15,8 @@ HRV (heart rate variability) describes how the intervals between consecutive hea
 
 In each analysis, first plot the raw signal, the beat detection, and the interval series, then explain the deletion and interpolation rules, and only then look at the HRV indices. When comparing rest with exercise, or different fitness levels or exercise habits, first confirm that the measurement conditions and data quality are comparable.
 
+To see how SDNN, RMSSD, the spectrum and the Poincaré plot are all computed from one interval series, and how breathing and wrong intervals change them, try the [interactive demo: where HRV numbers come from](#/lab/hrv) (simulated data, not a personal assessment).
+
 > HRV can reflect some aspects of autonomic cardiac regulation, but it is not a single diagnostic tool for stress, health, or "sympathetic/parasympathetic balance".
 
 ## Daily learning progress

@@ -28,27 +28,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261224-04" />
+    <link rel="stylesheet" href="style.css?v=20261225-01" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261224-04" defer></script>
-    <script src="posner-task.js?v=20261224-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261224-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261224-04" defer></script>
-    <script src="face-images.js?v=20261224-04" defer></script>
-    <script src="face-judgment-task.js?v=20261224-04" defer></script>
-    <script src="lab-games-ui.js?v=20261224-04" defer></script>
-    <script src="emotional-conflict-task.js?v=20261224-04" defer></script>
-    <script src="emotional-conflict-ui.js?v=20261224-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261224-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261224-04" defer></script>
-    <script src="tf-compare.js?v=20261224-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261224-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261224-04" defer></script>
-    <script src="ecg-progress.js?v=20261224-04" defer></script>
-    <script src="face-squish.js?v=20261224-04" defer></script>
-    <script src="face-squish-ui.js?v=20261224-04" defer></script>
-    <script src="interactive-lab.js?v=20261224-04" defer></script>
-    <script src="app.js?v=20261224-04" defer></script>
+    <script src="conflict-task.js?v=20261225-01" defer></script>
+    <script src="posner-task.js?v=20261225-01" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261225-01" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261225-01" defer></script>
+    <script src="face-images.js?v=20261225-01" defer></script>
+    <script src="face-judgment-task.js?v=20261225-01" defer></script>
+    <script src="lab-games-ui.js?v=20261225-01" defer></script>
+    <script src="emotional-conflict-task.js?v=20261225-01" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261225-01" defer></script>
+    <script src="hhsa-intuition.js?v=20261225-01" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261225-01" defer></script>
+    <script src="tf-compare.js?v=20261225-01" defer></script>
+    <script src="tf-compare-ui.js?v=20261225-01" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261225-01" defer></script>
+    <script src="hrv-lab.js?v=20261225-01" defer></script>
+    <script src="hrv-lab-ui.js?v=20261225-01" defer></script>
+    <script src="ecg-progress.js?v=20261225-01" defer></script>
+    <script src="face-squish.js?v=20261225-01" defer></script>
+    <script src="face-squish-ui.js?v=20261225-01" defer></script>
+    <script src="interactive-lab.js?v=20261225-01" defer></script>
+    <script src="app.js?v=20261225-01" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -220,6 +222,8 @@
 <p>我取得的間隔來自 ______ 設備，以 ______ 作為每拍特徵點；原始間隔經過 ______ 品質控制後，才用來計算 ______。</p>
 </blockquote>
 <p>下一篇將從這條量測鏈往前追：<strong>心臟為什麼不是節拍器？從竇房結、交感與副交感神經理解心搏間隔的變化。</strong></p>
+<h2>想看錯誤間期如何影響指標？</h2>
+<p><a href="#/lab/hrv">互動示範：HRV 指標怎麼來</a> 可以加入漏偵測或早期搏動，直接看 SDNN、RMSSD、頻譜與 Poincaré 圖如何被拉歪，再開啟簡單校正比較（模擬資料）。</p>
 <h2>參考文獻（APA 7th）</h2>
 <ul>
 <li>Garmin Health. (n.d.). <em>Garmin enhanced BBI: An example night</em>. <a href="https://www8.garmin.com/garminhealth/news/Garmin-Enhanced-BBI_Final.pdf">https://www8.garmin.com/garminhealth/news/Garmin-Enhanced-BBI_Final.pdf</a></li>

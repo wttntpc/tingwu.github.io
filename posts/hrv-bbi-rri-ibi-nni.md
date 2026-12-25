@@ -103,6 +103,10 @@ ECG 記錄的是心臟電氣活動；R peak 是心室去極化相關的明顯特
 
 下一篇將從這條量測鏈往前追：**心臟為什麼不是節拍器？從竇房結、交感與副交感神經理解心搏間隔的變化。**
 
+## 想看錯誤間期如何影響指標？
+
+[互動示範：HRV 指標怎麼來](#/lab/hrv) 可以加入漏偵測或早期搏動，直接看 SDNN、RMSSD、頻譜與 Poincaré 圖如何被拉歪，再開啟簡單校正比較（模擬資料）。
+
 ## 參考文獻（APA 7th）
 
 - Garmin Health. (n.d.). *Garmin enhanced BBI: An example night*. https://www8.garmin.com/garminhealth/news/Garmin-Enhanced-BBI_Final.pdf
