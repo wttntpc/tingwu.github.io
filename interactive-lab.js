@@ -21,7 +21,6 @@
       task2Desc: '改編自 Mirabella 等人（2023）的向前步態啟動研究：使用虛構的 AI 合成臉孔，比較情緒與任務相關或無關時，憤怒與快樂臉孔是否呈現不同反應。網站以單鍵安全模擬，約需 4–5 分鐘。',
       task3Label: '第三個互動實驗', task3Title: '模糊的臉，你會看成開心還是難過？', task3Name: '表情判斷曲線',
       task3Desc: '判斷一系列由難過漸變到開心的 AI 生成臉孔，畫出你回答「開心」的比例曲線，找出分界點與陡度。資料只留在你的瀏覽器，約需 3–4 分鐘。',
-      task4Label: '第四個互動實驗', task4Title: '臉孔在生氣，文字卻寫「快樂」：你會被干擾嗎？', task4Name: '情緒衝突作業（ECT）',
       task5Label: '互動示範 · 訊號', task5Title: '誰在調變誰？', task5Name: '振幅調變與包絡',
       task5Desc: '用滑桿調整載波與調幅，看傅立葉頻譜、包絡與載波–調幅平面各自能告訴你什麼。這是概念示範，不是 HHSA 計算，也沒有任何真人資料。約需 3–5 分鐘。', open5: '開始示範 →',
       signalDemos: [
@@ -29,7 +28,6 @@
         ['hhsa-steps', '互動示範 · 訊號', 'HHSA 怎麼找出「誰調變誰」？', 'HHSA 一步一步來', '跟著一段模擬訊號，從拆解、包絡到二維頻譜，一步一步看 HHSA 怎麼算出來。約需 5 分鐘。'],
         ['hrv', '互動示範 · 心率變異', '一串心跳間期，<br>怎麼變成 HRV 指標？', 'HRV 指標怎麼來', '調整呼吸、心率與錯誤的間期，看 SDNN、RMSSD、頻譜與 Poincaré 圖如何一起改變。使用模擬資料，不能用來評估個人健康。約需 3–5 分鐘。']
       ],
-      task4Desc: '判斷臉孔是快樂還是生氣，同時忽略疊在臉上的情緒文字。比較臉孔與文字一致或不一致時的反應時間與正確率，親手理解情緒衝突與認知控制。約需 3–4 分鐘。',
       coming: '接下來',
       future: ['三分鐘活動挑戰：運動前後的反應時間與心情']
     },
@@ -47,7 +45,6 @@
       task2Desc: 'Adapted from Mirabella et al. (2023): use fictional AI-generated faces to compare angry and happy expressions when emotion is relevant versus irrelevant to the current goal. A single key safely stands in for a forward step. Allow 4–5 minutes.',
       task3Label: 'Third interactive experiment', task3Title: 'Do you read an ambiguous face as happy or sad?', task3Name: 'Facial-expression judgment curve',
       task3Desc: 'Judge AI-generated faces that shift from sad to happy, then see a curve of how often you answered “happy” with its balance point and steepness. Data stay in your browser. Allow 3–4 minutes.',
-      task4Label: 'Fourth interactive experiment', task4Title: 'The face looks angry, but the word says “HAPPY”: will it interfere?', task4Name: 'Emotional Conflict Task (ECT)',
       task5Label: 'Interactive demonstration · signals', task5Title: 'Who modulates whom?', task5Name: 'Amplitude modulation and the envelope',
       task5Desc: 'Adjust a carrier and its modulation with sliders and see what the Fourier spectrum, the envelope, and the carrier–modulation plane each tell you. This is a concept demonstration, not an HHSA computation, and uses no human data. Allow 3–5 minutes.', open5: 'Start the demonstration →',
       signalDemos: [
@@ -55,7 +52,6 @@
         ['hhsa-steps', 'Interactive demonstration · signals', 'How does HHSA find who modulates whom?', 'HHSA step by step', 'Follow one simulated signal from decomposition and envelopes to the two-dimensional spectrum. Allow about 5 minutes.'],
         ['hrv', 'Interactive demonstration · heart rate variability', 'How do beat intervals become HRV numbers?', 'Where HRV numbers come from', 'Change breathing, heart rate and wrong intervals, and watch SDNN, RMSSD, the spectrum and the Poincaré plot respond. Simulated data; not a health assessment. Allow 3–5 minutes.']
       ],
-      task4Desc: 'Judge whether a face is happy or angry while ignoring the emotion word over it. Compare reaction time and accuracy when face and word agree or conflict to experience emotional conflict and cognitive control. Allow 3–4 minutes.',
       coming: 'Coming next',
       future: ['Three-minute movement challenge: response time and mood before and after activity']
     }
@@ -173,7 +169,6 @@
       <section class="lab-feature" aria-labelledby="lab-feature-title"><div><p>${c.taskLabel}</p><h2 id="lab-feature-title">${c.taskTitle}</h2><strong>${c.taskName}</strong><p>${c.taskDesc}</p><a href="#/lab/posner">${c.open}</a></div><div class="lab-cue-preview" aria-hidden="true"><span>←</span><i>+</i><b>●</b></div></section>
       <section class="lab-feature lab-feature-emotion" aria-labelledby="lab-emotion-title"><div><p>${c.task2Label}</p><h2 id="lab-emotion-title">${c.task2Title}</h2><strong>${c.task2Name}</strong><p>${c.task2Desc}</p><a href="#/lab/emotion-gonogo">${c.open}</a></div><div class="lab-emotion-preview" aria-hidden="true"><span class="emotion-face"><img src="assets/emotion-faces/identity-a-happy.webp" alt="" width="512" height="512" decoding="async"></span><span class="emotion-face"><img src="assets/emotion-faces/identity-b-angry.webp" alt="" width="512" height="512" decoding="async"></span></div></section>
       <section class="lab-feature lab-feature-face" aria-labelledby="lab-face-title"><div><p>${c.task3Label}</p><h2 id="lab-face-title">${c.task3Title}</h2><strong>${c.task3Name}</strong><p>${c.task3Desc}</p><a href="#/lab/face-judgment">${c.open}</a></div><div class="lab-face-preview" aria-hidden="true">${previewFaces([0.1, 0.5, 0.9])}</div></section>
-      <section class="lab-feature lab-feature-ect" aria-labelledby="lab-ect-title"><div><p>${c.task4Label}</p><h2 id="lab-ect-title">${c.task4Title}</h2><strong>${c.task4Name}</strong><p>${c.task4Desc}</p><a href="#/lab/emotional-conflict">${c.open}</a></div><div class="lab-ect-preview" aria-hidden="true"><span class="emotion-face"><img src="assets/emotion-faces/identity-c-happy.webp" alt="" width="512" height="512" decoding="async"><b>${lang === 'zh' ? '生氣' : 'ANGRY'}</b></span><span class="emotion-face"><img src="assets/emotion-faces/identity-d-angry.webp" alt="" width="512" height="512" decoding="async"><b>${lang === 'zh' ? '生氣' : 'ANGRY'}</b></span></div></section>
       <section class="lab-feature lab-feature-signal" aria-labelledby="lab-signal-title"><div><p>${c.task5Label}</p><h2 id="lab-signal-title">${c.task5Title}</h2><strong>${c.task5Name}</strong><p>${c.task5Desc}</p><a href="#/lab/hhsa">${c.open5}</a></div><div class="lab-signal-preview" aria-hidden="true">${previewWave()}</div></section>
       ${c.signalDemos.map(([id, label, title, name, desc]) => `<section class="lab-feature lab-feature-signal" aria-labelledby="lab-${id}-title"><div><p>${label}</p><h2 id="lab-${id}-title">${title}</h2><strong>${name}</strong><p>${desc}</p><a href="#/lab/${id}">${c.open5}</a></div><div class="lab-signal-preview" aria-hidden="true">${previewSignal(id)}</div></section>`).join('\n      ')}
       <section class="lab-coming"><p class="eyebrow">${c.coming}</p><ol>${c.future.map(item => `<li>${item}</li>`).join('')}</ol></section></div>`;

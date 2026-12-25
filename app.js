@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261225-08';
+const SITE_VERSION = '20261225-10';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -676,7 +676,6 @@ const researchPageContent = {
       ['posner', '注意力：Posner 空間提示作業', '提示是否有效，會如何改變你的反應時間？'],
       ['emotion-gonogo', '情緒與動作：情緒臉孔 Go/No-Go', '情緒與任務目標相關時，表情才會改變反應嗎？'],
       ['face-judgment', '情緒知覺：表情判斷曲線', '模糊的臉，你會看成開心還是難過？'],
-      ['emotional-conflict', '情緒控制：情緒衝突作業（ECT）', '臉孔與文字唱反調時，你會被干擾嗎？'],
       ['hhsa', '訊號：振幅調變與包絡', '誰在調變誰？'],
       ['fft-wavelet', '訊號：FFT、短時傅立葉與小波', '三種看法，差別在「窗」'],
       ['hhsa-steps', '訊號：HHSA 一步一步來', '怎麼找出「誰調變誰」？'],
@@ -696,7 +695,6 @@ const researchPageContent = {
       ['posner', 'Attention: Posner spatial cueing task', 'How does a valid or invalid cue change your reaction time?'],
       ['emotion-gonogo', 'Emotion and action: emotional-face Go/No-Go', 'Do expressions change responses only when emotion is relevant to the goal?'],
       ['face-judgment', 'Emotion perception: facial-expression judgment curve', 'Do you read an ambiguous face as happy or sad?'],
-      ['emotional-conflict', 'Emotion control: Emotional Conflict Task (ECT)', 'Will a conflicting face and word interfere with you?'],
       ['hhsa', 'Signals: amplitude modulation and the envelope', 'Who modulates whom?'],
       ['fft-wavelet', 'Signals: FFT, short-time Fourier and wavelets', 'Three views; the difference is the window'],
       ['hhsa-steps', 'Signals: HHSA step by step', 'How does it find who modulates whom?'],
@@ -2337,7 +2335,6 @@ async function router() {
   if (!app) return;
   window.InteractiveLab?.cleanup();
   window.EmotionGoNoGoUI?.cleanup();
-  window.EmotionalConflictUI?.cleanup();
   window.LabGamesUI?.cleanup();
   window.HhsaIntuitionUI?.cleanup();
   destroyProfileFaces();
@@ -2354,7 +2351,6 @@ async function router() {
     else if (path === '/lab') window.InteractiveLab.renderLab(app, lang);
     else if (path === '/lab/posner') window.InteractiveLab.renderPosner(app, lang);
     else if (path === '/lab/emotion-gonogo') window.EmotionGoNoGoUI.renderEmotionGoNoGo(app, lang);
-    else if (path === '/lab/emotional-conflict') window.EmotionalConflictUI.renderEmotionalConflict(app, lang);
     else if (path === '/lab/face-judgment') window.LabGamesUI.renderFaceJudgment(app, lang);
     else if (path === '/lab/hhsa') window.HhsaIntuitionUI.renderHhsaIntuition(app, lang);
     else if (path === '/lab/fft-wavelet') window.TfCompareUI.renderTfCompare(app, lang);

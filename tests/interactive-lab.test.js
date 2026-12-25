@@ -181,9 +181,20 @@ test('Posner results focus on reaction time and explain covert versus overt atte
 test('every lab route in the router has an entry on the Interactive lab hub, in both languages', () => {
   const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '..', 'app.js'), 'utf8');
   const routes = [...app.matchAll(/path === '(\/lab\/[^']+)'/g)].map(match => match[1]);
-  assert.ok(routes.length >= 8);
+  assert.ok(routes.length >= 7);
   for (const lang of ['zh', 'en']) {
     const markup = buildLabMarkup(lang);
     for (const route of routes) assert.ok(markup.includes(`href="#${route}"`), `${lang}: ${route} has no entry on the hub`);
+  }
+});
+
+test('retired interactions stay off the site', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.resolve(__dirname, '..');
+  const code = ['index.html', 'app.js', 'interactive-lab.js'].map(file => fs.readFileSync(path.join(root, file), 'utf8')).join('\n');
+  assert.doesNotMatch(code, /emotional-conflict|EmotionalConflict|stop-signal-task\.js|emotion-flanker-(?:task|ui)\.js|\/lab\/(?:stop-signal|emotion-flanker)|情緒選擇性停止訊號作業|情緒臉孔側翼作業/);
+  for (const file of fs.readdirSync(path.join(root, 'posts'))) {
+    assert.ok(!fs.readFileSync(path.join(root, 'posts', file), 'utf8').includes('#/lab/emotional-conflict'), `${file} links to a removed page`);
   }
 });

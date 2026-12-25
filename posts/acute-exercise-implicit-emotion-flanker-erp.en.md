@@ -89,7 +89,7 @@ The authors conclude that subliminal negative cues draw more attentional resourc
 
 ## Link to this site's research topics
 
-This study uses the **flanker task** for a question about emotion and exercise: **arrow** flankers are combined with **subliminal IAPS picture priming** and ERPs to measure behavioral and brain responses while ignoring interference. The site's previous emotional-face flanker interaction has been removed so readers do not directly compare procedures with different stimuli and measures. To try a different way of ignoring interference, visit the [Emotional Conflict Task (ECT)](#/lab/emotional-conflict). For the original flanker design and its emotional-face version, see Eriksen and Eriksen (1974) and Fenske and Eastwood (2003).
+This study uses the **flanker task** for a question about emotion and exercise: **arrow** flankers are combined with **subliminal IAPS picture priming** and ERPs to measure behavioral and brain responses while ignoring interference. The site's previous emotional-face flanker interaction has been removed so readers do not directly compare procedures with different stimuli and measures. For the original flanker design and its emotional-face version, see Eriksen and Eriksen (1974) and Fenske and Eastwood (2003).
 
 ## References (APA 7th)
 

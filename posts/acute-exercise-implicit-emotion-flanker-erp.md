@@ -89,7 +89,7 @@
 
 ## 與本站研究主題的連結
 
-這項研究把<strong>側翼作業</strong>用在情緒與運動的問題上：它以<strong>箭頭</strong>側翼結合<strong>潛意識的 IAPS 圖片啟動</strong>與 ERP，測量忽略干擾時的行為與腦波反應。本站已移除舊的情緒臉孔側翼互動，以免讀者把不同刺激、程序與測量方式直接相比；想體驗另一種「忽略干擾」的設計，可前往[情緒衝突作業（ECT）](#/lab/emotional-conflict)。側翼作業的原始設計與情緒臉孔版本見 Eriksen 與 Eriksen（1974）及 Fenske 與 Eastwood（2003）。
+這項研究把<strong>側翼作業</strong>用在情緒與運動的問題上：它以<strong>箭頭</strong>側翼結合<strong>潛意識的 IAPS 圖片啟動</strong>與 ERP，測量忽略干擾時的行為與腦波反應。本站已移除舊的情緒臉孔側翼互動，以免讀者把不同刺激、程序與測量方式直接相比。側翼作業的原始設計與情緒臉孔版本見 Eriksen 與 Eriksen（1974）及 Fenske 與 Eastwood（2003）。
 
 ## 參考文獻（APA 7th）
 
