@@ -1,9 +1,15 @@
 <!-- SIMPLE -->
 # 一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」
 
-同事面無表情地說「等一下來找我」。你想到的是「有好事」還是「我做錯了什麼」？事情還沒發生，線索也不完整，**你的大腦已經先選了一個解釋。** 習慣往負面解釋模糊訊息，研究上稱為負向的「詮釋偏誤」。
+同事面無表情地說「等一下來找我」。你想到的是「有好事」還是「我做錯了什麼」？事情還沒發生，線索也不完整，**你的大腦已經先選了一個解釋。** 習慣往負面解釋模糊訊息，研究上稱為負向的「詮釋偏誤」（negative interpretation bias）。
 
 > 這是學習筆記與科普整理，不是診斷工具；如果情緒困擾持續影響生活，請諮詢專業人員。
+
+<figure class="article-figure emo-fig"><div class="emo-flow"><p><strong>同一則訊息，兩種解讀</strong> <span lang="en">interpretation bias</span></p><div class="emo-steps"><span class="">主管說「等一下來找我」</span><i aria-hidden="true">→</i><span class="emo-key">訊息不完整，大腦補上解釋</span><i aria-hidden="true">→</i><span class="">「我做錯了」→ 擔心、迴避<br>「有新任務」→ 好奇、準備</span></div><p class="emo-note">事件相同，補上的解釋不同，接下來的情緒與行動也不同。</p></div><figcaption>詮釋偏誤的概念示意。</figcaption></figure>
+
+## 先認識六個關鍵詞
+
+<dl class="emo-terms"><div><dt>模糊表情 <span lang="en">ambiguous facial expression</span></dt><dd>可以合理解讀成不只一種情緒的表情。</dd><dd class="emo-eg"><b>例：</b>同事挑眉、嘴微張：是驚喜，還是驚嚇？</dd></div><div><dt>詮釋偏誤 <span lang="en">interpretation bias</span></dt><dd>訊息模糊時，習慣往某個方向解讀的傾向。</dd><dd class="emo-eg"><b>例：</b>朋友已讀不回，你每次都先想到「他在生氣」。</dd></div><div><dt>漸變臉 <span lang="en">morphed face</span></dt><dd>把兩張表情按比例混合做出的連續圖片。</dd><dd class="emo-eg"><b>例：</b>60% 開心＋40% 難過的臉。</dd></div><div><dt>主觀相等點 <span lang="en">point of subjective equality, PSE</span></dt><dd>兩種回答各占一半時的刺激水準，也就是你的分界線。</dd><dd class="emo-eg"><b>例：</b>別人要 50% 開心才有一半機會說「開心」，你只要 42%，代表你較容易看成開心。</dd></div><div><dt>辨別敏感度 <span lang="en">discrimination sensitivity</span></dt><dd>能不能穩定分辨細微差異。</dd><dd class="emo-eg"><b>例：</b>45% 與 55% 開心的臉，有人答案明顯不同，有人幾乎用猜的。</dd></div><div><dt>反應偏誤 <span lang="en">response bias</span></dt><dd>與看到什麼無關，單純較常按某個答案。</dd><dd class="emo-eg"><b>例：</b>不管看到什麼都傾向按「開心」，連明顯難過的臉也按。</dd></div></dl>
 
 ## 為什麼研究者喜歡用模糊的臉？
 
@@ -13,15 +19,12 @@
 
 ## 一條曲線，兩種不同的改變
 
-把「判為開心的比例」畫成曲線，會得到一條 S 形線。
+把「判為開心的比例」畫成曲線，會得到一條 S 形線，叫做心理計量曲線（psychometric function）。
 
-<figure class="article-figure">
-  <img src="assets/psychometric-shift-vs-slope.svg" width="720" height="330" loading="lazy" alt="兩張 S 形曲線示意圖。左圖曲線整條往左平移，代表較少的開心成分就被判為開心；右圖曲線的中點不變但變得平緩，代表判斷變得不一致。">
-  <figcaption>概念示意圖，曲線由公式產生，不是研究資料。</figcaption>
-</figure>
+<figure class="article-figure emo-img"><img src="assets/psychometric-shift.svg" width="360" height="350" loading="lazy" alt="曲線整條往左平移，中點由 50% 移到 42%，代表較少的開心成分就被判為開心。"><img src="assets/psychometric-slope.svg" width="360" height="350" loading="lazy" alt="曲線中點仍在 50%，但變得平緩，代表判斷變得不一致。"><figcaption>概念示意圖，由公式產生，不是研究資料。虛線為改變前，實線為改變後。</figcaption></figure>
 
-- **曲線平移**：一半機會判為開心的那個點移動了，代表你的**傾向**改變。這個點叫主觀相等點（PSE）。
-- **曲線變平**：中點沒動，但判斷變得不穩定，代表你**分辨得比較不清楚**。
+- **曲線平移**：一半機會判為開心的那個點移動了，代表你的**傾向**改變。這個點就是主觀相等點（PSE）。例如原本 50% 開心的臉才有一半機會判為開心，後來 42% 就夠了。
+- **曲線變平**：中點沒動，但判斷變得不穩定，代表你**分辨得比較不清楚**。例如 30% 和 70% 開心的臉，你的答案越來越像。
 
 所以只說「判為開心的次數變多」還不夠，要先看是哪一種改變。
 
@@ -40,6 +43,10 @@
 - 611 人的線上調查中，高強度活動越多的人，越傾向正向解讀模糊刺激；中強度活動與走路則沒有這種關聯（[Neta et al., 2019](https://doi.org/10.1371/journal.pone.0225106)）。這是同一時間點的調查，無法知道誰影響誰。
 - 直接做單次運動實驗的研究很少，樣本也小（[Clarke et al., 2018](https://doi.org/10.3389/fpsyg.2018.01363)；[Cui & Yang, 2024](https://doi.org/10.1007/s12144-024-05854-4)）。
 
+## 這條研究路線怎麼走到今天
+
+<figure class="article-figure emo-fig"><div class="emo-timeline"><div class="emo-tl-head" aria-hidden="true"><span>年份</span><span class="emo-l-t">偏誤怎麼運作</span><span class="emo-l-m">憂鬱與測量</span><span class="emo-l-x">運動</span></div><ol><li class="emo-l-m"><span class="emo-year">2006</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.1037/0021-843X.115.4.705">Joormann 與 Gotlib</a></strong><p>憂鬱症患者需要更強的開心表情，才能正確認出。</p></div></li><li class="emo-l-t"><span class="emo-year">2010</span><div><span class="emo-tag">偏誤怎麼運作</span><strong><a href="https://doi.org/10.1177/0956797610373934">Neta 與 Whalen</a></strong><p>看驚訝臉時，負向解讀較先、較快出現。</p></div></li><li class="emo-l-t"><span class="emo-year">2013</span><div><span class="emo-tag">偏誤怎麼運作</span><strong><a href="https://doi.org/10.1177/0956797612459657">Penton-Voak 等人</a></strong><p>訓練改變看臉的方式，憤怒隨之下降：提供因果線索。</p></div></li><li class="emo-l-m"><span class="emo-year">2015</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.1068/p7908">Witt 等人</a></strong><p>提醒：分界線移動，不能直接說是知覺或反應改變。</p></div></li><li class="emo-l-m"><span class="emo-year">2017</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.1016/j.cpr.2017.09.005">Everaert 等人</a></strong><p>87 項研究：憂鬱與詮釋偏誤有中等關聯。</p></div></li><li class="emo-l-x"><span class="emo-year">2018</span><div><span class="emo-tag">運動</span><strong><a href="https://doi.org/10.3389/fpsyg.2018.01363">Clarke 等人</a></strong><p>單次運動與文字詮釋作業，初步而不一致的結果。</p></div></li><li class="emo-l-x"><span class="emo-year">2019</span><div><span class="emo-tag">運動</span><strong><a href="https://doi.org/10.1371/journal.pone.0225106">Neta 等人</a></strong><p>高強度活動量較多者，對模糊刺激的評分較正向（相關）。</p></div></li><li class="emo-l-x"><span class="emo-year">2024</span><div><span class="emo-tag">運動</span><strong><a href="https://doi.org/10.1007/s12144-024-05854-4">Cui 與 Yang</a></strong><p>單次運動後的模糊臉判斷，只有後測、部分比例有差異。</p></div></li><li class="emo-l-m"><span class="emo-year">2026</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.3758/s13415-026-01505-2">Yang 等人</a></strong><p>憂鬱傾向者的分界線往負向移動，辨別敏感度沒有差別。</p></div></li></ol></div><figcaption>從「憂鬱與看臉」到「運動能不能改變看臉」的研究脈絡。只列本文引用的研究。</figcaption></figure>
+
 ## 帶走三件事
 
 1. 模糊的訊息最能看出你的解讀傾向。
@@ -53,9 +60,12 @@
 - Clarke, S. C., Cooper, N. R., Rana, M., & Mackintosh, B. (2018). Cognitive interpretation bias: The effect of a single session moderate exercise protocol on anxiety and depression. *Frontiers in Psychology, 9*, Article 1363. https://doi.org/10.3389/fpsyg.2018.01363
 - Cui, R., & Yang, J. (2024). A study on the influence of a single bout of moderate-intensity exercise on processing bias towards emotional information of individuals with high psychosocial stress levels. *Current Psychology, 43*(23), 20532–20544. https://doi.org/10.1007/s12144-024-05854-4
 - Everaert, J., Podina, I. R., & Koster, E. H. W. (2017). A comprehensive meta-analysis of interpretation biases in depression. *Clinical Psychology Review, 58*, 33–48. https://doi.org/10.1016/j.cpr.2017.09.005
+- Joormann, J., & Gotlib, I. H. (2006). Is this happiness I see? Biases in the identification of emotional facial expressions in depression and social phobia. *Journal of Abnormal Psychology, 115*(4), 705–714. https://doi.org/10.1037/0021-843X.115.4.705
+- Neta, M., & Whalen, P. J. (2010). The primacy of negative interpretations when resolving the valence of ambiguous facial expressions. *Psychological Science, 21*(7), 901–907. https://doi.org/10.1177/0956797610373934
 - Neta, M., Harp, N. R., Henley, D. J., Beckford, S. E., & Koehler, K. (2019). One step at a time: Physical activity is linked to positive interpretations of ambiguity. *PLOS ONE, 14*(11), Article e0225106. https://doi.org/10.1371/journal.pone.0225106
 - Penton-Voak, I. S., Thomas, J., Gage, S. H., McMurran, M., McDonald, S., & Munafò, M. R. (2013). Increasing recognition of happiness in ambiguous facial expressions reduces anger and aggressive behavior. *Psychological Science, 24*(5), 688–697. https://doi.org/10.1177/0956797612459657
 - Puccetti, N. A., Villano, W. J., Stamatis, C. A., Hall, K. A., Torrez, V. F., Neta, M., Timpano, K. R., & Heller, A. S. (2023). Negative interpretation bias connects to real-world daily affect: A multistudy approach. *Journal of Experimental Psychology: General, 152*(6), 1690–1704. https://doi.org/10.1037/xge0001351
+- Witt, J. K., Taylor, J. E. T., Sugovic, M., & Wixted, J. T. (2015). Signal detection measures cannot distinguish perceptual biases from response biases. *Perception, 44*(3), 289–300. https://doi.org/10.1068/p7908
 - Yang, C.-C., Tsai, Y.-C., Chiu, S.-S., Liu, T.-L., & Juan, C.-H. (2026). Decision dynamics of negative bias in subclinical depression during ambiguous facial emotion perception. *Cognitive, Affective, & Behavioral Neuroscience, 26*(6), 2954–2967. https://doi.org/10.3758/s13415-026-01505-2
 
 <!-- PROFESSIONAL -->
@@ -67,23 +77,26 @@
 
 | 構念 | 問題 | 典型作業 |
 |---|---|---|
-| 表情辨識 | 能不能正確說出清楚表情的類別 | 情緒命名、強度閾值 |
-| 詮釋偏誤 | 訊息模糊時往哪個方向解讀 | 漸變臉、驚訝臉、打亂句子測驗 |
-| 自身情感 | 自己現在感受如何 | PANAS、愉悅度量表 |
+| 表情辨識 emotion recognition | 能不能正確說出清楚表情的類別 | 情緒命名、強度閾值 |
+| 詮釋偏誤 interpretation bias | 訊息模糊時往哪個方向解讀 | 漸變臉、驚訝臉、打亂句子測驗 |
+| 自身情感 affect | 自己現在感受如何 | PANAS、愉悅度量表 |
 
-例如，憂鬱症患者需要較高的表情強度才能正確辨認快樂（[Joormann & Gotlib, 2006](https://doi.org/10.1037/0021-843X.115.4.705)），這是辨識閾值的證據，和混合臉的分類邊界相關，但不是同一個指標。
+舉例來說，看到一張 50% 快樂的臉：說得出它像哪種表情是辨識，傾向說「快樂」是詮釋，自己當下愉不愉快則是情感。三者可以各自改變。
+
+憂鬱症患者需要較高的表情強度才能正確辨認快樂（[Joormann & Gotlib, 2006](https://doi.org/10.1037/0021-843X.115.4.705)），這是辨識閾值的證據，和混合臉的分類邊界相關，但不是同一個指標。
 
 模糊刺激也不只一種。驚訝臉的模糊在於**一個表情有兩種可能的意義**；快樂—悲傷漸變臉的模糊在於**兩種表情的物理混合**。Neta 與 Whalen（[2010](https://doi.org/10.1177/0956797610373934)）以低空間頻率呈現驚訝臉，使詮釋偏向負向，據此主張負向詮釋是較先、較快出現的。這個結論不能直接套用到漸變臉。
 
-## 心理計量函數的兩個參數
+## 研究脈絡
 
-<figure class="article-figure">
-  <img src="assets/psychometric-shift-vs-slope.svg" width="720" height="330" loading="lazy" alt="左圖為主觀相等點左移、斜率不變；右圖為主觀相等點不變、斜率變緩。">
-  <figcaption>邏輯斯函數的概念示意，不是研究資料。左：PSE 由 50% 移至 42%，斜率不變。右：PSE 不變，斜率變緩。</figcaption>
-</figure>
+<figure class="article-figure emo-fig"><div class="emo-timeline"><div class="emo-tl-head" aria-hidden="true"><span>年份</span><span class="emo-l-t">偏誤怎麼運作</span><span class="emo-l-m">憂鬱與測量</span><span class="emo-l-x">運動</span></div><ol><li class="emo-l-m"><span class="emo-year">2006</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.1037/0021-843X.115.4.705">Joormann 與 Gotlib</a></strong><p>憂鬱症患者需要更強的開心表情，才能正確認出。</p></div></li><li class="emo-l-t"><span class="emo-year">2010</span><div><span class="emo-tag">偏誤怎麼運作</span><strong><a href="https://doi.org/10.1177/0956797610373934">Neta 與 Whalen</a></strong><p>看驚訝臉時，負向解讀較先、較快出現。</p></div></li><li class="emo-l-t"><span class="emo-year">2013</span><div><span class="emo-tag">偏誤怎麼運作</span><strong><a href="https://doi.org/10.1177/0956797612459657">Penton-Voak 等人</a></strong><p>訓練改變看臉的方式，憤怒隨之下降：提供因果線索。</p></div></li><li class="emo-l-m"><span class="emo-year">2015</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.1068/p7908">Witt 等人</a></strong><p>提醒：分界線移動，不能直接說是知覺或反應改變。</p></div></li><li class="emo-l-m"><span class="emo-year">2017</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.1016/j.cpr.2017.09.005">Everaert 等人</a></strong><p>87 項研究：憂鬱與詮釋偏誤有中等關聯。</p></div></li><li class="emo-l-x"><span class="emo-year">2018</span><div><span class="emo-tag">運動</span><strong><a href="https://doi.org/10.3389/fpsyg.2018.01363">Clarke 等人</a></strong><p>單次運動與文字詮釋作業，初步而不一致的結果。</p></div></li><li class="emo-l-x"><span class="emo-year">2019</span><div><span class="emo-tag">運動</span><strong><a href="https://doi.org/10.1371/journal.pone.0225106">Neta 等人</a></strong><p>高強度活動量較多者，對模糊刺激的評分較正向（相關）。</p></div></li><li class="emo-l-x"><span class="emo-year">2024</span><div><span class="emo-tag">運動</span><strong><a href="https://doi.org/10.1007/s12144-024-05854-4">Cui 與 Yang</a></strong><p>單次運動後的模糊臉判斷，只有後測、部分比例有差異。</p></div></li><li class="emo-l-m"><span class="emo-year">2026</span><div><span class="emo-tag">憂鬱與測量</span><strong><a href="https://doi.org/10.3758/s13415-026-01505-2">Yang 等人</a></strong><p>憂鬱傾向者的分界線往負向移動，辨別敏感度沒有差別。</p></div></li></ol></div><figcaption>從「憂鬱與看臉」到「運動能不能改變看臉」的研究脈絡。只列本文引用的研究。</figcaption></figure>
 
-- **PSE**：兩種反應各半時的刺激水準，反映分類邊界。
-- **斜率或辨別敏感度**：反映反應隨刺激改變的一致程度。
+## 心理計量函數（psychometric function）的兩個參數
+
+<figure class="article-figure emo-img"><img src="assets/psychometric-shift.svg" width="360" height="350" loading="lazy" alt="曲線整條往左平移，中點由 50% 移到 42%，代表較少的開心成分就被判為開心。"><img src="assets/psychometric-slope.svg" width="360" height="350" loading="lazy" alt="曲線中點仍在 50%，但變得平緩，代表判斷變得不一致。"><figcaption>概念示意圖，由公式產生，不是研究資料。虛線為改變前，實線為改變後。</figcaption></figure>
+
+- **PSE**（point of subjective equality，主觀相等點）：兩種反應各半時的刺激水準，反映分類邊界（category boundary）。
+- **斜率或辨別敏感度**（slope / discrimination sensitivity）：反映反應隨刺激改變的一致程度。
 
 ### 方向一定要寫清楚
 
@@ -100,14 +113,14 @@ Yang 等人（[2026](https://doi.org/10.3758/s13415-026-01505-2)）報告憂鬱�
 
 PSE 改變而敏感度不變，常被說成「判斷標準改變，而非知覺改變」。這個推論太強。Witt 等人（[2015](https://doi.org/10.1068/p7908)）以模擬說明，知覺性的偏誤同樣可以只出現在標準指標、不影響 *d*′；訊號偵測指標能區分敏感度與偏誤，但**不能單獨判定偏誤來自知覺或反應**。
 
-擴散決策模型可以再拆一層：
+擴散決策模型（drift diffusion model, DDM）把每次判斷想成「證據一點一點累積，碰到某一邊的界線就作答」，可以再拆一層：
 
 | 參數 | 可能的解讀 |
 |---|---|
-| 起始點 | 看到臉之前就偏向某個反應 |
-| 漂移準則 | 累積證據時，把同樣的訊息較多算給某一邊 |
-| 決策邊界 | 謹慎程度 |
-| 非決策時間 | 知覺編碼與動作執行 |
+| 起始點 starting point | 看到臉之前就偏向某個反應；例：還沒看就想按「快樂」 |
+| 漂移準則 drift criterion | 累積證據時，把同樣的訊息較多算給某一邊；例：微揚的嘴角被當成更強的快樂證據 |
+| 決策邊界 decision boundary | 謹慎程度；例：要看得更確定才肯按 |
+| 非決策時間 non-decision time | 知覺編碼與動作執行；例：看清楚臉與手指按下去的時間 |
 
 Yang 等人（[2026](https://doi.org/10.3758/s13415-026-01505-2)）在悲傷—快樂、1,500 毫秒、無遮蔽的條件中，發現憂鬱傾向組的漂移準則往悲傷邊界移動、非決策時間略長，起始點與決策邊界則沒有差異。這比較像證據評估的偏移，而不只是按鍵習慣；但模型參數仍是推論，依賴模型假設。
 
@@ -152,5 +165,6 @@ Everaert 等人（[2017](https://doi.org/10.1016/j.cpr.2017.09.005)）的統合�
 - Joormann, J., & Gotlib, I. H. (2006). Is this happiness I see? Biases in the identification of emotional facial expressions in depression and social phobia. *Journal of Abnormal Psychology, 115*(4), 705–714. https://doi.org/10.1037/0021-843X.115.4.705
 - Neta, M., & Whalen, P. J. (2010). The primacy of negative interpretations when resolving the valence of ambiguous facial expressions. *Psychological Science, 21*(7), 901–907. https://doi.org/10.1177/0956797610373934
 - Neta, M., Harp, N. R., Henley, D. J., Beckford, S. E., & Koehler, K. (2019). One step at a time: Physical activity is linked to positive interpretations of ambiguity. *PLOS ONE, 14*(11), Article e0225106. https://doi.org/10.1371/journal.pone.0225106
+- Penton-Voak, I. S., Thomas, J., Gage, S. H., McMurran, M., McDonald, S., & Munafò, M. R. (2013). Increasing recognition of happiness in ambiguous facial expressions reduces anger and aggressive behavior. *Psychological Science, 24*(5), 688–697. https://doi.org/10.1177/0956797612459657
 - Witt, J. K., Taylor, J. E. T., Sugovic, M., & Wixted, J. T. (2015). Signal detection measures cannot distinguish perceptual biases from response biases. *Perception, 44*(3), 289–300. https://doi.org/10.1068/p7908
 - Yang, C.-C., Tsai, Y.-C., Chiu, S.-S., Liu, T.-L., & Juan, C.-H. (2026). Decision dynamics of negative bias in subclinical depression during ambiguous facial emotion perception. *Cognitive, Affective, & Behavioral Neuroscience, 26*(6), 2954–2967. https://doi.org/10.3758/s13415-026-01505-2

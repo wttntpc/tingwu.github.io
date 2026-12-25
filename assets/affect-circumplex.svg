@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="430" viewBox="0 0 480 430" role="img" aria-labelledby="t">
+<title id="t">效價與喚醒的二維示意圖</title>
+<rect width="480" height="430" fill="#fcfaf3"/>
+<g font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="17" fill="#1e3a5f">
+<circle cx="240" cy="208" r="172" fill="none" stroke="#c9cdd3" stroke-width="1.5"/>
+<path d="M50.0 208.0L430.0 208.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<path d="M240.0 34.0L240.0 384.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="240.0" y="24.0" text-anchor="middle" fill="#5b6472">激動（高喚醒 high arousal）</text>
+<text x="240.0" y="410.0" text-anchor="middle" fill="#5b6472">平靜（低喚醒 low arousal）</text>
+<text x="8.0" y="198.0" text-anchor="start" fill="#5b6472">不愉快</text>
+<text x="474.0" y="198.0" text-anchor="end" fill="#5b6472">愉快</text>
+<text x="400.0" y="232.0" text-anchor="end" fill="#5b6472" font-size="15">效價 valence →</text>
+<text x="325.0" y="96.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">興奮</text>
+<text x="362.0" y="150.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">開心</text>
+<text x="155.0" y="96.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">緊張</text>
+<text x="118.0" y="150.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">害怕</text>
+<text x="118.0" y="282.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">難過</text>
+<text x="180.0" y="334.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">疲倦、低落</text>
+<text x="325.0" y="334.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">平靜</text>
+<text x="362.0" y="282.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="19">放鬆</text>
+</g></svg>
