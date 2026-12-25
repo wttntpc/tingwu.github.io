@@ -177,3 +177,13 @@ test('Posner results focus on reaction time and explain covert versus overt atte
   assert.match(markup, /有效提示 RT.*中性提示 RT.*無效提示 RT/s);
   assert.match(markup, /pubmed\.ncbi\.nlm\.nih\.gov\/21549742/);
 });
+
+test('every lab route in the router has an entry on the Interactive lab hub, in both languages', () => {
+  const app = require('node:fs').readFileSync(require('node:path').resolve(__dirname, '..', 'app.js'), 'utf8');
+  const routes = [...app.matchAll(/path === '(\/lab\/[^']+)'/g)].map(match => match[1]);
+  assert.ok(routes.length >= 8);
+  for (const lang of ['zh', 'en']) {
+    const markup = buildLabMarkup(lang);
+    for (const route of routes) assert.ok(markup.includes(`href="#${route}"`), `${lang}: ${route} has no entry on the hub`);
+  }
+});

@@ -24,6 +24,11 @@
       task4Label: '第四個互動實驗', task4Title: '臉孔在生氣，文字卻寫「快樂」：你會被干擾嗎？', task4Name: '情緒衝突作業（ECT）',
       task5Label: '互動示範 · 訊號', task5Title: '誰在調變誰？', task5Name: '振幅調變與包絡',
       task5Desc: '用滑桿調整載波與調幅，看傅立葉頻譜、包絡與載波–調幅平面各自能告訴你什麼。這是概念示範，不是 HHSA 計算，也沒有任何真人資料。約需 3–5 分鐘。', open5: '開始示範 →',
+      signalDemos: [
+        ['fft-wavelet', '互動示範 · 訊號', '頻率在什麼時候出現？', 'FFT、短時傅立葉與小波', '用同一段訊號比較三種分析方法，看「窗」的長短如何決定時間與頻率看得多清楚。全部使用模擬訊號。約需 3–5 分鐘。'],
+        ['hhsa-steps', '互動示範 · 訊號', 'HHSA 怎麼找出「誰調變誰」？', 'HHSA 一步一步來', '跟著一段模擬訊號，從拆解、包絡到二維頻譜，一步一步看 HHSA 怎麼算出來。約需 5 分鐘。'],
+        ['hrv', '互動示範 · 心率變異', '一串心跳間期，<br>怎麼變成 HRV 指標？', 'HRV 指標怎麼來', '調整呼吸、心率與錯誤的間期，看 SDNN、RMSSD、頻譜與 Poincaré 圖如何一起改變。使用模擬資料，不能用來評估個人健康。約需 3–5 分鐘。']
+      ],
       task4Desc: '判斷臉孔是快樂還是生氣，同時忽略疊在臉上的情緒文字。比較臉孔與文字一致或不一致時的反應時間與正確率，親手理解情緒衝突與認知控制。約需 3–4 分鐘。',
       coming: '接下來',
       future: ['三分鐘活動挑戰：運動前後的反應時間與心情']
@@ -45,6 +50,11 @@
       task4Label: 'Fourth interactive experiment', task4Title: 'The face looks angry, but the word says “HAPPY”: will it interfere?', task4Name: 'Emotional Conflict Task (ECT)',
       task5Label: 'Interactive demonstration · signals', task5Title: 'Who modulates whom?', task5Name: 'Amplitude modulation and the envelope',
       task5Desc: 'Adjust a carrier and its modulation with sliders and see what the Fourier spectrum, the envelope, and the carrier–modulation plane each tell you. This is a concept demonstration, not an HHSA computation, and uses no human data. Allow 3–5 minutes.', open5: 'Start the demonstration →',
+      signalDemos: [
+        ['fft-wavelet', 'Interactive demonstration · signals', 'When does each frequency occur?', 'FFT, short-time Fourier and wavelets', 'Compare three analyses of the same signal and see how window length trades time detail for frequency detail. All signals are simulated. Allow 3–5 minutes.'],
+        ['hhsa-steps', 'Interactive demonstration · signals', 'How does HHSA find who modulates whom?', 'HHSA step by step', 'Follow one simulated signal from decomposition and envelopes to the two-dimensional spectrum. Allow about 5 minutes.'],
+        ['hrv', 'Interactive demonstration · heart rate variability', 'How do beat intervals become HRV numbers?', 'Where HRV numbers come from', 'Change breathing, heart rate and wrong intervals, and watch SDNN, RMSSD, the spectrum and the Poincaré plot respond. Simulated data; not a health assessment. Allow 3–5 minutes.']
+      ],
       task4Desc: 'Judge whether a face is happy or angry while ignoring the emotion word over it. Compare reaction time and accuracy when face and word agree or conflict to experience emotional conflict and cognitive control. Allow 3–4 minutes.',
       coming: 'Coming next',
       future: ['Three-minute movement challenge: response time and mood before and after activity']
@@ -139,6 +149,23 @@
     return `<svg viewBox="0 0 300 100" focusable="false"><path class="hh-prev-env" d="${upper}" fill="none"/><path class="hh-prev-env" d="${lower}" fill="none"/><path class="hh-prev-wave" d="${line}" fill="none"/></svg>`;
   }
 
+  // Decorative hub previews for the signal demonstrations (drawn from formulas, not data).
+  function previewSignal(id) {
+    const svg = body => `<svg viewBox="0 0 300 100" focusable="false">${body}</svg>`;
+    const path = (cls, points) => `<path class="${cls}" d="${points.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join('')}" fill="none"/>`;
+    const range = n => Array.from({ length: n }, (_, i) => i);
+    if (id === 'hrv') {
+      const points = range(26).map(i => [6 + i * 11.5, 50 - 26 * Math.sin(i * 1.05) - 10 * Math.sin(i * 0.4)]);
+      return svg(path('hh-prev-wave', points) + points.map(p => `<circle class="lab-prev-dot" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3"/>`).join(''));
+    }
+    if (id === 'fft-wavelet') {
+      const wave = range(301).map(i => [i, 50 + 34 * Math.sin(2 * Math.PI * (i < 150 ? 4 : 12) * i / 300)]);
+      return svg(`<rect class="lab-prev-window" x="105" y="6" width="90" height="88" rx="4"/>${path('hh-prev-wave', wave)}`);
+    }
+    const env = i => 30 + 15 * Math.sin(2 * Math.PI * i / 100);
+    return svg(path('hh-prev-wave', range(301).map(i => [i, 50 + env(i) * Math.sin(2 * Math.PI * i / 14)])) + path('hh-prev-env', range(301).map(i => [i, 50 - env(i)])));
+  }
+
   function buildLabMarkup(lang = 'zh') {
     const c = content[lang] || content.zh;
     return `<div class="page-shell lab-page"><header class="lab-hero"><p class="eyebrow">${c.eyebrow}</p><h1>${c.title}</h1><p>${c.lead}</p></header>
@@ -148,6 +175,7 @@
       <section class="lab-feature lab-feature-face" aria-labelledby="lab-face-title"><div><p>${c.task3Label}</p><h2 id="lab-face-title">${c.task3Title}</h2><strong>${c.task3Name}</strong><p>${c.task3Desc}</p><a href="#/lab/face-judgment">${c.open}</a></div><div class="lab-face-preview" aria-hidden="true">${previewFaces([0.1, 0.5, 0.9])}</div></section>
       <section class="lab-feature lab-feature-ect" aria-labelledby="lab-ect-title"><div><p>${c.task4Label}</p><h2 id="lab-ect-title">${c.task4Title}</h2><strong>${c.task4Name}</strong><p>${c.task4Desc}</p><a href="#/lab/emotional-conflict">${c.open}</a></div><div class="lab-ect-preview" aria-hidden="true"><span class="emotion-face"><img src="assets/emotion-faces/identity-c-happy.webp" alt="" width="512" height="512" decoding="async"><b>${lang === 'zh' ? '生氣' : 'ANGRY'}</b></span><span class="emotion-face"><img src="assets/emotion-faces/identity-d-angry.webp" alt="" width="512" height="512" decoding="async"><b>${lang === 'zh' ? '生氣' : 'ANGRY'}</b></span></div></section>
       <section class="lab-feature lab-feature-signal" aria-labelledby="lab-signal-title"><div><p>${c.task5Label}</p><h2 id="lab-signal-title">${c.task5Title}</h2><strong>${c.task5Name}</strong><p>${c.task5Desc}</p><a href="#/lab/hhsa">${c.open5}</a></div><div class="lab-signal-preview" aria-hidden="true">${previewWave()}</div></section>
+      ${c.signalDemos.map(([id, label, title, name, desc]) => `<section class="lab-feature lab-feature-signal" aria-labelledby="lab-${id}-title"><div><p>${label}</p><h2 id="lab-${id}-title">${title}</h2><strong>${name}</strong><p>${desc}</p><a href="#/lab/${id}">${c.open5}</a></div><div class="lab-signal-preview" aria-hidden="true">${previewSignal(id)}</div></section>`).join('\n      ')}
       <section class="lab-coming"><p class="eyebrow">${c.coming}</p><ol>${c.future.map(item => `<li>${item}</li>`).join('')}</ol></section></div>`;
   }
 

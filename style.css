@@ -1117,6 +1117,8 @@ h1, h2, h3 { text-wrap: balance; }
 /* HHSA concept demonstration (amplitude modulation, envelope, carrier–modulation plane) */
 .lab-signal-preview { min-height: 190px; display: grid; place-items: center; padding: 1rem; }
 .lab-signal-preview svg { width: 100%; max-width: 340px; height: auto; }
+.lab-prev-dot { fill: var(--accent); }
+.lab-prev-window { fill: var(--tertiary); opacity: .45; }
 .hh-prev-wave { stroke: var(--accent); stroke-width: 1; }
 .hh-prev-env { stroke: var(--secondary); stroke-width: 1.4; stroke-dasharray: 4 3; }
 .hhsa-page { width: min(calc(100% - 40px), 920px); }
