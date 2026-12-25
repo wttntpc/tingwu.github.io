@@ -37,6 +37,9 @@ For every study you read, first answer four things in one sentence: **which kind
 5. [Interactive lab: emotional face judgment](#/lab/face-judgment) (300: try an emotional-expression task yourself)
 6. [Effect Size, Confidence Intervals, and Sample Size: How Big Is the Result, and How Certain Are We?](#/post/effect-size-confidence-interval-sample-size) (400: how big and how certain the result is)
 7. [What Happens to Body and Mood When You Walk into the Mountains? The Layered Benefits of Hiking](#/post/outdoor-hiking-health-mind-review) (500: reading exercise settings and emotion together)
+8. [An introduction to theories of emotion](#/post/emotion-theories-exercise) (100–200: the main theories and what each predicts about exercise; article in Chinese)
+9. [Ambiguous faces and interpretation bias](#/post/ambiguous-faces-interpretation-bias) (300: what a shifted or flattened judgment curve means; article in Chinese)
+10. [After an emotion begins: regulation, conflict and its time course](#/post/emotion-regulation-conflict-dynamics) (300–400: separating reactivity, recovery and regulation; article in Chinese)
 
 <!-- PROFESSIONAL -->
 # Exercise and Emotion Learning Map: From Definitions and Measurement to Reading the Evidence

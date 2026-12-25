@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f3e8" />
+    <meta name="description" content="模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。" />
+    <base href="../../" />
+    <link rel="canonical" href="https://wttntpc.github.io/tingwu.github.io/p/ambiguous-faces-interpretation-bias/" />
+    <meta property="og:title" content="一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」" />
+    <meta property="og:description" content="模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://wttntpc.github.io/tingwu.github.io/p/ambiguous-faces-interpretation-bias/" />
+    <meta property="og:image" content="https://wttntpc.github.io/tingwu.github.io/og/ambiguous-faces-interpretation-bias.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」" />
+    <meta name="twitter:description" content="模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。" />
+    <meta name="twitter:image" content="https://wttntpc.github.io/tingwu.github.io/og/ambiguous-faces-interpretation-bias.png" />
+    <title>一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」 | Ting-Ting Wu 吳亭葶</title>
+    <link rel="alternate" type="application/rss+xml" title="Ting-Ting Wu 吳亭葶" href="feed.xml" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon.ico" sizes="48x48" />
+    <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=20261225-03" />
+    <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
+    <script src="conflict-task.js?v=20261225-03" defer></script>
+    <script src="posner-task.js?v=20261225-03" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261225-03" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261225-03" defer></script>
+    <script src="face-images.js?v=20261225-03" defer></script>
+    <script src="face-judgment-task.js?v=20261225-03" defer></script>
+    <script src="lab-games-ui.js?v=20261225-03" defer></script>
+    <script src="emotional-conflict-task.js?v=20261225-03" defer></script>
+    <script src="emotional-conflict-ui.js?v=20261225-03" defer></script>
+    <script src="hhsa-intuition.js?v=20261225-03" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261225-03" defer></script>
+    <script src="tf-compare.js?v=20261225-03" defer></script>
+    <script src="tf-compare-ui.js?v=20261225-03" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261225-03" defer></script>
+    <script src="hrv-lab.js?v=20261225-03" defer></script>
+    <script src="hrv-lab-ui.js?v=20261225-03" defer></script>
+    <script src="ecg-progress.js?v=20261225-03" defer></script>
+    <script src="face-squish.js?v=20261225-03" defer></script>
+    <script src="face-squish-ui.js?v=20261225-03" defer></script>
+    <script src="interactive-lab.js?v=20261225-03" defer></script>
+    <script src="app.js?v=20261225-03" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
+    <script type="module" async>
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: false, theme: 'neutral', securityLevel: 'strict' });
+      window.__mermaid = mermaid;
+      window.dispatchEvent(new Event('mermaidready'));
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "吳亭葶",
+        "alternateName": "Ting-Ting Wu",
+        "jobTitle": "Ph.D. Student in Cognitive Neuroscience",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "National Central University"
+        },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "National Tsing Hua University" },
+          { "@type": "CollegeOrUniversity", "name": "China Medical University" }
+        ],
+        "url": "https://wttntpc.github.io/tingwu.github.io/",
+        "sameAs": [
+          "https://orcid.org/0009-0003-2432-9812",
+          "https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&hl=zh-TW"
+        ],
+        "knowsAbout": ["Kinesiology", "Cognitive Neuroscience", "Emotion", "Healthy Aging", "Exercise Prescription", "EEG", "Heart Rate Variability", "Athletic Training"]
+      }
+    </script>
+      <meta property="og:locale" content="zh_TW" />
+    <meta property="og:locale:alternate" content="en" />
+    <meta property="article:published_time" content="2026-12-25" />
+    <meta property="article:author" content="Ting-Ting Wu 吳亭葶" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」","description":"模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。","datePublished":"2026-12-25","inLanguage":"zh-Hant","url":"https://wttntpc.github.io/tingwu.github.io/p/ambiguous-faces-interpretation-bias/","mainEntityOfPage":"https://wttntpc.github.io/tingwu.github.io/p/ambiguous-faces-interpretation-bias/","image":"https://wttntpc.github.io/tingwu.github.io/og/ambiguous-faces-interpretation-bias.png","author":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶","url":"https://wttntpc.github.io/tingwu.github.io/"},"publisher":{"@type":"Person","name":"Ting-Ting Wu 吳亭葶"},"keywords":"詮釋偏誤, 表情臉孔, 主觀相等點, 心理計量函數, 運動與情緒"}</script>
+    <script>if(!location.hash){history.replaceState(null,'',location.pathname+location.search+'#/post/ambiguous-faces-interpretation-bias');}</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#app">Skip to main content</a>
+    <header class="site-header">
+      <div class="nav-shell">
+        <a class="brand" href="#/" aria-label="Back to home">
+          <span class="brand-mark">TW</span>
+          <span class="brand-name">Ting-Ting Wu</span>
+        </a>
+        <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch to Chinese" title="Switch to Chinese"><svg class="lang-globe" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lang-label">中文</span></button>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="Open menu">
+          <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+        </button>
+        <div class="nav-panel" id="nav-panel">
+          <nav aria-label="Main navigation"><ul class="nav-links" id="nav-links"></ul></nav>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><span aria-hidden="true">◐</span></button>
+        </div>
+      </div>
+    </header>
+
+    <main id="app" tabindex="-1">
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">研究方法 · 2026-12-25</div><h1>一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」</h1><p>模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。</p><div class="tag-list"><span>詮釋偏誤</span><span>表情臉孔</span><span>主觀相等點</span><span>心理計量函數</span><span>運動與情緒</span></div></header>
+    <div class="article-version markdown-body" data-version-content="simple"><p>同事面無表情地說「等一下來找我」。你想到的是「有好事」還是「我做錯了什麼」？事情還沒發生，線索也不完整，<strong>你的大腦已經先選了一個解釋。</strong> 習慣往負面解釋模糊訊息，研究上稱為負向的「詮釋偏誤」。</p>
+<blockquote>
+<p>這是學習筆記與科普整理，不是診斷工具；如果情緒困擾持續影響生活，請諮詢專業人員。</p>
+</blockquote>
+<h2>為什麼研究者喜歡用模糊的臉？</h2>
+<p>大笑的臉，幾乎每個人都會說是開心。這種題目看不出個別差異。把一張開心的臉和一張難過的臉按比例混合，做出 10%、20%……90% 開心的連續圖片，中間那幾張沒有標準答案，你的傾向就會顯現出來。</p>
+<p>本站的<a href="#/lab/face-judgment">表情判斷曲線</a>可以親自試一次。</p>
+<h2>一條曲線，兩種不同的改變</h2>
+<p>把「判為開心的比例」畫成曲線，會得到一條 S 形線。</p>
+<figure class="article-figure">
+  <img src="assets/psychometric-shift-vs-slope.svg" width="720" height="330" loading="lazy" alt="兩張 S 形曲線示意圖。左圖曲線整條往左平移，代表較少的開心成分就被判為開心；右圖曲線的中點不變但變得平緩，代表判斷變得不一致。">
+  <figcaption>概念示意圖，曲線由公式產生，不是研究資料。</figcaption>
+</figure><ul>
+<li><strong>曲線平移</strong>：一半機會判為開心的那個點移動了，代表你的<strong>傾向</strong>改變。這個點叫主觀相等點（PSE）。</li>
+<li><strong>曲線變平</strong>：中點沒動，但判斷變得不穩定，代表你<strong>分辨得比較不清楚</strong>。</li>
+</ul>
+<p>所以只說「判為開心的次數變多」還不夠，要先看是哪一種改變。</p>
+<h2>和心情有什麼關係？</h2>
+<ul>
+<li>一項整理 87 篇研究（9,443 人）的統合分析發現，憂鬱與詮釋偏誤有中等程度的關聯（<em>g</em> = 0.72）（<a href="https://doi.org/10.1016/j.cpr.2017.09.005">Everaert et al., 2017</a>）。</li>
+<li>一項追蹤日常心情的研究發現，在實驗室裡比較負向詮釋的人，日常的負向感受也較多；其中只有對<strong>模糊臉孔</strong>的負向詮釋，還和較少的正向感受有關（<a href="https://doi.org/10.1037/xge0001351">Puccetti et al., 2023</a>）。</li>
+<li>一項 59 人的研究發現，有憂鬱傾向的人看漸變臉時，判斷的分界線往負向移動，但<strong>分辨能力沒有差別</strong>（<a href="https://doi.org/10.3758/s13415-026-01505-2">Yang et al., 2026</a>）。問題不在看不清楚，而在模糊時往哪邊判斷。</li>
+</ul>
+<p>這些多半是關聯。至於因果，有一系列實驗用訓練讓人把模糊的臉較常看成開心而非生氣，健康成人自陳的憤怒隨之下降（<a href="https://doi.org/10.1177/0956797612459657">Penton-Voak et al., 2013</a>），顯示改變看臉的方式可能影響情緒。但那是專門的訓練，不是運動。</p>
+<h2>運動會讓人看得比較正面嗎？</h2>
+<p>目前只能說<strong>還不確定</strong>。</p>
+<ul>
+<li>611 人的線上調查中，高強度活動越多的人，越傾向正向解讀模糊刺激；中強度活動與走路則沒有這種關聯（<a href="https://doi.org/10.1371/journal.pone.0225106">Neta et al., 2019</a>）。這是同一時間點的調查，無法知道誰影響誰。</li>
+<li>直接做單次運動實驗的研究很少，樣本也小（<a href="https://doi.org/10.3389/fpsyg.2018.01363">Clarke et al., 2018</a>；<a href="https://doi.org/10.1007/s12144-024-05854-4">Cui &amp; Yang, 2024</a>）。</li>
+</ul>
+<h2>帶走三件事</h2>
+<ol>
+<li>模糊的訊息最能看出你的解讀傾向。</li>
+<li>「偏向正面」和「分辨不清」是兩回事，要分開看。</li>
+<li>把別人的臉看成開心，不等於你自己開心。</li>
+</ol>
+<p>上一篇：<a href="#/post/emotion-theories-exercise">情緒理論入門</a>；下一篇：<a href="#/post/emotion-regulation-conflict-dynamics">情緒來了之後</a>。</p>
+<h2>參考文獻（APA 7th）</h2>
+<ul>
+<li>Clarke, S. C., Cooper, N. R., Rana, M., &amp; Mackintosh, B. (2018). Cognitive interpretation bias: The effect of a single session moderate exercise protocol on anxiety and depression. <em>Frontiers in Psychology, 9</em>, Article 1363. <a href="https://doi.org/10.3389/fpsyg.2018.01363">https://doi.org/10.3389/fpsyg.2018.01363</a></li>
+<li>Cui, R., &amp; Yang, J. (2024). A study on the influence of a single bout of moderate-intensity exercise on processing bias towards emotional information of individuals with high psychosocial stress levels. <em>Current Psychology, 43</em>(23), 20532–20544. <a href="https://doi.org/10.1007/s12144-024-05854-4">https://doi.org/10.1007/s12144-024-05854-4</a></li>
+<li>Everaert, J., Podina, I. R., &amp; Koster, E. H. W. (2017). A comprehensive meta-analysis of interpretation biases in depression. <em>Clinical Psychology Review, 58</em>, 33–48. <a href="https://doi.org/10.1016/j.cpr.2017.09.005">https://doi.org/10.1016/j.cpr.2017.09.005</a></li>
+<li>Neta, M., Harp, N. R., Henley, D. J., Beckford, S. E., &amp; Koehler, K. (2019). One step at a time: Physical activity is linked to positive interpretations of ambiguity. <em>PLOS ONE, 14</em>(11), Article e0225106. <a href="https://doi.org/10.1371/journal.pone.0225106">https://doi.org/10.1371/journal.pone.0225106</a></li>
+<li>Penton-Voak, I. S., Thomas, J., Gage, S. H., McMurran, M., McDonald, S., &amp; Munafò, M. R. (2013). Increasing recognition of happiness in ambiguous facial expressions reduces anger and aggressive behavior. <em>Psychological Science, 24</em>(5), 688–697. <a href="https://doi.org/10.1177/0956797612459657">https://doi.org/10.1177/0956797612459657</a></li>
+<li>Puccetti, N. A., Villano, W. J., Stamatis, C. A., Hall, K. A., Torrez, V. F., Neta, M., Timpano, K. R., &amp; Heller, A. S. (2023). Negative interpretation bias connects to real-world daily affect: A multistudy approach. <em>Journal of Experimental Psychology: General, 152</em>(6), 1690–1704. <a href="https://doi.org/10.1037/xge0001351">https://doi.org/10.1037/xge0001351</a></li>
+<li>Yang, C.-C., Tsai, Y.-C., Chiu, S.-S., Liu, T.-L., &amp; Juan, C.-H. (2026). Decision dynamics of negative bias in subclinical depression during ambiguous facial emotion perception. <em>Cognitive, Affective, &amp; Behavioral Neuroscience, 26</em>(6), 2954–2967. <a href="https://doi.org/10.3758/s13415-026-01505-2">https://doi.org/10.3758/s13415-026-01505-2</a></li>
+</ul>
+</div>
+    <div class="article-version markdown-body" data-version-content="professional"><p>本文整理以漸變臉測量詮釋偏誤時的構念、指標與推論限制。<strong>除 Clarke 等人（2018）與 Cui 與 Yang（2024）的設計細節來自全文外，其餘主要依據摘要；引用細節前請回到全文。</strong></p>
+<h2>三個常被混用的構念</h2>
+<table>
+<thead>
+<tr>
+<th>構念</th>
+<th>問題</th>
+<th>典型作業</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>表情辨識</td>
+<td>能不能正確說出清楚表情的類別</td>
+<td>情緒命名、強度閾值</td>
+</tr>
+<tr>
+<td>詮釋偏誤</td>
+<td>訊息模糊時往哪個方向解讀</td>
+<td>漸變臉、驚訝臉、打亂句子測驗</td>
+</tr>
+<tr>
+<td>自身情感</td>
+<td>自己現在感受如何</td>
+<td>PANAS、愉悅度量表</td>
+</tr>
+</tbody></table>
+<p>例如，憂鬱症患者需要較高的表情強度才能正確辨認快樂（<a href="https://doi.org/10.1037/0021-843X.115.4.705">Joormann &amp; Gotlib, 2006</a>），這是辨識閾值的證據，和混合臉的分類邊界相關，但不是同一個指標。</p>
+<p>模糊刺激也不只一種。驚訝臉的模糊在於<strong>一個表情有兩種可能的意義</strong>；快樂—悲傷漸變臉的模糊在於<strong>兩種表情的物理混合</strong>。Neta 與 Whalen（<a href="https://doi.org/10.1177/0956797610373934">2010</a>）以低空間頻率呈現驚訝臉，使詮釋偏向負向，據此主張負向詮釋是較先、較快出現的。這個結論不能直接套用到漸變臉。</p>
+<h2>心理計量函數的兩個參數</h2>
+<figure class="article-figure">
+  <img src="assets/psychometric-shift-vs-slope.svg" width="720" height="330" loading="lazy" alt="左圖為主觀相等點左移、斜率不變；右圖為主觀相等點不變、斜率變緩。">
+  <figcaption>邏輯斯函數的概念示意，不是研究資料。左：PSE 由 50% 移至 42%，斜率不變。右：PSE 不變，斜率變緩。</figcaption>
+</figure><ul>
+<li><strong>PSE</strong>：兩種反應各半時的刺激水準，反映分類邊界。</li>
+<li><strong>斜率或辨別敏感度</strong>：反映反應隨刺激改變的一致程度。</li>
+</ul>
+<h3>方向一定要寫清楚</h3>
+<p>PSE 的高低沒有固定意義，要看橫軸定義：</p>
+<table>
+<thead>
+<tr>
+<th>橫軸</th>
+<th>PSE 較低表示</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>快樂成分的百分比</td>
+<td>較容易判為<strong>快樂</strong></td>
+</tr>
+<tr>
+<td>悲傷（或負向）成分的百分比</td>
+<td>較容易判為<strong>悲傷</strong></td>
+</tr>
+</tbody></table>
+<p>Yang 等人（<a href="https://doi.org/10.3758/s13415-026-01505-2">2026</a>）報告憂鬱傾向組的 PSE <strong>較低</strong>，代表分類邊界偏<strong>負向</strong>。如果另一項研究以快樂成分為橫軸，同樣是「PSE 較低」，意思正好相反。跨研究比較與寫假設時，建議寫成「往正向或負向移動」，並附上橫軸定義。</p>
+<h2>PSE 移動仍有多種解釋</h2>
+<p>PSE 改變而敏感度不變，常被說成「判斷標準改變，而非知覺改變」。這個推論太強。Witt 等人（<a href="https://doi.org/10.1068/p7908">2015</a>）以模擬說明，知覺性的偏誤同樣可以只出現在標準指標、不影響 <em>d</em>′；訊號偵測指標能區分敏感度與偏誤，但<strong>不能單獨判定偏誤來自知覺或反應</strong>。</p>
+<p>擴散決策模型可以再拆一層：</p>
+<table>
+<thead>
+<tr>
+<th>參數</th>
+<th>可能的解讀</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>起始點</td>
+<td>看到臉之前就偏向某個反應</td>
+</tr>
+<tr>
+<td>漂移準則</td>
+<td>累積證據時，把同樣的訊息較多算給某一邊</td>
+</tr>
+<tr>
+<td>決策邊界</td>
+<td>謹慎程度</td>
+</tr>
+<tr>
+<td>非決策時間</td>
+<td>知覺編碼與動作執行</td>
+</tr>
+</tbody></table>
+<p>Yang 等人（<a href="https://doi.org/10.3758/s13415-026-01505-2">2026</a>）在悲傷—快樂、1,500 毫秒、無遮蔽的條件中，發現憂鬱傾向組的漂移準則往悲傷邊界移動、非決策時間略長，起始點與決策邊界則沒有差異。這比較像證據評估的偏移，而不只是按鍵習慣；但模型參數仍是推論，依賴模型假設。</p>
+<h2>作業與計分會影響結論</h2>
+<p>Everaert 等人（<a href="https://doi.org/10.1016/j.cpr.2017.09.005">2017</a>）的統合分析（87 項研究，<em>N</em> = 9,443）整體 <em>g</em> = 0.72，95% CI [0.62, 0.82]。但直接測量時 <em>g</em> = 0.88，間接測量時只有 <em>g</em> = 0.04，95% CI [−0.14, 0.22]，後者並不顯著。直接測量較容易看到關聯，也較可能受到反應偏誤或要求特徵影響。</p>
+<p>建議至少檢查：</p>
+<ol>
+<li>兩端的清楚臉是否接近天花板與地板；若不是，先懷疑注意力或按鍵對應。</li>
+<li>每個混合比例的試次數是否足以穩定估計 PSE 與斜率。</li>
+<li>斜率過平時，PSE 估計不穩定，應事先訂定排除或處理規則。</li>
+<li>按鍵左右對應是否平衡。</li>
+<li>漸變臉的物理中點不等於心理中點，應以個人內改變為主，不以 50% 當作「無偏誤」。</li>
+</ol>
+<h2>單次運動的證據</h2>
+<ul>
+<li><strong>關聯</strong>：Neta 等人（<a href="https://doi.org/10.1371/journal.pone.0225106">2019</a>，<em>n</em> = 611）發現，高強度活動量與較正向的模糊評分有關（<em>p</em> = .002），中強度（<em>p</em> = .826）與走路（<em>p</em> = .673）則無。橫斷、自陳活動量，不能推論因果。</li>
+<li><strong>文字作業</strong>：Clarke 等人（<a href="https://doi.org/10.3389/fpsyg.2018.01363">2018</a>）研究一（每組 12 人，快走）沒有發現詮釋偏誤改變；研究二（每組 24 人，經常運動者）報告負向偏誤下降，但原先假設的三向交互作用不顯著，效果出現在合併分析。</li>
+<li><strong>模糊臉</strong>：Cui 與 Yang（<a href="https://doi.org/10.1007/s12144-024-05854-4">2024</a>）比較高壓力學生的運動與不運動組（各 21 人），差異只出現在部分混合比例，而且只有後測。</li>
+</ul>
+<p>因此，單次運動能否改變模糊表情的分類，證據仍屬初步。較有說服力的檢驗需要前後測、適當對照、以完整曲線估計 PSE，並同時報告斜率。</p>
+<h2>解讀結果的四種情況</h2>
+<table>
+<thead>
+<tr>
+<th>PSE</th>
+<th>斜率</th>
+<th>合理說法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>往快樂判斷增加的方向移動</td>
+<td>不變</td>
+<td>分類邊界往正向偏移；來源（知覺、證據評估或反應）未定</td>
+</tr>
+<tr>
+<td>移動</td>
+<td>變平</td>
+<td>不能單獨歸為正向偏移，需檢查注意力與估計品質</td>
+</tr>
+<tr>
+<td>不變</td>
+<td>變陡</td>
+<td>判斷較一致，沒有正向偏移的證據</td>
+</tr>
+<tr>
+<td>不變</td>
+<td>不變</td>
+<td>沒有偵測到改變；搭配信賴區間說明可排除多大的效果</td>
+</tr>
+</tbody></table>
+<p>如果自陳心情同時變好而 PSE 不變，這不是矛盾：<strong>感受改變與詮釋改變是兩個問題</strong>。</p>
+<p>系列文章：<a href="#/post/emotion-theories-exercise">情緒理論與運動研究</a>、<a href="#/post/emotion-regulation-conflict-dynamics">情緒調節、衝突與時間歷程</a>。</p>
+<h2>參考文獻（APA 7th）</h2>
+<ul>
+<li>Clarke, S. C., Cooper, N. R., Rana, M., &amp; Mackintosh, B. (2018). Cognitive interpretation bias: The effect of a single session moderate exercise protocol on anxiety and depression. <em>Frontiers in Psychology, 9</em>, Article 1363. <a href="https://doi.org/10.3389/fpsyg.2018.01363">https://doi.org/10.3389/fpsyg.2018.01363</a></li>
+<li>Cui, R., &amp; Yang, J. (2024). A study on the influence of a single bout of moderate-intensity exercise on processing bias towards emotional information of individuals with high psychosocial stress levels. <em>Current Psychology, 43</em>(23), 20532–20544. <a href="https://doi.org/10.1007/s12144-024-05854-4">https://doi.org/10.1007/s12144-024-05854-4</a></li>
+<li>Everaert, J., Podina, I. R., &amp; Koster, E. H. W. (2017). A comprehensive meta-analysis of interpretation biases in depression. <em>Clinical Psychology Review, 58</em>, 33–48. <a href="https://doi.org/10.1016/j.cpr.2017.09.005">https://doi.org/10.1016/j.cpr.2017.09.005</a></li>
+<li>Joormann, J., &amp; Gotlib, I. H. (2006). Is this happiness I see? Biases in the identification of emotional facial expressions in depression and social phobia. <em>Journal of Abnormal Psychology, 115</em>(4), 705–714. <a href="https://doi.org/10.1037/0021-843X.115.4.705">https://doi.org/10.1037/0021-843X.115.4.705</a></li>
+<li>Neta, M., &amp; Whalen, P. J. (2010). The primacy of negative interpretations when resolving the valence of ambiguous facial expressions. <em>Psychological Science, 21</em>(7), 901–907. <a href="https://doi.org/10.1177/0956797610373934">https://doi.org/10.1177/0956797610373934</a></li>
+<li>Neta, M., Harp, N. R., Henley, D. J., Beckford, S. E., &amp; Koehler, K. (2019). One step at a time: Physical activity is linked to positive interpretations of ambiguity. <em>PLOS ONE, 14</em>(11), Article e0225106. <a href="https://doi.org/10.1371/journal.pone.0225106">https://doi.org/10.1371/journal.pone.0225106</a></li>
+<li>Witt, J. K., Taylor, J. E. T., Sugovic, M., &amp; Wixted, J. T. (2015). Signal detection measures cannot distinguish perceptual biases from response biases. <em>Perception, 44</em>(3), 289–300. <a href="https://doi.org/10.1068/p7908">https://doi.org/10.1068/p7908</a></li>
+<li>Yang, C.-C., Tsai, Y.-C., Chiu, S.-S., Liu, T.-L., &amp; Juan, C.-H. (2026). Decision dynamics of negative bias in subclinical depression during ambiguous facial emotion perception. <em>Cognitive, Affective, &amp; Behavioral Neuroscience, 26</em>(6), 2954–2967. <a href="https://doi.org/10.3758/s13415-026-01505-2">https://doi.org/10.3758/s13415-026-01505-2</a></li>
+</ul>
+</div></article>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <p class="footer-name">Ting-Ting Wu</p>
+        <p id="footer-tagline">Exploring how physical activity influences the mind.</p>
+      </div>
+      <div class="footer-links">
+        <a href="mailto:tingwu.new@gmail.com">Email</a>
+        <a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a>
+        <a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a>
+        <a id="footer-disclaimer-link" href="#/disclaimer">Website statement</a>
+      </div>
+      <p id="footer-disclaimer-note" class="footer-disclaimer">This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.</p>
+      <p class="copyright">© <span id="year"></span> Ting-Ting Wu</p>
+    </footer>
+    <button id="top-link" class="top-link" type="button" aria-label="Back to top">↑</button>
+  </body>
+</html>

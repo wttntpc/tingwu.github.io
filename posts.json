@@ -1,5 +1,53 @@
 [
   {
+    "id": "emotion-theories-exercise",
+    "title": "同樣是心跳加速，為什麼有時是害怕、有時是興奮？情緒理論入門",
+    "date": "2026-12-25",
+    "category": "popular-science",
+    "tags": [
+      "情緒理論",
+      "核心情感",
+      "評估理論",
+      "情緒建構論",
+      "運動與情緒"
+    ],
+    "description": "從 James 到情緒建構論，用「心跳加速」比較主要的情緒理論，並說明運動後的情緒改變可能來自心情、殘餘激發、詮釋或期待。",
+    "titleEn": "Same Racing Heart, Different Emotions: An Introduction to Theories of Emotion",
+    "descriptionEn": "From James to constructed emotion: what the main theories say about a racing heart, and why emotion after exercise may change through mood, residual arousal, interpretation or expectation."
+  },
+  {
+    "id": "ambiguous-faces-interpretation-bias",
+    "title": "一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」",
+    "date": "2026-12-25",
+    "category": "research-methods",
+    "tags": [
+      "詮釋偏誤",
+      "表情臉孔",
+      "主觀相等點",
+      "心理計量函數",
+      "運動與情緒"
+    ],
+    "description": "模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。",
+    "titleEn": "Happy or Sad? Ambiguous Faces and Interpretation Bias",
+    "descriptionEn": "Ambiguous faces reveal how we tend to interpret. Two curves separate a shift in tendency from poorer discrimination, followed by the evidence on depression and acute exercise."
+  },
+  {
+    "id": "emotion-regulation-conflict-dynamics",
+    "title": "情緒來了之後：調節、衝突，與一條會起伏的時間曲線",
+    "date": "2026-12-25",
+    "category": "research-methods",
+    "tags": [
+      "情緒調節",
+      "內隱調節",
+      "情緒衝突作業",
+      "情緒動態",
+      "運動與情緒"
+    ],
+    "description": "情緒的變化不只是強度，還有調節與恢復。說明外顯與內隱調節、情緒衝突作業的兩種指標，以及運動可能改變的是哪一段。",
+    "titleEn": "After an Emotion Begins: Regulation, Conflict and Its Time Course",
+    "descriptionEn": "Emotional change is more than intensity. This guide covers explicit and implicit regulation, two indices from the emotional conflict task, and which phase exercise might change."
+  },
+  {
     "id": "what-does-scalp-eeg-measure",
     "title": "EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差",
     "date": "2026-12-24",

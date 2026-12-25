@@ -54,7 +54,7 @@ Overall, exercise is often one helpful option, but it is not a cure-all and does
 2. Reading a face is looking for clues, not answers.
 3. How you regulate emotion depends on the method: changing how you see things or taking someone else's perspective did better on average, while dwelling on the emotion or suppressing thoughts had limited effects.
 
-Further reading: the [exercise and emotion learning map](#/post/exercise-emotion-learning-map) lays out the difference between emotion, mood, and affect and how to read the exercise–emotion evidence; the [background on the stop-signal task](#/post/emotional-selective-stop-signal-task) explains how researchers use tasks to measure how emotion affects behavioral control; or try one yourself in the [interactive lab](#/lab).
+Further reading: the [introduction to theories of emotion](#/post/emotion-theories-exercise) (in Chinese) compares how theories explain where emotions come from; the [exercise and emotion learning map](#/post/exercise-emotion-learning-map) lays out the difference between emotion, mood, and affect and how to read the exercise–emotion evidence; the [background on the stop-signal task](#/post/emotional-selective-stop-signal-task) explains how researchers use tasks to measure how emotion affects behavioral control; or try one yourself in the [interactive lab](#/lab).
 
 <!-- PROFESSIONAL -->
 # The Science of Emotion: Concepts, Inferring Emotion From Faces, Cardiac Vagal Control, and Emotion Regulation

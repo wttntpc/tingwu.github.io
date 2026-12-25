@@ -5,7 +5,28 @@
     <link>https://wttntpc.github.io/tingwu.github.io/</link>
     <description>運動、情緒與認知的研究筆記與科普文章 / Research notes and popular-science articles on exercise, emotion, and cognition.</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Wed, 23 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>同樣是心跳加速，為什麼有時是害怕、有時是興奮？情緒理論入門</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/emotion-theories-exercise/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/emotion-theories-exercise/</guid>
+      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+      <description>從 James 到情緒建構論，用「心跳加速」比較主要的情緒理論，並說明運動後的情緒改變可能來自心情、殘餘激發、詮釋或期待。</description>
+    </item>
+    <item>
+      <title>一張模糊的臉，你看成開心還是難過？認識「詮釋偏誤」</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/ambiguous-faces-interpretation-bias/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/ambiguous-faces-interpretation-bias/</guid>
+      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+      <description>模糊的表情最能看出解讀傾向。用兩條曲線分清「偏向正面」與「分辨不清」，並整理詮釋偏誤與憂鬱、單次運動的現有證據。</description>
+    </item>
+    <item>
+      <title>情緒來了之後：調節、衝突，與一條會起伏的時間曲線</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/emotion-regulation-conflict-dynamics/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/emotion-regulation-conflict-dynamics/</guid>
+      <pubDate>Thu, 24 Dec 2026 16:00:00 GMT</pubDate>
+      <description>情緒的變化不只是強度，還有調節與恢復。說明外顯與內隱調節、情緒衝突作業的兩種指標，以及運動可能改變的是哪一段。</description>
+    </item>
     <item>
       <title>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</title>
       <link>https://wttntpc.github.io/tingwu.github.io/p/what-does-scalp-eeg-measure/</link>
@@ -124,27 +145,6 @@
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-03/</guid>
       <pubDate>Mon, 28 Sep 2026 16:00:00 GMT</pubDate>
       <description>從 RD、RR、OR 與 Fisher 精確檢定，進入潛在結果、SUTVA、混淆變數、對撞變數、中介與工具變數，理解控制變數必須依因果結構決定。</description>
-    </item>
-    <item>
-      <title>傳統醫學與現代身體科學：跨領域科普系列</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/traditional-medicine-modern-body-science-series/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/traditional-medicine-modern-body-science-series/</guid>
-      <pubDate>Wed, 23 Sep 2026 16:00:00 GMT</pubDate>
-      <description>規劃中醫人體觀、運動傷害、情緒與認知、美顏科學及研究判讀五條跨領域文章路線，並建立論文圖片授權、證據分級與安全說明規則。</description>
-    </item>
-    <item>
-      <title>漢方藥可能保護腎功能嗎？從九年觀察研究讀懂 eGFR 與傾向分數配對</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/kampo-extracts-renal-function-propensity-study/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/kampo-extracts-renal-function-propensity-study/</guid>
-      <pubDate>Wed, 23 Sep 2026 16:00:00 GMT</pubDate>
-      <description>解析長期日本漢方萃取製劑與腎功能變化的配對觀察研究，說明 eGFR slope、傾向分數、主要結果及無法直接推論因果的原因。</description>
-    </item>
-    <item>
-      <title>從 BBI／RRI 到可比較的 HRV：我的 Garmin、Portable ECG 與 BIOPAC 分析實作</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/hrv-three-device-analysis-practice/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/hrv-three-device-analysis-practice/</guid>
-      <pubDate>Tue, 22 Sep 2026 16:00:00 GMT</pubDate>
-      <description>以兩人三設備先導專案為例，拆解共同時間窗、R peak、BBI／RRI 品質控制、HRV 指標、敏感度分析與重複量測一致性限制。</description>
     </item>
   </channel>
 </rss>

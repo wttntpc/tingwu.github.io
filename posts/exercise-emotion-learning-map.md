@@ -37,6 +37,9 @@
 5. [互動實驗室：情緒臉孔判斷](#/lab/face-judgment)（300：親自體驗情緒表情作業）
 6. [效果量、信賴區間與樣本數](#/post/effect-size-confidence-interval-sample-size)（400：結果有多大、有多確定）
 7. [走進山林，身體和情緒會發生什麼？戶外健行的多層次效益](#/post/outdoor-hiking-health-mind-review)（500：把運動情境與情緒放在一起讀）
+8. [情緒理論入門：同樣是心跳加速，為什麼感受不同？](#/post/emotion-theories-exercise)（100–200：主要情緒理論，以及它們對運動效果的不同預測）
+9. [模糊的臉與詮釋偏誤](#/post/ambiguous-faces-interpretation-bias)（300：判斷曲線的平移與變平代表什麼）
+10. [情緒來了之後：調節、衝突與時間曲線](#/post/emotion-regulation-conflict-dynamics)（300–400：分清反應、恢復與調節）
 
 <!-- PROFESSIONAL -->
 # 運動與情緒學習地圖：從情緒的定義、量測到證據解讀

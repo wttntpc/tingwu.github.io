@@ -54,7 +54,7 @@
 2. 看表情是找線索，不是找答案。
 3. 調節情緒要看用什麼方法：換個角度看事情、站在別人的角度，平均來說表現較好；一直盯著情緒、壓抑想法，效果有限。
 
-延伸閱讀：[運動與情緒學習地圖](#/post/exercise-emotion-learning-map)整理情緒、心情與情感的差別，以及運動與情緒的證據怎麼讀；[停止訊號作業的背景](#/post/emotional-selective-stop-signal-task)說明研究者怎麼用作業測量情緒對行為控制的影響；也可以到[互動實驗室](#/lab)親自做一次。
+延伸閱讀：[情緒理論入門](#/post/emotion-theories-exercise)比較不同理論怎麼解釋情緒從哪裡來；[運動與情緒學習地圖](#/post/exercise-emotion-learning-map)整理情緒、心情與情感的差別，以及運動與情緒的證據怎麼讀；[停止訊號作業的背景](#/post/emotional-selective-stop-signal-task)說明研究者怎麼用作業測量情緒對行為控制的影響；也可以到[互動實驗室](#/lab)親自做一次。
 
 <!-- PROFESSIONAL -->
 # 情緒的科學：概念、表情推論、心臟迷走調控與情緒調節
