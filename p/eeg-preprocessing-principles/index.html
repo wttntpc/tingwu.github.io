@@ -28,29 +28,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261226-04" />
+    <link rel="stylesheet" href="style.css?v=20261226-06" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261226-04" defer></script>
-    <script src="posner-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
-    <script src="face-images.js?v=20261226-04" defer></script>
-    <script src="face-judgment-task.js?v=20261226-04" defer></script>
-    <script src="lab-games-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
-    <script src="tf-compare.js?v=20261226-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
-    <script src="hrv-lab.js?v=20261226-04" defer></script>
-    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
-    <script src="ecg-progress.js?v=20261226-04" defer></script>
-    <script src="face-squish.js?v=20261226-04" defer></script>
-    <script src="face-squish-ui.js?v=20261226-04" defer></script>
-    <script src="interactive-lab.js?v=20261226-04" defer></script>
-    <script src="topics.js?v=20261226-04" defer></script>
-    <script src="topic-map.js?v=20261226-04" defer></script>
-    <script src="app.js?v=20261226-04" defer></script>
+    <script src="conflict-task.js?v=20261226-06" defer></script>
+    <script src="posner-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-06" defer></script>
+    <script src="face-images.js?v=20261226-06" defer></script>
+    <script src="face-judgment-task.js?v=20261226-06" defer></script>
+    <script src="lab-games-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-06" defer></script>
+    <script src="tf-compare.js?v=20261226-06" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-06" defer></script>
+    <script src="hrv-lab.js?v=20261226-06" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-06" defer></script>
+    <script src="ecg-progress.js?v=20261226-06" defer></script>
+    <script src="face-squish.js?v=20261226-06" defer></script>
+    <script src="face-squish-ui.js?v=20261226-06" defer></script>
+    <script src="interactive-lab.js?v=20261226-06" defer></script>
+    <script src="topics.js?v=20261226-06" defer></script>
+    <script src="topic-map.js?v=20261226-06" defer></script>
+    <script src="topic-page.js?v=20261226-06" defer></script>
+    <script src="app.js?v=20261226-06" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +110,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="eeg"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg>EEG 與訊號分析 · 方法</span> · 2026-08-03</div><h1>EEG 前處理不是按下按鈕：八個步驟與品質檢查</h1><p>從原始腦電訊號到可分析資料，整理濾波、重參考、壞道、ICA 與品質紀錄的完整思路。</p><div class="tag-list"><span>EEG</span><span>EEGLAB</span><span>訊號處理</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><a class="topic-badge" href="#/topic/eeg" data-topic="eeg"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg>EEG 與訊號分析 · 方法</a> · 2026-08-03</div><h1>EEG 前處理不是按下按鈕：八個步驟與品質檢查</h1><p>從原始腦電訊號到可分析資料，整理濾波、重參考、壞道、ICA 與品質紀錄的完整思路。</p><div class="tag-list"><span>EEG</span><span>EEGLAB</span><span>訊號處理</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>腦電圖（EEG）可以記錄頭皮上的微小電位變化，但原始訊號裡不只有大腦活動，也包含眨眼、肌肉用力、電極接觸不良與環境電流干擾。因此，研究者不能把原始檔直接拿去比較，而要先完成一連串前處理與品質檢查。</p>
 <h2>EEG 前處理在做什麼？</h2>
 <p>可以把它想成整理一段多人同時說話的錄音：我們希望保留與研究問題有關的聲音，同時辨認哪些成分可能來自眨眼、動作或設備。</p>
@@ -201,7 +202,7 @@ flowchart TD
 <p>Pion-Tonachini, L., Kreutz-Delgado, K., &amp; Makeig, S. (2019). ICLabel: An automated electroencephalographic independent component classifier, dataset, and website. <em>NeuroImage, 198</em>, 181–197. <a href="https://doi.org/10.1016/j.neuroimage.2019.05.026">https://doi.org/10.1016/j.neuroimage.2019.05.026</a></p>
 <p>Widmann, A., Schröger, E., &amp; Maess, B. (2015). Digital filter design for electrophysiological data — a practical approach. <em>Journal of Neuroscience Methods, 250</em>, 34–46. <a href="https://doi.org/10.1016/j.jneumeth.2014.08.002%EF%BC%88%E7%B7%9A%E4%B8%8A%E5%85%88%E8%A1%8C">https://doi.org/10.1016/j.jneumeth.2014.08.002（線上先行</a> 2014 年 8 月）</p>
 </div>
-    <footer class="post-topic" data-topic="eeg"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg><span>主題</span><strong>EEG 與訊號分析</strong><span>第 3 篇，共 6 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/what-does-scalp-eeg-measure/"><small>← 上一篇</small><span>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</span></a><a class="post-nav-next" rel="next" href="p/erp-components-not-brain-buttons/"><small>下一篇 →</small><span>N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？</span></a></nav></footer></article>
+    <footer class="post-topic" data-topic="eeg"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg><span>主題</span><a href="#/topic/eeg">EEG 與訊號分析</a><span>第 3 篇，共 6 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/what-does-scalp-eeg-measure/"><small>← 上一篇</small><span>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</span></a><a class="post-nav-next" rel="next" href="p/erp-components-not-brain-buttons/"><small>下一篇 →</small><span>N1、N2、P3 不是大腦裡的三個按鈕：ERP 成分是怎麼來的？</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">

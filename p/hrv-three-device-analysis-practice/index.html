@@ -28,29 +28,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261226-04" />
+    <link rel="stylesheet" href="style.css?v=20261226-06" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261226-04" defer></script>
-    <script src="posner-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
-    <script src="face-images.js?v=20261226-04" defer></script>
-    <script src="face-judgment-task.js?v=20261226-04" defer></script>
-    <script src="lab-games-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
-    <script src="tf-compare.js?v=20261226-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
-    <script src="hrv-lab.js?v=20261226-04" defer></script>
-    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
-    <script src="ecg-progress.js?v=20261226-04" defer></script>
-    <script src="face-squish.js?v=20261226-04" defer></script>
-    <script src="face-squish-ui.js?v=20261226-04" defer></script>
-    <script src="interactive-lab.js?v=20261226-04" defer></script>
-    <script src="topics.js?v=20261226-04" defer></script>
-    <script src="topic-map.js?v=20261226-04" defer></script>
-    <script src="app.js?v=20261226-04" defer></script>
+    <script src="conflict-task.js?v=20261226-06" defer></script>
+    <script src="posner-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-06" defer></script>
+    <script src="face-images.js?v=20261226-06" defer></script>
+    <script src="face-judgment-task.js?v=20261226-06" defer></script>
+    <script src="lab-games-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-06" defer></script>
+    <script src="tf-compare.js?v=20261226-06" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-06" defer></script>
+    <script src="hrv-lab.js?v=20261226-06" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-06" defer></script>
+    <script src="ecg-progress.js?v=20261226-06" defer></script>
+    <script src="face-squish.js?v=20261226-06" defer></script>
+    <script src="face-squish-ui.js?v=20261226-06" defer></script>
+    <script src="interactive-lab.js?v=20261226-06" defer></script>
+    <script src="topics.js?v=20261226-06" defer></script>
+    <script src="topic-map.js?v=20261226-06" defer></script>
+    <script src="topic-page.js?v=20261226-06" defer></script>
+    <script src="app.js?v=20261226-06" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +110,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="hrv"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg>HRV 與穿戴裝置 · 實作</span> · 2026-09-23</div><h1>從 BBI／RRI 到可比較的 HRV：我的 Garmin、Portable ECG 與 BIOPAC 分析實作</h1><p>以兩人三設備先導專案為例，拆解共同時間窗、R peak、BBI／RRI 品質控制、HRV 指標、敏感度分析與重複量測一致性限制。</p><div class="tag-list"><span>HRV</span><span>Garmin</span><span>Portable ECG</span><span>BIOPAC</span><span>品質控制</span><span>敏感度分析</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><a class="topic-badge" href="#/topic/hrv" data-topic="hrv"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg>HRV 與穿戴裝置 · 實作</a> · 2026-09-23</div><h1>從 BBI／RRI 到可比較的 HRV：我的 Garmin、Portable ECG 與 BIOPAC 分析實作</h1><p>以兩人三設備先導專案為例，拆解共同時間窗、R peak、BBI／RRI 品質控制、HRV 指標、敏感度分析與重複量測一致性限制。</p><div class="tag-list"><span>HRV</span><span>Garmin</span><span>Portable ECG</span><span>BIOPAC</span><span>品質控制</span><span>敏感度分析</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><blockquote>
 <p><strong>HRV 學習實作篇｜2026 年 9 月分析紀錄</strong><br>
 這篇文章整理我目前在 <code>HRV_0910</code> 專案中真正做過的步驟、初步看見的現象，以及仍不能下結論的地方。它的目標不是證明某一台設備「準」或「不準」，而是示範如何把三種來源不同的心搏資料放進一條可檢查的分析流程。</p>
@@ -399,7 +400,7 @@ provenance/   軟體版本、執行時間、輸入雜湊與變更紀錄
 <p><strong>Provenance 與隱私聲明：</strong>本文以本機專案的 <code>read.md</code>、三支裝置分析程式、step-by-step 教學資料、彙總 CSV、QC HTML 與 2026-09-23 版研究簡報交叉核對。原始 ECG／PPG、逐拍資料、實驗照片與個別參與者結果均未複製至公開 GitHub。文中門檻與初步模式描述的是目前 pipeline state，不是醫療建議、已註冊 protocol 或最終產品效度結論。</p>
 </blockquote>
 </div>
-    <footer class="post-topic" data-topic="hrv"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg><span>主題</span><strong>HRV 與穿戴裝置</strong><span>第 5 篇，共 9 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/garmin-ecg-validation-study-design/"><small>← 上一篇</small><span>Garmin 可以取代 ECG 嗎？從公開證據到兩人三設備先導實驗</span></a><a class="post-nav-next" rel="next" href="p/hrv-device-gold-standard-comparison/"><small>下一篇 →</small><span>12 導程 ECG 與 PPG 設備：怎麼和「黃金標準」比較？HRV 設備驗證入門</span></a></nav></footer></article>
+    <footer class="post-topic" data-topic="hrv"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg><span>主題</span><a href="#/topic/hrv">HRV 與穿戴裝置</a><span>第 5 篇，共 9 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/garmin-ecg-validation-study-design/"><small>← 上一篇</small><span>Garmin 可以取代 ECG 嗎？從公開證據到兩人三設備先導實驗</span></a><a class="post-nav-next" rel="next" href="p/hrv-device-gold-standard-comparison/"><small>下一篇 →</small><span>12 導程 ECG 與 PPG 設備：怎麼和「黃金標準」比較？HRV 設備驗證入門</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">

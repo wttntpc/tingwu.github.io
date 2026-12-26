@@ -13,7 +13,7 @@
 | **NotebookLM** | 依上傳來源生成 Audio Overview 等複習材料 | 取代字典、教師或主動測驗 |
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[閱讀時遇到生字] --> B[Notion 收集箱]
     B --> C[Antigravity 補上草稿]
     C --> D{人工確認}

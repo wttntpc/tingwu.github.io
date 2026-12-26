@@ -28,29 +28,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261226-04" />
+    <link rel="stylesheet" href="style.css?v=20261226-06" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261226-04" defer></script>
-    <script src="posner-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
-    <script src="face-images.js?v=20261226-04" defer></script>
-    <script src="face-judgment-task.js?v=20261226-04" defer></script>
-    <script src="lab-games-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
-    <script src="tf-compare.js?v=20261226-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
-    <script src="hrv-lab.js?v=20261226-04" defer></script>
-    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
-    <script src="ecg-progress.js?v=20261226-04" defer></script>
-    <script src="face-squish.js?v=20261226-04" defer></script>
-    <script src="face-squish-ui.js?v=20261226-04" defer></script>
-    <script src="interactive-lab.js?v=20261226-04" defer></script>
-    <script src="topics.js?v=20261226-04" defer></script>
-    <script src="topic-map.js?v=20261226-04" defer></script>
-    <script src="app.js?v=20261226-04" defer></script>
+    <script src="conflict-task.js?v=20261226-06" defer></script>
+    <script src="posner-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-06" defer></script>
+    <script src="face-images.js?v=20261226-06" defer></script>
+    <script src="face-judgment-task.js?v=20261226-06" defer></script>
+    <script src="lab-games-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-06" defer></script>
+    <script src="tf-compare.js?v=20261226-06" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-06" defer></script>
+    <script src="hrv-lab.js?v=20261226-06" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-06" defer></script>
+    <script src="ecg-progress.js?v=20261226-06" defer></script>
+    <script src="face-squish.js?v=20261226-06" defer></script>
+    <script src="face-squish-ui.js?v=20261226-06" defer></script>
+    <script src="interactive-lab.js?v=20261226-06" defer></script>
+    <script src="topics.js?v=20261226-06" defer></script>
+    <script src="topic-map.js?v=20261226-06" defer></script>
+    <script src="topic-page.js?v=20261226-06" defer></script>
+    <script src="app.js?v=20261226-06" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +110,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="ai-workflow"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="24" r="5"/><path d="M15 13c10 1 8 11 18 11M15 35c10-1 8-11 18-11"/></svg>AI 研究工作流 · 實作</span> · 2026-08-25</div><h1>自製進修課程雷達：自動化追蹤 EMT-1 與運動傷害防護課程</h1><p>從分散的 AT、EMT-1 公開課程，到 Python 清洗、Supabase 資料與權限管理、Vercel 靜態部署及 fallback 快照，完整拆解進修課程雷達的功能、架構、安全與資料品質。</p><div class="tag-list"><span>AI 應用</span><span>Python 爬蟲</span><span>運動傷害防護</span><span>EMT-1</span><span>Supabase</span><span>Vercel</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><a class="topic-badge" href="#/topic/ai-workflow" data-topic="ai-workflow"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="24" r="5"/><path d="M15 13c10 1 8 11 18 11M15 35c10-1 8-11 18-11"/></svg>AI 研究工作流 · 實作</a> · 2026-08-25</div><h1>自製進修課程雷達：自動化追蹤 EMT-1 與運動傷害防護課程</h1><p>從分散的 AT、EMT-1 公開課程，到 Python 清洗、Supabase 資料與權限管理、Vercel 靜態部署及 fallback 快照，完整拆解進修課程雷達的功能、架構、安全與資料品質。</p><div class="tag-list"><span>AI 應用</span><span>Python 爬蟲</span><span>運動傷害防護</span><span>EMT-1</span><span>Supabase</span><span>Vercel</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>每次要找緊急救護技術員（EMT-1）複訓或運動傷害防護員（AT）繼續教育課程，我都得在不同學會、協會、學校與報名平台之間來回搜尋。課程資訊分散，標題與日期格式又不一致，很容易錯過適合的課程或報名期限。</p>
 <p>因此，我建立了「AT &amp; EMT-1 進修課程雷達」：由程式定期整理公開課程，再集中呈現在一個可以搜尋、篩選、查看行事曆與連回原始公告的網站。</p>
 <p>👉 <strong><a href="https://at-emt-1-course-radar.vercel.app/">立即體驗：AT &amp; EMT-1 進修課程雷達 ↗</a></strong></p>
@@ -351,7 +352,7 @@ using (true);
 </ul>
 <p>這套架構的重點不是使用多少雲端工具，而是讓每一層責任清楚：爬蟲負責蒐集，Supabase 負責資料與權限，Vercel 負責部署，瀏覽器負責互動，而最終的專業判斷仍回到使用者與原始公告。</p>
 </div>
-    <footer class="post-topic" data-topic="ai-workflow"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="24" r="5"/><path d="M15 13c10 1 8 11 18 11M15 35c10-1 8-11 18-11"/></svg><span>主題</span><strong>AI 研究工作流</strong><span>第 10 篇，共 10 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/ten-design-skills-academic-website/"><small>← 上一篇</small><span>十套前端設計 Skills 都要裝嗎？以學術研究與個人網站為例的選擇指南</span></a></nav></footer></article>
+    <footer class="post-topic" data-topic="ai-workflow"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="10" cy="12" r="5"/><circle cx="10" cy="36" r="5"/><circle cx="38" cy="24" r="5"/><path d="M15 13c10 1 8 11 18 11M15 35c10-1 8-11 18-11"/></svg><span>主題</span><a href="#/topic/ai-workflow">AI 研究工作流</a><span>第 10 篇，共 10 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/ten-design-skills-academic-website/"><small>← 上一篇</small><span>十套前端設計 Skills 都要裝嗎？以學術研究與個人網站為例的選擇指南</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">

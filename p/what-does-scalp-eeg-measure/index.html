@@ -28,29 +28,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261226-04" />
+    <link rel="stylesheet" href="style.css?v=20261226-06" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261226-04" defer></script>
-    <script src="posner-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
-    <script src="face-images.js?v=20261226-04" defer></script>
-    <script src="face-judgment-task.js?v=20261226-04" defer></script>
-    <script src="lab-games-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
-    <script src="tf-compare.js?v=20261226-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
-    <script src="hrv-lab.js?v=20261226-04" defer></script>
-    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
-    <script src="ecg-progress.js?v=20261226-04" defer></script>
-    <script src="face-squish.js?v=20261226-04" defer></script>
-    <script src="face-squish-ui.js?v=20261226-04" defer></script>
-    <script src="interactive-lab.js?v=20261226-04" defer></script>
-    <script src="topics.js?v=20261226-04" defer></script>
-    <script src="topic-map.js?v=20261226-04" defer></script>
-    <script src="app.js?v=20261226-04" defer></script>
+    <script src="conflict-task.js?v=20261226-06" defer></script>
+    <script src="posner-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-06" defer></script>
+    <script src="face-images.js?v=20261226-06" defer></script>
+    <script src="face-judgment-task.js?v=20261226-06" defer></script>
+    <script src="lab-games-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-06" defer></script>
+    <script src="tf-compare.js?v=20261226-06" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-06" defer></script>
+    <script src="hrv-lab.js?v=20261226-06" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-06" defer></script>
+    <script src="ecg-progress.js?v=20261226-06" defer></script>
+    <script src="face-squish.js?v=20261226-06" defer></script>
+    <script src="face-squish-ui.js?v=20261226-06" defer></script>
+    <script src="interactive-lab.js?v=20261226-06" defer></script>
+    <script src="topics.js?v=20261226-06" defer></script>
+    <script src="topic-map.js?v=20261226-06" defer></script>
+    <script src="topic-page.js?v=20261226-06" defer></script>
+    <script src="app.js?v=20261226-06" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +110,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="eeg"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg>EEG 與訊號分析 · 入門</span> · 2026-12-24</div><h1>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</h1><p>頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。</p><div class="tag-list"><span>EEG</span><span>體積傳導</span><span>參考電極</span><span>反問題</span><span>訊號處理</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><a class="topic-badge" href="#/topic/eeg" data-topic="eeg"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg>EEG 與訊號分析 · 入門</a> · 2026-12-24</div><h1>EEG 到底量到什麼？從神經元活動到頭皮上的微小電位差</h1><p>頭皮 EEG 量到的是電極之間的電位差，不是思想的字幕。從神經電流、體積傳導、參考方式到前處理，說明 EEG 能回答什麼、不能回答什麼。</p><div class="tag-list"><span>EEG</span><span>體積傳導</span><span>參考電極</span><span>反問題</span><span>訊號處理</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>把 EEG 電極戴上頭，螢幕很快就會出現一條條波形。但那些線<strong>不是思想的字幕，也不是單一神經元正在放電的直播</strong>。頭皮 EEG 量到的是兩個電極之間、隨時間變動的電位差；它和大量神經細胞的群體活動有關，卻已經經過腦組織、腦脊髓液、頭骨、頭皮、參考方式與儀器處理。</p>
 <p>理解這條「從腦到資料」的路，才知道 EEG 能回答什麼，也比較不會把一張漂亮的腦波圖解釋得太遠。</p>
 <h2>先從神經元的電流說起</h2>
@@ -231,7 +232,7 @@
 <li>Michel, C. M., &amp; Brunet, D. (2019). EEG source imaging: A practical review of the analysis steps. <em>Frontiers in Neurology, 10</em>, 325. <a href="https://doi.org/10.3389/fneur.2019.00325">https://doi.org/10.3389/fneur.2019.00325</a></li>
 </ul>
 </div>
-    <footer class="post-topic" data-topic="eeg"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg><span>主題</span><strong>EEG 與訊號分析</strong><span>第 2 篇，共 6 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/eeg-learning-map/"><small>← 上一篇</small><span>EEG 學習地圖：從神經生理、設備到可重現分析</span></a><a class="post-nav-next" rel="next" href="p/eeg-preprocessing-principles/"><small>下一篇 →</small><span>EEG 前處理不是按下按鈕：八個步驟與品質檢查</span></a></nav></footer></article>
+    <footer class="post-topic" data-topic="eeg"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg><span>主題</span><a href="#/topic/eeg">EEG 與訊號分析</a><span>第 2 篇，共 6 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/eeg-learning-map/"><small>← 上一篇</small><span>EEG 學習地圖：從神經生理、設備到可重現分析</span></a><a class="post-nav-next" rel="next" href="p/eeg-preprocessing-principles/"><small>下一篇 →</small><span>EEG 前處理不是按下按鈕：八個步驟與品質檢查</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">

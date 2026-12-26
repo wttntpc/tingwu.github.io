@@ -26,8 +26,8 @@ flowchart LR
 
 - `#/research`：研究主軸、研究框架與互動示範
 - `#/publications`：期刊論文、研討會發表與獲獎紀錄
-- `#/blog`：科普、研究方法、數據分析與 AI 工作流文章
-- `#/learning`：認知神經科學、EEG、HRV、運動生理與統計學習路徑
+- `#/blog`：全部文章，可依主題篩選（`#/blog/<主題 id>`）
+- `#/learning`：主題總覽與讀書路線；`#/topic/<主題 id>` 為各主題頁（內容來自 `topics.js`，版面在 `topic-page.js`）
 - `#/lab`：Posner、Go/No-Go、停止訊號、情緒側翼等互動作業
 
 ## 技術與內容架構

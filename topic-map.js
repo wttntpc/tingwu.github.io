@@ -22,13 +22,13 @@
       eyebrow: '一張圖看懂', title: '運動，怎麼影響情緒與認知？',
       lead: '運動先改變身體與大腦的狀態，再可能影響我們的感受、注意與判斷。點一個圖示，看那個主題的文章。',
       note: '線條是我在研究中想問的關係，不是已經證實的因果。',
-      base: '支撐這些問題的方法與其他文章', group: '選擇主題', count: n => `${n} 篇`, list: '建議閱讀順序'
+      base: '支撐這些問題的方法與其他文章', group: '選擇主題', count: n => `${n} 篇`, list: '建議閱讀順序', page: '看主題頁 →'
     },
     en: {
       eyebrow: 'The big picture', title: 'How does exercise influence emotion and cognition?',
       lead: 'Exercise first changes the state of the body and the brain, which may then shape how we feel, attend and decide. Choose an icon to see the articles on that topic.',
       note: 'The lines are relationships I ask about in my research, not established causes.',
-      base: 'Methods behind these questions, and other articles', group: 'Choose a topic', count: n => `${n} articles`, list: 'Suggested reading order'
+      base: 'Methods behind these questions, and other articles', group: 'Choose a topic', count: n => `${n} articles`, list: 'Suggested reading order', page: 'Open the topic page →'
     }
   };
 
@@ -46,7 +46,7 @@
   function panel(id, lang, titleOf) {
     const topic = topicOf(id);
     const { TYPES } = root.SiteTopics;
-    return `<header><h3>${topic[lang]}</h3><p>${topic.question[lang]}</p></header>
+    return `<header><h3>${topic[lang]}</h3><p>${topic.question[lang]} <a href="#/topic/${id}">${TEXT[lang].page}</a></p></header>
       <ol aria-label="${TEXT[lang].list}">${topic.articles.map(([post, type]) => `<li><a href="#/post/${post}"><span>${titleOf(post)}</span><small>${TYPES[type][lang]}</small></a></li>`).join('')}</ol>`;
   }
 

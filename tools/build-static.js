@@ -101,7 +101,7 @@ function pageFor(template, post, md, titles) {
   html = html.replace('</head>', `    ${headExtra}\n  </head>`);
 
   const body = `<main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">${topics.badge(id, 'zh')} · ${post.date}</div><h1>${esc(title)}</h1><p>${esc(description)}</p><div class="tag-list">${tags}</div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">${topics.badge(id, 'zh', true)} · ${post.date}</div><h1>${esc(title)}</h1><p>${esc(description)}</p><div class="tag-list">${tags}</div></header>
     <div class="article-version markdown-body" data-version-content="simple">${simpleHtml}</div>${proHtml ? `\n    <div class="article-version markdown-body" data-version-content="professional">${proHtml}</div>` : ''}
     ${topics.footer(id, 'zh', target => titles.get(target) || target, target => `p/${target}/`)}</article>
     </main>`;

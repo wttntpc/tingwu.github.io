@@ -11,7 +11,8 @@
 ## Topics and reading order
 
 - `topics.js` is the only place that sets an article's topic, type (intro, method, review, practice), reading order and related interactive tools. The previous / next links, the badge above the title and the map on the home page (`topic-map.js`) all read it.
-- When you add an article, add one line for it in `topics.js`, at the position where it should be read. `tests/topics.test.js` fails if an article is missing or listed twice.
+- When you add an article, add one line for it in `topics.js`, at the position where it should be read. `tests/topics.test.js` fails if an article is missing or listed twice. In the statistics topic, also raise the `size` of the section it belongs to.
+- `topic-page.js` draws the topic pages (`#/topic/<id>`) from `topics.js`. The `research` text of a topic is public: take it from the Research page, never from unpublished study plans.
 
 ## Publishing checklist (static pages and cache version)
 

@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261226-04';
+const SITE_VERSION = '20261226-06';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -37,7 +37,8 @@ function renderMermaidNodes(selector = '.mermaid') {
   const maxAttempts = 30; // 3 seconds timeout
   const run = () => {
     if (window.__mermaid) {
-      const nodes = Array.from(document.querySelectorAll(selector));
+      // A diagram inside a hidden reading level has no size and cannot be drawn; it is drawn when that level is shown.
+      const nodes = Array.from(document.querySelectorAll(selector)).filter(node => !node.closest('[hidden]'));
       if (nodes.length > 0) {
         window.__mermaid.run({ nodes }).catch(err => console.error('Mermaid render error:', err));
       }
@@ -110,34 +111,14 @@ const copy = {
     blogTitle: '研究筆記與想法',
     blogDesc: '關於運動科學、認知神經科學、資料分析與 AI 工作流的觀察。',
     blogVersionIntro: '每篇文章都提供「簡單白話版」與「專業版」，可依閱讀需求自由切換。',
-    categories: [
-      ['all', '全部文章'],
-      ['popular-science', '學術科普'],
-      ['research-methods', '研究方法'],
-      ['data-analysis', '數據分析'],
-      ['ai-tools', 'AI 工具與工作流']
-    ],
     categoryFilterLabel: '依主題篩選文章',
-    noPosts: '這個分類的文章正在準備中。',
+    allTopics: '全部文章',
+    topicPage: '照建議順序閱讀 →',
     searchLabel: '搜尋文章',
     searchPlaceholder: '搜尋標題、摘要或標籤…',
     clearSearch: '清除',
     searchResults: count => `找到 ${count} 篇文章`,
     noSearchResults: '找不到符合條件的文章，請嘗試其他關鍵字。',
-    dataGuideEyebrow: 'Learning path',
-    dataGuideTitle: '數據分析學習地圖',
-    dataGuideDesc: '第一次閱讀建議依照 01—05 前進；已有基礎者可直接選擇需要的主題。',
-    dataGuideCount: count => `目前收錄 ${count} 篇數據分析文章`,
-    dataGuideStart: '從完整分析流程開始 →',
-    dataGuideTracks: [
-      ['資料與流程', '先理解研究問題、資料結構與可重現分析。'],
-      ['探索與視覺化', '先看見分布、個體差異與研究設計，再選擇摘要方式。'],
-      ['統計推論', '正確解讀 p 值、效果量、信賴區間與樣本數。'],
-      ['工具與生理訊號', '把原則落實到 Python pipeline、PPG 與 HRV 分析。'],
-      ['貝氏統計與因果推論', '以每週課程筆記累積因果問題、識別假設與貝氏估計的學習脈絡。']
-    ],
-    dataAllArticles: '全部數據分析文章',
-    dataAllArticlesDesc: '可使用搜尋欄查找統計名詞、方法或研究應用。',
     simpleVersion: '簡單白話版',
     shareLink: '複製分享連結', shareCopied: '已複製連結', shareFailed: '請手動複製下方網址',
     professionalVersion: '專業版',
@@ -205,34 +186,14 @@ const copy = {
     blogTitle: 'Research notes & ideas',
     blogDesc: 'Observations on cognitive neuroscience, exercise and health, data analysis, and AI-enabled research.',
     blogVersionIntro: 'Every article includes a plain-language version and a professional version for different reading needs.',
-    categories: [
-      ['all', 'All writing'],
-      ['popular-science', 'Science for everyone'],
-      ['research-methods', 'Research methods'],
-      ['data-analysis', 'Data analysis'],
-      ['ai-tools', 'AI tools & workflows']
-    ],
     categoryFilterLabel: 'Filter writing by topic',
-    noPosts: 'Articles in this category are in preparation.',
+    allTopics: 'All articles',
+    topicPage: 'Read in the suggested order →',
     searchLabel: 'Search articles',
     searchPlaceholder: 'Search titles, summaries, or tags…',
     clearSearch: 'Clear',
     searchResults: count => `${count} article${count === 1 ? '' : 's'} found`,
     noSearchResults: 'No matching articles. Try a different keyword.',
-    dataGuideEyebrow: 'Learning path',
-    dataGuideTitle: 'Data analysis learning map',
-    dataGuideDesc: 'New readers can follow stages 01–05; experienced readers can jump directly to the topic they need.',
-    dataGuideCount: count => `${count} data analysis articles`,
-    dataGuideStart: 'Start with the complete analysis workflow →',
-    dataGuideTracks: [
-      ['Data & workflow', 'Begin with research questions, data structure, and reproducible analysis.'],
-      ['Exploration & visualization', 'Inspect distributions, individual differences, and study design before summarizing.'],
-      ['Statistical inference', 'Interpret p values, effect sizes, confidence intervals, and sample size correctly.'],
-      ['Tools & biosignals', 'Apply the principles to Python pipelines, PPG, and HRV analysis.'],
-      ['Bayesian statistics & causal inference', 'Build a weekly learning path from causal questions and identification assumptions to Bayesian estimation.']
-    ],
-    dataAllArticles: 'All data analysis articles',
-    dataAllArticlesDesc: 'Search for a statistical term, method, or research application.',
     simpleVersion: 'Plain-language',
     shareLink: 'Copy share link', shareCopied: 'Link copied', shareFailed: 'Copy the address below',
     professionalVersion: 'Professional',
@@ -247,7 +208,7 @@ const t = () => copy[lang] || copy.zh;
 function updateChrome() {
   if (!navLinks) return;
   const rawPath = location.hash.slice(1) || '/';
-  const path = rawPath.startsWith('/post/') ? '/blog' : (rawPath.split('/').slice(0, 2).join('/') || '/');
+  const path = rawPath.startsWith('/post/') ? '/blog' : rawPath.startsWith('/topic/') ? '/learning' : (rawPath.split('/').slice(0, 2).join('/') || '/');
   const c = t();
   if (c && c.nav) {
     navLinks.innerHTML = c.nav.map(([label, href]) =>
@@ -422,13 +383,9 @@ function formatPostDate(value) {
   }).format(date);
 }
 
-function categoryLabel(category) {
-  return t().categories.find(item => item[0] === category)?.[1] || category;
-}
-
-// Topic and type of an article (topics.js); an article that is not listed there falls back to its category.
-function topicLabel(post) {
-  return window.SiteTopics?.badge(post.id, lang) || categoryLabel(post.category);
+// Topic and type of an article (topics.js)
+function topicLabel(post, linked = false) {
+  return window.SiteTopics?.badge(post.id, lang, linked) || '';
 }
 
 function postTitle(post) {
@@ -447,7 +404,7 @@ function tagList(post) {
 
 function postRow(post) {
   return `<a class="post-card" href="#/post/${post.id}">
-    <div class="post-meta">${categoryLabel(post.category)}<br><time datetime="${post.date}">${formatPostDate(post.date)}</time></div>
+    <div class="post-meta">${topicLabel(post)}<time datetime="${post.date}">${formatPostDate(post.date)}</time></div>
     <div><h3>${postTitle(post)}</h3><p>${postDescription(post)}</p></div>
     <span class="post-arrow" aria-hidden="true">→</span>
   </a>`;
@@ -569,7 +526,7 @@ function mountProfileFaces() {
 }
 
 async function renderHome() {
-  const allPosts = newestFirst((await getPosts()).filter(post => post.id !== 'publications' && post.category !== 'learning-foundations'));
+  const allPosts = newestFirst((await getPosts()).filter(post => post.id !== 'publications'));
   const posts = allPosts.slice(0, 2);
   const everyPost = await getPosts();
   const titleOf = id => postTitle(everyPost.find(post => post.id === id) || { title: id });
@@ -580,7 +537,7 @@ async function renderHome() {
     lead: '第一次來不必先理解網站架構。選一個目的，直接進入研究框架、學習路徑、互動作業或公開研究資源。',
     items: [
       ['01', '理解我的研究', '從核心問題、腦—身體機制到運動處方，看見研究主軸如何串在一起。', '研究框架 · 方法 · 學術發表', '#/research'],
-      ['02', '建立專業知識', '依認知神經科學、EEG、HRV、運動生理與統計主線，循序學習與複習。', '8 條學習路徑', '#/learning'],
+      ['02', '建立專業知識', '依認知神經科學、EEG、HRV、運動生理與統計主線，循序學習與複習。', '7 個主題 · 3 條讀書路線', '#/learning'],
       ['03', '親手體驗作業', '用自己的反應時間理解注意、抑制、情緒知覺與訊號分析概念。', '互動實驗 · 瀏覽器內完成', '#/lab'],
       ['04', '使用公開資源', '查看研究文章、資料分析紀錄、原始碼與可重現工作流程。', 'Writing · GitHub · Open workflow', 'https://github.com/wttntpc']
     ]
@@ -590,7 +547,7 @@ async function renderHome() {
     lead: 'You do not need to learn the site structure first. Choose a goal and go directly to the research framework, learning routes, interactive tasks, or open resources.',
     items: [
       ['01', 'Understand my research', 'See how the core questions connect brain–body mechanisms, exercise prescription, and outcomes.', 'Framework · methods · publications', '#/research'],
-      ['02', 'Build the foundations', 'Follow routes through cognitive neuroscience, EEG, HRV, exercise physiology, and statistics.', '8 learning routes', '#/learning'],
+      ['02', 'Build the foundations', 'Follow routes through cognitive neuroscience, EEG, HRV, exercise physiology, and statistics.', '7 topics · 3 reading routes', '#/learning'],
       ['03', 'Try a task yourself', 'Use your own response times to explore attention, inhibition, emotion perception, and signal concepts.', 'Interactive · runs in your browser', '#/lab'],
       ['04', 'Use open resources', 'Explore research writing, analysis notes, source code, and reproducible workflows.', 'Writing · GitHub · open workflow', 'https://github.com/wttntpc']
     ]
@@ -844,14 +801,7 @@ const learningMapContent = {
   zh: {
     eyebrow: 'Professional learning map',
     title: '專業學習地圖',
-    lead: '以「腦—身體—運動—量測—統計」串起八條核心主線，讓學習、複習與研究深化都能回到同一張地圖。',
-    guideTitle: '一份會持續成長的學習規劃',
-    guideText: '目前建立八條核心主線與 100–500 的共同進程，作為專業知識累積的基本架構。後續會依實際學習、研究需求與資料查核結果，陸續新增及更新相關文章。',
-    guidePoints: [
-      ['學習背景', '先建立術語、解剖生理、核心理論與量測原理，避免只記分析步驟。'],
-      ['定期複習', '用無提示回憶、概念圖與案例重新整理舊知，找出尚未連結的概念。'],
-      ['持續深化', '逐步加入原始研究、方法批判、資料分析與跨領域整合，讓知識能真正支持研究。']
-    ],
+    lead: '從七個主題認識運動、情緒與認知，以及研究它們要用到的訊號、統計和工具。',
     routeLabel: '共同進程',
     levels: [
       ['100', '基礎', '建立術語、結構與核心概念'],
@@ -860,43 +810,21 @@ const learningMapContent = {
       ['400', '分析', '完成品質控制、模型與解讀'],
       ['500', '整合', '連結研究問題、證據與應用']
     ],
-    trackLabel: '八條核心主線',
-    trackLead: '第一次可由 01 開始；若正在處理特定研究，也可直接進入 EEG、HRV、運動生理學或統計分析。',
-    open: '開啟學習路徑',
-    tracks: [
-      ['01', '認知神經科學', '大腦、認知與情緒', '由神經系統基礎進入注意、記憶、執行功能、情緒與多方法推論。', 'cognitive-neuroscience-learning-map'],
-      ['02', '運動生理學', '急性反應與慢性適應', '連結能量代謝、神經肌肉、心肺調節、體適能測量與運動處方。', 'exercise-physiology-learning-map'],
-      ['03', '人體解剖學', '結構、功能與身體地圖', '建立肌肉骨骼、神經與心肺系統的三維關係，支撐動作及量測理解。', 'human-anatomy-learning-map'],
-      ['04', '運動傷害防護', '預防、評估與重返運動', '從風險辨識與急性照護，到復健、負荷管理及共享決策。', 'athletic-training-learning-map'],
-      ['05', 'EEG 腦波', '生理、設備與分析', '理解訊號生成、硬體與事件同步，再進入前處理、時頻分析及可重現 QC。', 'eeg-learning-map'],
-      ['06', 'HRV', '自律神經、設備與指標', '從 ECG／PPG 與 BBI 品質控制，進入時域、頻域、非線性指標與研究解讀。', 'hrv-learning-map'],
-      ['07', '統計分析', '貝氏統計與因果推論', '從因果問題、潛在結果與識別假設出發，逐步學習研究設計、貝氏估計、不確定性與模型查核。', '/learning/statistics'],
-      ['08', '運動與情緒', '情感量測與證據解讀', '從情緒、心情與情感的區分出發，連結運動劑量、候選機制、量測方式、研究設計與證據解讀。', 'exercise-emotion-learning-map']
-    ],
+    topicsLabel: '選一個主題',
+    topicsLead: '每個主題都照「入門 → 量測與方法 → 實作 → 文獻導讀」排好；第一次來，可以從「運動與情緒」開始。',
     methodTitle: '三種使用方式',
     methods: [
       ['學習', '依 100 → 500 建立新知；每次都回答定義、機制、量測與限制。'],
       ['複習', '用無提示回憶、概念圖與案例題找出真正不熟的連結。'],
       ['深化', '比較理論、批判方法、重現分析，並把問題轉成可檢驗的研究設計。']
     ],
-    bridgeTitle: '第七條主線與共同方法',
-    bridgeText: '統計分析已成為獨立的第七條主線；其中的貝氏統計與因果推論，也會與其他專業主線共享研究設計、資料視覺化、可重現流程及 AI 查核方法。',
-    bridgeLink: '開啟統計學習地圖 →',
-    dataLink: '瀏覽全部數據分析文章 →',
-    sourceTitle: '下一階段：把您的資料放進正確位置',
+    sourceTitle: '文章的資料從哪裡來',
     sourceText: 'NotebookLM、Zotero、原文書與課程資料會用來深化個別章節，而不是整批公開。每份素材先記錄來源、版本、章節與使用權限；私人筆記及受著作權保護的全文預設不放入 GitHub。'
   },
   en: {
     eyebrow: 'Professional learning map',
     title: 'Professional learning map',
-    lead: 'Eight foundational tracks link brain, body, exercise, emotion, measurement, and statistics into one system for learning, review, and research development.',
-    guideTitle: 'A learning plan designed to keep growing',
-    guideText: 'The current version establishes eight core tracks and a shared 100–500 progression. New and revised articles will be added as learning continues, research needs emerge, and sources are verified.',
-    guidePoints: [
-      ['Build foundations', 'Establish terminology, anatomy and physiology, core theories, and measurement principles before memorizing analysis steps.'],
-      ['Review regularly', 'Use retrieval, concept maps, and cases to reorganize prior knowledge and expose missing links.'],
-      ['Deepen progressively', 'Add primary studies, methodological critique, data analysis, and cross-disciplinary integration to support research.']
-    ],
+    lead: 'Seven topics on exercise, emotion and cognition, and on the signals, statistics and tools used to study them.',
     routeLabel: 'Shared progression',
     levels: [
       ['100', 'Foundations', 'Build terminology, structures, and core concepts'],
@@ -905,63 +833,49 @@ const learningMapContent = {
       ['400', 'Analysis', 'Perform quality control, modeling, and interpretation'],
       ['500', 'Integration', 'Connect research questions, evidence, and practice']
     ],
-    trackLabel: 'Eight core tracks',
-    trackLead: 'Start with Track 01 for a broad foundation, or enter EEG, HRV, exercise physiology, or statistics when a project requires it.',
-    open: 'Open learning path',
-    tracks: [
-      ['01', 'Cognitive neuroscience', 'Brain, cognition, and emotion', 'Move from neural foundations to attention, memory, executive function, emotion, and multimethod inference.', 'cognitive-neuroscience-learning-map'],
-      ['02', 'Exercise physiology', 'Acute responses and adaptation', 'Connect bioenergetics, neuromuscular and cardiorespiratory regulation, fitness testing, and prescription.', 'exercise-physiology-learning-map'],
-      ['03', 'Human anatomy', 'Structure, function, and body maps', 'Build spatial relationships across musculoskeletal, neural, and cardiopulmonary systems.', 'human-anatomy-learning-map'],
-      ['04', 'Athletic training', 'Prevention, assessment, and return to sport', 'Follow the continuum from risk recognition and acute care to rehabilitation and shared decisions.', 'athletic-training-learning-map'],
-      ['05', 'EEG', 'Physiology, equipment, and analysis', 'Understand signal generation, hardware, synchronization, preprocessing, time–frequency analysis, and QC.', 'eeg-learning-map'],
-      ['06', 'HRV', 'Autonomic physiology, devices, and metrics', 'Move from ECG/PPG and interval QC to time, frequency, nonlinear metrics, and defensible interpretation.', 'hrv-learning-map'],
-      ['07', 'Statistics', 'Bayesian statistics and causal inference', 'Start from causal questions, potential outcomes, and identification assumptions, then build toward study design, Bayesian estimation, uncertainty, and model checking.', '/learning/statistics'],
-      ['08', 'Exercise and emotion', 'Affect measurement and reading the evidence', 'Start from the difference between emotion, mood, and affect, then link exercise dose, candidate mechanisms, measurement, study design, and how to read the evidence.', 'exercise-emotion-learning-map']
-    ],
+    topicsLabel: 'Choose a topic',
+    topicsLead: 'Each topic runs from introduction to methods, hands-on work and paper reading. New here? Exercise and emotion is a good place to start.',
     methodTitle: 'Three ways to use the map',
     methods: [
       ['Learn', 'Follow 100 → 500 and ask about definition, mechanism, measurement, and limitations.'],
       ['Review', 'Use retrieval, concept maps, and cases to expose weak links.'],
       ['Deepen', 'Compare theories, critique methods, reproduce analyses, and design testable studies.']
     ],
-    bridgeTitle: 'Track 07 and shared research methods',
-    bridgeText: 'Statistics is now an independent seventh track. Its Bayesian and causal-inference pathway also supplies study design, visualization, reproducibility, and AI-verification methods used across the other tracks.',
-    bridgeLink: 'Open the statistics learning map →',
-    dataLink: 'Browse all data analysis articles →',
-    sourceTitle: 'Next phase: connecting sources to the chapters they support',
+    sourceTitle: 'Where the material comes from',
     sourceText: 'NotebookLM, Zotero, textbooks, and course materials can deepen individual chapters without being published in bulk. Each source will retain its origin, edition, section, and permission status; private notes and copyrighted full text stay out of GitHub by default.'
   }
 };
 
+// Each step is [target, level range, reason]; the target is a topic page, an article, or null for the final integration.
 const learningRoutes = {
   zh: {
     label: '讀書路線',
     title: '依目標選一條路線',
-    lead: '八條主線不需要一次讀完。選一個你現在最需要的目標，照順序走；每完成一步就勾選，進度只存在這台裝置的瀏覽器。',
+    lead: '主題不需要一次讀完。選一個你現在最需要的目標，照順序走；每完成一步就勾選，進度只存在這台裝置的瀏覽器。',
     pace: '建議節奏：每步約 1–2 週，每週先做一次無提示回憶，再讀新內容。可依自己的背景調整，這不是標準課程。',
     progress: '已完成', stepWord: '步', integrate: '整合', open: '開啟',
     items: [
       { id: 'emotion-exercise', title: '運動、情緒與認知神經科學入門', goal: '想理解「運動如何影響情緒與認知」這類跨領域研究的人',
-        steps: [['01', '100–200', '先建立注意、執行功能與情緒的基本語言'], ['02', '100–200', '理解單次運動帶來的生理變化與測量方式'], ['08', '100–400', '分清楚情緒、心情與情感，學會怎麼量測、怎麼讀運動與情緒的證據'], ['06', '100–300', '學習用心率變異性觀察自律神經，並了解資料品質問題'], ['05', '100–300', '理解腦電訊號從哪裡來，以及它的限制'], ['07', '300–400', '把效果量、不確定性與研究設計放進結果解讀'], [null, '500', '用一篇原始研究，從問題、設計、量測到推論走一遍']] },
+        steps: [['post/cognitive-neuroscience-learning-map', '100–200', '先建立注意、執行功能與情緒的基本語言'], ['post/exercise-physiology-learning-map', '100–200', '理解單次運動帶來的生理變化與測量方式'], ['topic/exercise-emotion', '100–400', '分清楚情緒、心情與情感，學會怎麼量測、怎麼讀運動與情緒的證據'], ['topic/hrv', '100–300', '學習用心率變異性觀察自律神經，並了解資料品質問題'], ['topic/eeg', '100–300', '理解腦電訊號從哪裡來，以及它的限制'], ['topic/statistics', '300–400', '把效果量、不確定性與研究設計放進結果解讀'], [null, '500', '用一篇原始研究，從問題、設計、量測到推論走一遍']] },
       { id: 'signals', title: '多模態生理訊號分析', goal: '要開始處理 HRV、EEG 等訊號資料的人',
-        steps: [['03', '100', '先認識神經與心臟的結構，才看得懂訊號從哪裡來'], ['06', '100–400', '由 ECG／PPG 到 BBI 清理、指標計算與解讀'], ['05', '100–400', '由電極、前處理到時頻分析與品質控制'], ['07', '300–400', '用統計檢查資料與模型，量化不確定性'], [null, '500', '把兩種訊號放在同一個研究問題下比較']] },
+        steps: [['post/human-anatomy-learning-map', '100', '先認識神經與心臟的結構，才看得懂訊號從哪裡來'], ['topic/hrv', '100–400', '由 ECG／PPG 到 BBI 清理、指標計算與解讀'], ['topic/eeg', '100–400', '由電極、前處理到時頻分析與品質控制'], ['topic/statistics', '300–400', '用統計檢查資料與模型，量化不確定性'], [null, '500', '把兩種訊號放在同一個研究問題下比較']] },
       { id: 'foundation', title: '從零開始的身體與腦基礎', goal: '剛進入運動科學或想補齊背景的人',
-        steps: [['03', '100–200', '用結構理解動作與生理'], ['02', '100–200', '了解身體在運動時如何回應'], ['01', '100', '認識大腦與認知功能的基本概念'], ['04', '100', '了解傷害預防與風險辨識，建立安全與證據的觀念']] }
+        steps: [['post/human-anatomy-learning-map', '100–200', '用結構理解動作與生理'], ['post/exercise-physiology-learning-map', '100–200', '了解身體在運動時如何回應'], ['post/cognitive-neuroscience-learning-map', '100', '認識大腦與認知功能的基本概念'], ['post/athletic-training-learning-map', '100', '了解傷害預防與風險辨識，建立安全與證據的觀念']] }
     ]
   },
   en: {
     label: 'Reading routes',
     title: 'Pick a route by goal',
-    lead: 'You do not need to read all eight tracks at once. Choose the goal you need most now and follow the steps in order, ticking each one as you finish. Progress is stored only in this browser on this device.',
+    lead: 'You do not need to read every topic at once. Choose the goal you need most now and follow the steps in order, ticking each one as you finish. Progress is stored only in this browser on this device.',
     pace: 'Suggested pace: about 1–2 weeks per step, starting each week with an unaided recall before new reading. Adjust to your background; this is not a standard curriculum.',
     progress: 'Completed', stepWord: 'steps', integrate: 'Integration', open: 'Open',
     items: [
       { id: 'emotion-exercise', title: 'Exercise, emotion, and cognitive neuroscience: an introduction', goal: 'For anyone who wants to understand cross-disciplinary research on how exercise affects emotion and cognition',
-        steps: [['01', '100–200', 'Build a working vocabulary for attention, executive function, and emotion'], ['02', '100–200', 'Understand the physiological changes after a single bout of exercise and how they are measured'], ['08', '100–400', 'Separate emotion, mood, and affect, and learn how to measure them and read the evidence on exercise and emotion'], ['06', '100–300', 'Use heart rate variability to look at autonomic function, and learn about data quality'], ['05', '100–300', 'Understand where EEG signals come from and what limits them'], ['07', '300–400', 'Bring effect sizes, uncertainty, and study design into how results are interpreted'], [null, '500', 'Walk through one primary study from question to design, measurement, and inference']] },
+        steps: [['post/cognitive-neuroscience-learning-map', '100–200', 'Build a working vocabulary for attention, executive function, and emotion'], ['post/exercise-physiology-learning-map', '100–200', 'Understand the physiological changes after a single bout of exercise and how they are measured'], ['topic/exercise-emotion', '100–400', 'Separate emotion, mood, and affect, and learn how to measure them and read the evidence on exercise and emotion'], ['topic/hrv', '100–300', 'Use heart rate variability to look at autonomic function, and learn about data quality'], ['topic/eeg', '100–300', 'Understand where EEG signals come from and what limits them'], ['topic/statistics', '300–400', 'Bring effect sizes, uncertainty, and study design into how results are interpreted'], [null, '500', 'Walk through one primary study from question to design, measurement, and inference']] },
       { id: 'signals', title: 'Multimodal physiological signal analysis', goal: 'For anyone starting to work with HRV, EEG, or similar signal data',
-        steps: [['03', '100', 'Learn the structure of the nervous system and heart first, so you know where signals come from'], ['06', '100–400', 'From ECG/PPG through BBI cleaning to computing and interpreting indices'], ['05', '100–400', 'From electrodes and preprocessing to time-frequency analysis and quality control'], ['07', '300–400', 'Use statistics to check data and models and to quantify uncertainty'], [null, '500', 'Compare the two signals under one research question']] },
+        steps: [['post/human-anatomy-learning-map', '100', 'Learn the structure of the nervous system and heart first, so you know where signals come from'], ['topic/hrv', '100–400', 'From ECG/PPG through BBI cleaning to computing and interpreting indices'], ['topic/eeg', '100–400', 'From electrodes and preprocessing to time-frequency analysis and quality control'], ['topic/statistics', '300–400', 'Use statistics to check data and models and to quantify uncertainty'], [null, '500', 'Compare the two signals under one research question']] },
       { id: 'foundation', title: 'Body and brain foundations from scratch', goal: 'For newcomers to exercise science, or anyone filling gaps in background',
-        steps: [['03', '100–200', 'Understand movement and physiology through structure'], ['02', '100–200', 'See how the body responds to exercise'], ['01', '100', 'Meet the basic concepts of the brain and cognition'], ['04', '100', 'Learn injury prevention and risk identification, and build a sense of safety and evidence']] }
+        steps: [['post/human-anatomy-learning-map', '100–200', 'Understand movement and physiology through structure'], ['post/exercise-physiology-learning-map', '100–200', 'See how the body responds to exercise'], ['post/cognitive-neuroscience-learning-map', '100', 'Meet the basic concepts of the brain and cognition'], ['post/athletic-training-learning-map', '100', 'Learn injury prevention and risk identification, and build a sense of safety and evidence']] }
     ]
   }
 };
@@ -974,17 +888,19 @@ function saveRouteProgress(progress) {
   try { localStorage.setItem('tingting-route-progress', JSON.stringify(progress)); } catch (error) { /* storage unavailable: progress simply stays for this visit */ }
 }
 
-function renderLearningRoutes(content) {
+function renderLearningRoutes(titleOf) {
   const routes = learningRoutes[lang] || learningRoutes.zh;
   const progress = loadRouteProgress();
-  const trackFor = code => content.tracks.find(track => track[0] === code);
-  const href = track => track[4].startsWith('/') ? `#${track[4]}` : `#/post/${track[4]}`;
+  // a learning-map article is named by the part of its title before the colon
+  const nameOf = target => {
+    const [kind, id] = target.split('/');
+    return kind === 'topic' ? window.SiteTopics.TOPICS.find(topic => topic.id === id)[lang] : titleOf(id).split(/[：:]/)[0];
+  };
   const route = item => {
     const done = new Set(Array.isArray(progress[item.id]) ? progress[item.id] : []);
     const steps = item.steps.map((step, index) => {
-      const track = step[0] ? trackFor(step[0]) : null;
-      const name = track ? `${track[0]} ${track[1]}` : routes.integrate;
-      const link = track ? `<a href="${href(track)}">${routes.open} →</a>` : '';
+      const name = step[0] ? nameOf(step[0]) : routes.integrate;
+      const link = step[0] ? `<a href="#/${step[0]}">${routes.open} →</a>` : '';
       return `<li><label><input type="checkbox" data-route="${item.id}" data-step="${index}"${done.has(index) ? ' checked' : ''}><span class="route-step-body"><span class="route-step-head"><strong>${name}</strong><em>${step[1]}</em></span><span class="route-step-why">${step[2]}</span></span></label>${link}</li>`;
     }).join('');
     return `<article class="learning-route" data-route-card="${item.id}"><header><h3>${item.title}</h3><p>${item.goal}</p><p class="route-progress" data-route-progress="${item.id}" aria-live="polite">${routes.progress} ${Math.min(done.size, item.steps.length)} / ${item.steps.length}</p></header><ol>${steps}</ol></article>`;
@@ -1008,94 +924,31 @@ function bindLearningRoutes() {
 }
 
 
-function renderLearningMap() {
+async function postLookup() {
+  const posts = new Map((await getPosts()).map(post => [post.id, post]));
+  return {
+    titleOf: id => postTitle(posts.get(id) || { title: id }),
+    descriptionOf: id => postDescription(posts.get(id) || {})
+  };
+}
+
+async function renderLearningMap() {
   const content = learningMapContent[lang] || learningMapContent.zh;
-  const trackHref = track => track[4].startsWith('/') ? `#${track[4]}` : `#/post/${track[4]}`;
+  const { titleOf } = await postLookup();
   app.innerHTML = `<div class="page-shell learning-map-page">
     <header class="learning-map-hero"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.lead}</p></header>
-    <section class="learning-map-guide" aria-labelledby="learning-map-guide-title"><div><p class="eyebrow">Living curriculum</p><h2 id="learning-map-guide-title">${content.guideTitle}</h2><p>${content.guideText}</p></div><ol>${content.guidePoints.map((point, index) => `<li><span>0${index + 1}</span><div><strong>${point[0]}</strong><p>${point[1]}</p></div></li>`).join('')}</ol></section>
+    <section class="learning-topics" aria-labelledby="learning-topics-title"><header><h2 id="learning-topics-title">${content.topicsLabel}</h2><p>${content.topicsLead}</p></header>${window.TopicPage.grid(lang)}</section>
+    ${renderLearningRoutes(titleOf)}
     <section class="learning-levels" aria-labelledby="learning-levels-title"><header><span>00</span><div><p>${content.routeLabel}</p><h2 id="learning-levels-title">100 → 500</h2></div></header><ol>${content.levels.map(level => `<li><strong>${level[0]}</strong><div><b>${level[1]}</b><span>${level[2]}</span></div></li>`).join('')}</ol></section>
-    ${renderLearningRoutes(content)}
-    <section class="learning-tracks" aria-labelledby="learning-tracks-title"><header><p class="eyebrow">Curriculum</p><h2 id="learning-tracks-title">${content.trackLabel}</h2><p>${content.trackLead}</p></header><div class="learning-track-grid">${content.tracks.map(track => `<a href="${trackHref(track)}" class="learning-map-card"><span>${track[0]}</span><div><small>${track[2]}</small><h3>${track[1]}</h3><p>${track[3]}</p><b>${content.open} <i aria-hidden="true">→</i></b></div></a>`).join('')}</div></section>
     <section class="learning-methods" aria-labelledby="learning-methods-title"><h2 id="learning-methods-title">${content.methodTitle}</h2><div>${content.methods.map((method, index) => `<article><span>0${index + 1}</span><h3>${method[0]}</h3><p>${method[1]}</p></article>`).join('')}</div></section>
-    <section class="learning-bridge"><div><p class="eyebrow">Shared methods</p><h2>${content.bridgeTitle}</h2><p>${content.bridgeText}</p></div><div class="learning-bridge-actions"><a href="#/learning/statistics">${content.bridgeLink}</a><a href="#/blog/data-analysis">${content.dataLink}</a></div></section>
     <aside class="learning-source-note"><h2>${content.sourceTitle}</h2><p>${content.sourceText}</p></aside>
   </div>`;
   bindLearningRoutes();
 }
 
-const statisticsLearningMapContent = {
-  zh: {
-    eyebrow: 'Statistics learning map',
-    title: '統計與因果推論學習地圖',
-    lead: '以每週課程問題為主線，把因果思考、研究設計、估計與不確定性逐步連起來。這不是整理講義，而是記錄我如何理解、查核並應用統計概念。',
-    guideTitle: '每週固定的整理方法',
-    guide: [
-      ['課前定位', '記下本週想回答的科學問題、estimand 與不理解的術語。'],
-      ['課後重建', '不看講義先重述核心概念，再回到原始教材修正。'],
-      ['雙層寫作', '以白話版建立直覺，專業版保留符號、假設與方法限制。'],
-      ['研究轉譯', '把方法連回運動、EEG、HRV 或認知神經科學的研究問題。']
-    ],
-    timelineTitle: '課程週記',
-    timelineLead: '只發布具有可查核來源的週次；若錄音或講義尚未能檢索，先保留位置，不用推測補齊。',
-    open: '閱讀本週筆記',
-    pending: '來源待補',
-    weeks: [
-      ['01', '2026/09/15', '因果思考與潛在結果', '從相關與因果的差異，進入反事實、隨機分派及識別假設。', 'bayesian-causal-inference-week-01', 'published'],
-      ['02', '2026/09/22', '傾向分數與推論範圍', '理解觀察性資料如何處理已測量混淆，並區分有限母體與超母體。', 'bayesian-causal-inference-week-02', 'published'],
-      ['03', '2026/09/29', '二元結果、潛在結果與因果圖', '從 RD、RR、OR 進入 SUTVA，並分辨混淆、對撞、中介與工具變數。', 'bayesian-causal-inference-week-03', 'published'],
-      ['04', '2026/10/13', 'Fisher 隨機化檢定', '從嚴格虛無假設建立隨機化分配、精確 p 值與蒙地卡羅近似。', 'bayesian-causal-inference-week-04', 'published'],
-      ['05', '2026/10/16', '估計目標、隨機化機制與區組', '區分 estimand 與 estimator，並理解不等機率指派、HT 加權及區組設計。', 'bayesian-causal-inference-week-05', 'published'],
-      ['06', '2026/10/20', '多重統計量、Combined FRT 與 Monte Carlo', '避免事後挑選最小 p 值，並讓近似抽樣忠於原始指派機制。', 'bayesian-causal-inference-week-06', 'published']
-    ],
-    sourceTitle: '資料來源與更新原則',
-    sourceText: '目前依據國立中央大學 NS5141 課程講義、課堂錄音、作業與 Peng Ding 的因果推論教材整理。NotebookLM 用於限定來源檢索；文章內容仍以原始教材查核，課程資料不整批公開。',
-    notebook: '開啟私人 NotebookLM 資料庫 ↗'
-  },
-  en: {
-    eyebrow: 'Statistics learning map',
-    title: 'Statistics and causal inference learning map',
-    lead: 'A weekly course-driven path connecting causal questions, research design, estimation, and uncertainty. These notes document interpretation and verification rather than reproduce course materials.',
-    guideTitle: 'A repeatable weekly workflow',
-    guide: [
-      ['Frame', 'Write down the scientific question, estimand, and unfamiliar terms before class.'],
-      ['Reconstruct', 'Explain the core ideas from memory, then correct them against the original sources.'],
-      ['Write twice', 'Use a plain-language version for intuition and a professional version for notation and assumptions.'],
-      ['Translate', 'Connect each method to exercise, EEG, HRV, or cognitive-neuroscience research.']
-    ],
-    timelineTitle: 'Weekly course notes',
-    timelineLead: 'Only weeks supported by retrievable sources are published; missing materials remain visibly pending rather than being inferred.',
-    open: 'Read this note',
-    pending: 'Sources pending',
-    weeks: [
-      ['01', '2026/09/15', 'Causal thinking and potential outcomes', 'From association versus causation to counterfactuals, randomization, and identification assumptions.', 'bayesian-causal-inference-week-01', 'published'],
-      ['02', '2026/09/22', 'Propensity scores and scope of inference', 'Address measured confounding in observational data and distinguish finite from superpopulation inference.', 'bayesian-causal-inference-week-02', 'published'],
-      ['03', '2026/09/29', 'Binary outcomes, potential outcomes, and DAGs', 'Move from RD, RR, and OR to SUTVA and distinguish confounders, colliders, mediators, and instruments.', 'bayesian-causal-inference-week-03', 'published'],
-      ['04', '2026/10/13', 'Fisher randomization inference', 'Build exact p values and Monte Carlo approximations from the sharp null and assignment mechanism.', 'bayesian-causal-inference-week-04', 'published'],
-      ['05', '2026/10/16', 'Estimands, assignment, and blocking', 'Separate estimands from estimators and connect unequal assignment, HT weighting, and blocked designs.', 'bayesian-causal-inference-week-05', 'published'],
-      ['06', '2026/10/20', 'Multiple statistics, Combined FRT, and Monte Carlo', 'Avoid choosing the smallest p value after the fact and preserve the original assignment mechanism in approximate resampling.', 'bayesian-causal-inference-week-06', 'published']
-    ],
-    sourceTitle: 'Sources and update policy',
-    sourceText: 'The map draws on NCU NS5141 slides, class recordings, assignments, and Peng Ding’s causal-inference text. NotebookLM supports source-bounded retrieval; original materials remain the authority and are not republished in bulk.',
-    notebook: 'Open the private NotebookLM collection ↗'
-  }
-};
-
-function renderStatisticsLearningMap() {
-  const content = statisticsLearningMapContent[lang] || statisticsLearningMapContent.zh;
-  const weeks = content.weeks.map(week => {
-    const action = week[5] === 'published'
-      ? `<a href="#/post/${week[4]}">${content.open} <span aria-hidden="true">→</span></a>`
-      : `<span class="statistics-week-pending">${content.pending}</span>`;
-    return `<li class="statistics-week statistics-week-${week[5]}"><div class="statistics-week-index"><span>${week[0]}</span><time>${week[1]}</time></div><div><h2>${week[2]}</h2><p>${week[3]}</p>${action}</div></li>`;
-  }).join('');
-  app.innerHTML = `<div class="page-shell learning-map-page statistics-map-page">
-    <a class="back-link" href="#/learning">${lang === 'zh' ? '← 返回專業學習地圖' : '← Back to the professional learning map'}</a>
-    <header class="learning-map-hero"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.lead}</p></header>
-    <section class="statistics-study-method" aria-labelledby="statistics-method-title"><h2 id="statistics-method-title">${content.guideTitle}</h2><ol>${content.guide.map((item, index) => `<li><span>0${index + 1}</span><div><strong>${item[0]}</strong><p>${item[1]}</p></div></li>`).join('')}</ol></section>
-    <section class="statistics-timeline" aria-labelledby="statistics-timeline-title"><header><p class="eyebrow">Weekly notes</p><h2 id="statistics-timeline-title">${content.timelineTitle}</h2><p>${content.timelineLead}</p></header><ol>${weeks}</ol></section>
-    <aside class="learning-source-note"><h2>${content.sourceTitle}</h2><p>${content.sourceText}</p><a href="https://notebook.google.com/notebook/2178d476-8149-4a30-a80b-76b9b1ef7cd6" target="_blank" rel="noopener noreferrer">${content.notebook}</a></aside>
-  </div>`;
+async function renderTopic(id) {
+  const { titleOf, descriptionOf } = await postLookup();
+  app.innerHTML = window.TopicPage.render(id, lang, titleOf, descriptionOf) || `<div class="error-state"><h1>${t().notFound}</h1></div>`;
 }
 
 async function renderPublications() {
@@ -1117,45 +970,24 @@ async function renderPublications() {
   </article></div>`;
 }
 
-function renderDataAnalysisGuide(posts) {
-  const c = t();
-  const postById = new Map(posts.map(post => [post.id, post]));
-  const trackPostIds = [
-    ['data-analysis-workflow', 'data-types-tidy-research-data'],
-    ['research-data-visualization'],
-    ['p-value-hypothesis-testing', 'effect-size-confidence-interval-sample-size', 'post-hoc-power-confidence-interval'],
-    ['python-statistics-pipeline', 'audit-ai-statistical-analysis-results', 'garmin-raw-data-hrv'],
-    ['bayesian-causal-inference-week-01', 'bayesian-causal-inference-week-02', 'bayesian-causal-inference-week-03', 'bayesian-causal-inference-week-04', 'bayesian-causal-inference-week-05', 'bayesian-causal-inference-week-06']
-  ];
-  const tracks = c.dataGuideTracks.map(([title, description], index) => {
-    const links = trackPostIds[index]
-      .map(id => postById.get(id))
-      .filter(Boolean)
-      .map(post => `<li><a href="#/post/${post.id}">${postTitle(post)}<span aria-hidden="true">→</span></a></li>`)
-      .join('');
-    return `<li class="learning-track"><div class="learning-track-number" aria-hidden="true">${String(index + 1).padStart(2, '0')}</div><div><h3>${title}</h3><p>${description}</p><ul>${links}</ul></div></li>`;
-  }).join('');
-  return `<section class="data-learning-guide" aria-labelledby="data-learning-title">
-    <header class="learning-guide-header"><div><p class="eyebrow">${c.dataGuideEyebrow}</p><h2 id="data-learning-title">${c.dataGuideTitle}</h2><p>${c.dataGuideDesc}</p></div><span>${c.dataGuideCount(posts.length)}</span></header>
-    <ol class="learning-track-list">${tracks}</ol>
-    <a class="learning-start-link" href="#/post/data-analysis-workflow">${c.dataGuideStart}</a>
-  </section>`;
-}
+// Addresses of the four categories used before the topics, so that old links still open the closest list
+const OLD_CATEGORIES = { 'data-analysis': 'statistics', 'ai-tools': 'ai-workflow' };
 
-async function renderBlog(requestedCategory = 'all') {
-  const posts = newestFirst((await getPosts()).filter(post => post.id !== 'publications' && post.category !== 'learning-foundations'));
+async function renderBlog(requested = 'all') {
+  const posts = newestFirst((await getPosts()).filter(post => post.id !== 'publications'));
   const c = t();
-  const activeCategory = c.categories.some(item => item[0] === requestedCategory) ? requestedCategory : 'all';
-  const visiblePosts = activeCategory === 'all' ? posts : posts.filter(post => post.category === activeCategory);
-  const renderCards = items => items.map((post, index) => `<a class="blog-card${index === 0 ? ' blog-card-featured' : ''}" href="#/post/${post.id}">${index === 0 ? `<span class="featured-label">${lang === 'zh' ? '最新文章' : 'Latest article'}</span>` : ''}<div class="post-meta">${categoryLabel(post.category)} · <time datetime="${post.date}">${formatPostDate(post.date)}</time></div><h2>${postTitle(post)}</h2><p>${postDescription(post)}</p>${tagList(post)}<span class="version-badge">${c.simpleVersion} · ${c.professionalVersion}</span></a>`).join('');
-  const dataGuide = activeCategory === 'data-analysis' ? renderDataAnalysisGuide(visiblePosts) : '';
-  const articleListHeading = activeCategory === 'data-analysis' ? `<header class="article-list-heading"><h2>${c.dataAllArticles}</h2><p>${c.dataAllArticlesDesc}</p></header>` : '';
+  const topics = window.SiteTopics.TOPICS;
+  const topicIdOf = post => window.SiteTopics.find(post.id)?.topic.id;
+  const active = topics.find(topic => topic.id === (OLD_CATEGORIES[requested] || requested));
+  const visiblePosts = active ? posts.filter(post => topicIdOf(post) === active.id) : posts;
+  const renderCards = items => items.map((post, index) => `<a class="blog-card${index === 0 ? ' blog-card-featured' : ''}" href="#/post/${post.id}">${index === 0 ? `<span class="featured-label">${lang === 'zh' ? '最新文章' : 'Latest article'}</span>` : ''}<div class="post-meta">${topicLabel(post)} · <time datetime="${post.date}">${formatPostDate(post.date)}</time></div><h2>${postTitle(post)}</h2><p>${postDescription(post)}</p>${tagList(post)}<span class="version-badge">${c.simpleVersion} · ${c.professionalVersion}</span></a>`).join('');
   const searchControls = `<div class="article-search"><label for="article-search-input">${c.searchLabel}</label><div class="article-search-control"><span aria-hidden="true">⌕</span><input id="article-search-input" name="article-search" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="${c.searchPlaceholder}"><button id="article-search-clear" type="button" hidden>${c.clearSearch}</button></div><p id="article-search-status" role="status" aria-live="polite"></p></div>`;
-  const categoryFilter = `<nav class="category-filter" aria-label="${c.categoryFilterLabel}">${c.categories.map(([id, label]) => { const count = id === 'all' ? posts.length : posts.filter(post => post.category === id).length; const href = id === 'all' ? '#/blog' : `#/blog/${id}`; return `<a href="${href}" ${activeCategory === id ? 'aria-current="page"' : ''}><span>${label}</span><b>${count}</b></a>`; }).join('')}</nav>`;
-  const blogControls = activeCategory === 'data-analysis' ? `${categoryFilter}${dataGuide}${articleListHeading}${searchControls}` : `${searchControls}${categoryFilter}`;
+  const filterLink = (id, label, count, current) => `<a href="#/blog${id ? `/${id}` : ''}" ${current ? 'aria-current="page"' : ''}><span>${label}</span><b>${count}</b></a>`;
+  const topicFilter = `<nav class="category-filter" aria-label="${c.categoryFilterLabel}">${filterLink('', c.allTopics, posts.length, !active)}${topics.map(topic => filterLink(topic.id, topic[lang], topic.articles.length, topic === active)).join('')}</nav>`;
+  const topicLink = active ? `<p class="blog-topic-link" data-topic="${active.id}">${active.question[lang]} <a href="#/topic/${active.id}">${c.topicPage}</a></p>` : '';
   app.innerHTML = `<div class="page-shell blog-page"><header class="inner-hero"><p class="eyebrow">${c.blogEyebrow}</p><h1 class="display">${c.blogTitle}</h1><p>${c.blogDesc}</p><p class="blog-version-intro">${c.blogVersionIntro}</p></header>
-    ${blogControls}
-    <div class="blog-grid" id="article-search-results">${visiblePosts.length ? renderCards(visiblePosts) : `<p class="empty-category">${c.noPosts}</p>`}</div></div>`;
+    ${searchControls}${topicFilter}${topicLink}
+    <div class="blog-grid" id="article-search-results">${renderCards(visiblePosts)}</div></div>`;
 
   const searchInput = document.querySelector('#article-search-input');
   const clearButton = document.querySelector('#article-search-clear');
@@ -1165,12 +997,12 @@ async function renderBlog(requestedCategory = 'all') {
   const updateSearch = () => {
     const query = searchInput.value.trim().toLocaleLowerCase(lang === 'zh' ? 'zh-Hant' : 'en');
     const matches = query ? visiblePosts.filter(post => {
-      const searchable = [post.title, post.description, post.titleEn, post.descriptionEn, categoryLabel(post.category), ...(post.tags || [])].join(' ').toLocaleLowerCase(lang === 'zh' ? 'zh-Hant' : 'en');
+      const searchable = [post.title, post.description, post.titleEn, post.descriptionEn, window.SiteTopics.label(post.id, 'zh'), window.SiteTopics.label(post.id, 'en'), ...(post.tags || [])].join(' ').toLocaleLowerCase(lang === 'zh' ? 'zh-Hant' : 'en');
       return searchable.includes(query);
     }) : visiblePosts;
     clearButton.hidden = query.length === 0;
     status.textContent = query ? c.searchResults(matches.length) : '';
-    results.innerHTML = matches.length ? renderCards(matches) : `<p class="empty-category">${query ? c.noSearchResults : c.noPosts}</p>`;
+    results.innerHTML = matches.length ? renderCards(matches) : `<p class="empty-category">${c.noSearchResults}</p>`;
   };
 
   searchInput.addEventListener('input', updateSearch);
@@ -2286,7 +2118,7 @@ async function renderPost(id) {
   const selectedVersion = localStorage.getItem('tingting-article-version') === 'professional' ? 'professional' : 'simple';
   const c = t();
   const topicFooter = window.SiteTopics?.footer(id, lang, target => postTitle(posts.find(post => post.id === target) || { title: target }), target => `#/post/${target}`) || '';
-  app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${topicLabel(meta)} · <time datetime="${meta.date}">${formatPostDate(meta.date)}</time>` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
+  app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${topicLabel(meta, true)} · <time datetime="${meta.date}">${formatPostDate(meta.date)}</time>` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
     <div class="version-bar"><div class="version-toggle" role="group" aria-label="${lang === 'zh' ? '文章版本切換' : 'Article version'}"><button type="button" data-version="simple" aria-pressed="${selectedVersion === 'simple'}">${c.simpleVersion}</button><button type="button" data-version="professional" aria-pressed="${selectedVersion === 'professional'}">${c.professionalVersion}</button></div><p>${c.versionHint}</p></div>
     <div class="article-version markdown-body" data-version-content="simple" ${selectedVersion !== 'simple' ? 'hidden' : ''}>${safeMarkdownParse(versions.simple)}</div>
     <div class="article-version markdown-body" data-version-content="professional" ${selectedVersion !== 'professional' ? 'hidden' : ''}>${safeMarkdownParse(versions.professional)}</div>${topicFooter}</article>`;
@@ -2312,10 +2144,18 @@ async function renderPost(id) {
     localStorage.setItem('tingting-article-version', version);
     document.querySelectorAll('.version-toggle button').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.version === version)));
     document.querySelectorAll('[data-version-content]').forEach(content => { content.hidden = content.dataset.versionContent !== version; });
+    renderMermaidNodes('.markdown-body .mermaid');
   }));
   document.querySelectorAll('.markdown-body img').forEach(image => {
     image.loading = 'lazy';
     image.decoding = 'async';
+  });
+  // ```mermaid blocks in an article become diagrams instead of highlighted code
+  document.querySelectorAll('.markdown-body code.language-mermaid').forEach(code => {
+    const diagram = document.createElement('pre');
+    diagram.className = 'mermaid';
+    diagram.textContent = code.textContent;
+    code.parentElement.replaceWith(diagram);
   });
   if (typeof window.hljs !== 'undefined' && typeof window.hljs.highlightElement === 'function') {
     document.querySelectorAll('pre code').forEach(block => {
@@ -2356,8 +2196,9 @@ async function router() {
     if (path === '/') await renderHome();
     else if (path === '/about' || path.startsWith('/about/')) await renderAbout(path.split('/')[2] || '');
     else if (path === '/research') renderResearch();
-    else if (path === '/learning') renderLearningMap();
-    else if (path === '/learning/statistics') renderStatisticsLearningMap();
+    else if (path === '/learning') await renderLearningMap();
+    else if (path === '/learning/statistics') return location.replace('#/topic/statistics'); // address used before the topic pages
+    else if (path.startsWith('/topic/')) await renderTopic(path.split('/')[2]);
     else if (path === '/lab') window.InteractiveLab.renderLab(app, lang);
     else if (path === '/lab/posner') window.InteractiveLab.renderPosner(app, lang);
     else if (path === '/lab/emotion-gonogo') window.EmotionGoNoGoUI.renderEmotionGoNoGo(app, lang);

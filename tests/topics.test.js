@@ -55,7 +55,7 @@ test('pre-rendered pages show the topic and type and link to the neighbouring ar
   for (const post of posts) {
     const html = files.get(`p/${post.id}/index.html`);
     const { prev, next } = topics.find(post.id);
-    assert.ok(html.includes(`<div class="post-meta">${topics.badge(post.id, 'zh')} · ${post.date}</div>`), `${post.id}: label`);
+    assert.ok(html.includes(`<div class="post-meta">${topics.badge(post.id, 'zh', true)} · ${post.date}</div>`), `${post.id}: label`);
     for (const id of [prev, next].filter(Boolean)) assert.ok(html.includes(`href="p/${id}/"`), `${post.id}: link to ${id}`);
   }
 });

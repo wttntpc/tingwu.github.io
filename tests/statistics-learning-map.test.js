@@ -7,28 +7,26 @@ const root = path.resolve(__dirname, '..');
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const posts = JSON.parse(fs.readFileSync(path.join(root, 'posts.json'), 'utf8'));
 
-test('professional learning map links to a dedicated statistics learning map', () => {
-  assert.match(app, /#\/learning\/statistics/);
-  assert.match(app, /path === '\/learning\/statistics'/);
-  assert.match(app, /function renderStatisticsLearningMap\(\)/);
+const { TOPICS } = require('../topics.js');
+const statistics = TOPICS.find(topic => topic.id === 'statistics');
+
+test('the former statistics map and article categories still open the closest page', () => {
+  assert.match(app, /path === '\/learning\/statistics'\) return location\.replace\('#\/topic\/statistics'\)/);
+  assert.match(app, /OLD_CATEGORIES = \{ 'data-analysis': 'statistics', 'ai-tools': 'ai-workflow' \}/);
 });
 
-test('statistics is the seventh core learning track with Bayesian causal inference beneath it', () => {
-  assert.match(app, /trackLabel: '八條核心主線'/);
-  assert.match(app, /\['07', '統計分析', '貝氏統計與因果推論'/);
-  assert.match(app, /\['07', 'Statistics', 'Bayesian statistics and causal inference'/);
-  assert.match(app, /track\[4\]\.startsWith\('\/'\)/);
+test('the statistics topic is split into parts that cover every article once', () => {
+  assert.equal(statistics.sections.reduce((sum, section) => sum + section.size, 0), statistics.articles.length);
+  for (const section of statistics.sections) assert.ok(section.zh.length === 2 && section.en.length === 2);
 });
 
-test('statistics map lists each source-supported weekly note in chronological order', () => {
-  assert.match(app, /2026\/09\/15/);
-  assert.match(app, /2026\/09\/22/);
-  assert.match(app, /2026\/09\/29/);
-  assert.match(app, /二元結果、潛在結果與因果圖/);
-  assert.match(app, /2026\/10\/13/);
-  assert.match(app, /2026\/10\/16/);
-  assert.match(app, /2026\/10\/20/);
-  assert.match(app, /Combined FRT/);
+test('the weekly course notes close the statistics topic in chronological order', () => {
+  const last = statistics.sections.at(-1);
+  assert.match(last.zh[0], /貝氏統計與因果推論/);
+  const ids = statistics.articles.slice(-last.size).map(article => article[0]);
+  assert.deepEqual(ids, [1, 2, 3, 4, 5, 6].map(week => `bayesian-causal-inference-week-0${week}`));
+  const dates = ids.map(id => posts.find(post => post.id === id).date);
+  assert.deepEqual(dates, [...dates].sort());
 });
 
 test('each source-supported class week has a discoverable article', () => {

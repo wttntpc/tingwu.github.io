@@ -27,7 +27,7 @@ GitHub 上找得到的 Skill，就一定是開源嗎？**不是。**「公開可
 ## 一條適合我的精簡研究流程
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[研究問題] --> B[paper-lookup]
   B --> C[paper-digest 或 paper-review]
   C --> D[statistical-power]

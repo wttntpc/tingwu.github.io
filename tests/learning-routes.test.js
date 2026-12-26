@@ -20,7 +20,7 @@ function extractObject(name) {
 }
 
 const routes = extractObject('learningRoutes');
-const content = extractObject('learningMapContent');
+const { TOPICS } = require('../topics.js');
 
 test('reading routes exist in both languages with identical structure', () => {
   assert.deepEqual(routes.zh.items.map(i => i.id), routes.en.items.map(i => i.id));
@@ -32,19 +32,17 @@ test('reading routes exist in both languages with identical structure', () => {
   assert.ok(routes.zh.items.length >= 3);
 });
 
-test('every route step points to a real learning track, and every track resolves to a published page', () => {
-  const codes = new Set(content.zh.tracks.map(t => t[0]));
-  const postIds = new Set(posts.map(p => p.id));
+test('every route step points to a real topic page or article', () => {
+  const targets = new Set([...TOPICS.map(topic => `topic/${topic.id}`), ...posts.map(post => `post/${post.id}`)]);
   for (const lang of ['zh', 'en']) {
     for (const item of routes[lang].items) {
       for (const step of item.steps) {
-        if (step[0] !== null) assert.ok(codes.has(step[0]), `${item.id}: unknown track ${step[0]}`);
+        if (step[0] !== null) assert.ok(targets.has(step[0]), `${item.id}: unknown target ${step[0]}`);
         assert.match(step[1], /^[1-5]00(–[1-5]00)?$/, `${item.id}: level range ${step[1]}`);
         assert.ok(step[2].length >= 8, `${item.id}: step reason too short`);
       }
     }
   }
-  for (const track of content.zh.tracks) assert.ok(track[4].startsWith('/') || postIds.has(track[4]), `track ${track[0]} target missing`);
 });
 
 test('each route climbs the levels in a sensible order and ends with integration', () => {
@@ -53,7 +51,7 @@ test('each route climbs the levels in a sensible order and ends with integration
     assert.equal(item.steps[item.steps.length - 1][1], '500');
   }
   const first = routes.zh.items.find(i => i.id === 'emotion-exercise').steps.map(s => s[0]);
-  assert.deepEqual(first.slice(0, 2), ['01', '02']);
+  assert.deepEqual(first.slice(0, 2), ['post/cognitive-neuroscience-learning-map', 'post/exercise-physiology-learning-map']);
 });
 
 test('English route copy contains no Chinese characters', () => {
@@ -65,7 +63,7 @@ test('progress is a per-device convenience that never breaks the page when stora
   const save = app.match(/function saveRouteProgress\(progress\) \{[\s\S]*?\n\}/)[0];
   assert.match(load, /try \{[\s\S]*catch/);
   assert.match(save, /try \{[\s\S]*catch/);
-  assert.match(app, /renderLearningRoutes\(content\)/);
+  assert.match(app, /renderLearningRoutes\(titleOf\)/);
   assert.match(app, /bindLearningRoutes\(\);\r?\n\}/);
   assert.doesNotMatch(routes.zh.pace + routes.zh.lead, /上傳|伺服器/);
 });

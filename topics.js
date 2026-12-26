@@ -29,6 +29,7 @@
       id: 'exercise-emotion', zh: '運動與情緒', en: 'Exercise and emotion',
       short: { zh: '情緒', en: 'Emotion' },
       question: { zh: '情緒從哪裡來？運動之後，我們感受情緒和看懂表情的方式會改變嗎？', en: 'Where do emotions come from? After exercise, do we feel emotions and read faces differently?' },
+      research: { zh: '「運動如何改變我們處理與調節情緒的方式？」是我最想回答的問題之一。這裡先分清楚情緒、心情與情感，再看現有研究能說到哪裡。', en: '“How does exercise change the way we process and regulate emotion?” is one of the questions I most want to answer. These articles first separate emotion, mood and affect, and then look at how far the current evidence goes.' },
       articles: [
         ['exercise-emotion-learning-map', 'intro', ['face-judgment']],
         ['emotion-popular-science-primer', 'intro', ['face-judgment']],
@@ -46,6 +47,7 @@
       id: 'exercise-cognition', zh: '運動、體適能與認知', en: 'Exercise, fitness and cognition',
       short: { zh: '認知', en: 'Cognition' },
       question: { zh: '注意、抑制與記憶怎麼測量？它們和運動、體適能有什麼關係？', en: 'How are attention, inhibition and memory measured, and how do they relate to exercise and fitness?' },
+      research: { zh: '我發表過的研究，包括阻力運動、身體活動與高齡者的執行功能。這裡的作業介紹，說明「執行功能」實際上是怎麼測量的。', en: 'My published work includes resistance exercise, physical activity and executive function in older adults. The task articles here show how executive function is actually measured.' },
       articles: [
         ['cognitive-neuroscience-learning-map', 'intro', ['posner']],
         ['research-update-1', 'intro'],
@@ -62,6 +64,7 @@
       id: 'eeg', zh: 'EEG 與訊號分析', en: 'EEG and signal analysis',
       short: { zh: '大腦', en: 'Brain' },
       question: { zh: '頭皮上微小的電位差，怎麼變成可以解讀的大腦訊號？', en: 'How do tiny voltage differences on the scalp become brain signals we can interpret?' },
+      research: { zh: '我用 EEG 了解大腦如何回應運動並從中恢復。先懂得訊號的來源與限制，才不會過度解讀。', en: 'I use EEG to understand how the brain responds to exercise and recovers from it. Knowing where the signal comes from, and its limits, keeps the interpretation in check.' },
       articles: [
         ['eeg-learning-map', 'intro'],
         ['what-does-scalp-eeg-measure', 'intro'],
@@ -75,6 +78,7 @@
       id: 'hrv', zh: 'HRV 與穿戴裝置', en: 'HRV and wearables',
       short: { zh: '身體', en: 'Body' },
       question: { zh: '心跳之間的微小變化，能告訴我們什麼，又不能告訴我們什麼？', en: 'What can the small changes between heartbeats tell us, and what can they not?' },
+      research: { zh: '我用 HRV 了解自律神經如何回應運動並從中恢復，也檢視穿戴式裝置在研究中的測量品質。', en: 'I use HRV to understand how autonomic regulation responds to exercise and recovers from it, and I examine how well wearable devices measure it.' },
       articles: [
         ['hrv-learning-map', 'intro', ['hrv']],
         ['garmin-raw-data-hrv', 'intro', ['hrv']],
@@ -91,6 +95,7 @@
       id: 'statistics', zh: '統計與因果推論', en: 'Statistics and causal inference',
       short: { zh: '統計', en: 'Statistics' },
       question: { zh: '數據怎麼變成站得住腳的結論？', en: 'How do data become a conclusion that holds up?' },
+      research: { zh: '這些筆記是我分析資料時的依據：先想清楚要回答的問題，再選方法，並報告效果量與不確定性。', en: 'These notes guide my own analyses: settle the question first, then choose the method, and report effect sizes and uncertainty.' },
       articles: [
         ['data-analysis-workflow', 'intro'],
         ['data-types-tidy-research-data', 'intro'],
@@ -106,12 +111,21 @@
         ['bayesian-causal-inference-week-04', 'method'],
         ['bayesian-causal-inference-week-05', 'method'],
         ['bayesian-causal-inference-week-06', 'method']
+      ],
+      // the topic page shows these parts instead of grouping by type; `size` counts articles in the order above
+      sections: [
+        { size: 2, zh: ['資料與流程', '先理解研究問題、資料結構與可重現分析。'], en: ['Data and workflow', 'Begin with research questions, data structure, and reproducible analysis.'] },
+        { size: 1, zh: ['探索與視覺化', '先看見分布、個體差異與研究設計，再選擇摘要方式。'], en: ['Exploration and visualization', 'Inspect distributions, individual differences, and study design before summarizing.'] },
+        { size: 3, zh: ['統計推論', '正確解讀 p 值、效果量、信賴區間與樣本數。'], en: ['Statistical inference', 'Interpret p values, effect sizes, confidence intervals, and sample size correctly.'] },
+        { size: 2, zh: ['工具與查核', '把原則落實到 Python 流程，並查核 AI 產生的分析結果。'], en: ['Tools and verification', 'Apply the principles in a Python pipeline, and check analyses produced by AI.'] },
+        { size: 6, zh: ['貝氏統計與因果推論', '每週課程筆記：從因果問題、識別假設，走到估計與隨機化推論。'], en: ['Bayesian statistics and causal inference', 'Weekly course notes, from causal questions and identification assumptions to estimation and randomization inference.'] }
       ]
     },
     {
       id: 'exercise-physiology', zh: '運動生理與防護', en: 'Exercise physiology and athletic training',
       short: { zh: '運動', en: 'Exercise' },
       question: { zh: '身體怎麼回應一次運動，又怎麼在長期訓練後適應？', en: 'How does the body respond to one bout of exercise, and adapt to months of training?' },
+      research: { zh: '我是具證照的運動防護員。解剖、運動生理與傷害防護，是我設計與解讀運動研究的基礎，也關係到怎麼把結果用在個人化的運動處方。', en: 'I am a certified athletic trainer. Anatomy, exercise physiology and injury prevention are the basis on which I design and read exercise studies, and they matter for turning findings into individualized exercise prescription.' },
       articles: [
         ['human-anatomy-learning-map', 'intro'],
         ['exercise-physiology-learning-map', 'intro'],
@@ -122,6 +136,7 @@
       id: 'ai-workflow', zh: 'AI 研究工作流', en: 'AI research workflows',
       short: { zh: 'AI', en: 'AI' },
       question: { zh: 'AI 能幫研究做什麼？哪些判斷不能交給它？', en: 'What can AI do for research, and which judgements should stay with the researcher?' },
+      research: { zh: '我用 AI 協助整理文獻、寫程式和檢查流程；選題、資料查核與結論由我負責。', en: 'I use AI to help organize literature, write code and check workflows. Choosing the questions, verifying the material and drawing conclusions remain my responsibility.' },
       articles: [
         ['ai-assisted-reproducible-research-workflow', 'method'],
         ['research-knowledge-stack-zotero-hackmd-notebooklm-github', 'intro'],
@@ -139,6 +154,7 @@
       id: 'other', zh: '其他科普', en: 'Other popular science',
       short: { zh: '其他', en: 'Other' },
       question: { zh: '傳統醫學與數學模型的科普文章。', en: 'Popular-science articles on traditional medicine and a mathematical model.' },
+      research: { zh: '這些文章來自個人興趣，和主要研究分開，但用同樣的標準查核來源。', en: 'These articles come from personal interests and are separate from my main research, but their sources are checked to the same standard.' },
       articles: [
         ['traditional-medicine-modern-body-science-series', 'intro'],
         ['kampo-extracts-renal-function-propensity-study', 'review'],
@@ -190,10 +206,13 @@
 
   const icon = topicId => `<svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">${ICONS[topicId]}</svg>`;
 
-  // The label with its small drawing, shown above the title of an article
-  function badge(id, lang) {
+  // The label with its small drawing. Above an article it links to the topic page; inside a card, which is
+  // already a link, it is plain text.
+  function badge(id, lang, linked = false) {
     const entry = find(id);
-    return entry ? `<span class="topic-badge" data-topic="${entry.topic.id}">${icon(entry.topic.id)}${label(id, lang)}</span>` : '';
+    if (!entry) return '';
+    const inner = `data-topic="${entry.topic.id}">${icon(entry.topic.id)}${label(id, lang)}`;
+    return linked ? `<a class="topic-badge" href="#/topic/${entry.topic.id}" ${inner}</a>` : `<span class="topic-badge" ${inner}</span>`;
   }
 
   // The block under an article: topic, position, previous / next article and related interactive tools.
@@ -206,7 +225,7 @@
       ? `<a class="post-nav-${rel}" rel="${rel}" href="${hrefOf(target)}"><small>${text[rel]}</small><span>${esc(titleOf(target))}</span></a>`
       : '';
     const tools = entry.labs.map(lab => `<a href="#/lab/${lab}">${LABS[lab][lang]}</a>`).join(text.separator);
-    return `<footer class="post-topic" data-topic="${entry.topic.id}"><p class="post-topic-label">${icon(entry.topic.id)}<span>${text.topic}</span><strong>${entry.topic[lang]}</strong><span>${text.position(entry.index + 1, entry.total)}</span></p>`
+    return `<footer class="post-topic" data-topic="${entry.topic.id}"><p class="post-topic-label">${icon(entry.topic.id)}<span>${text.topic}</span><a href="#/topic/${entry.topic.id}">${entry.topic[lang]}</a><span>${text.position(entry.index + 1, entry.total)}</span></p>`
       + `<nav class="post-nav" aria-label="${text.nav}">${link(entry.prev, 'prev')}${link(entry.next, 'next')}</nav>`
       + `${tools ? `<p class="post-tools">${text.tools}${tools}</p>` : ''}</footer>`;
   }

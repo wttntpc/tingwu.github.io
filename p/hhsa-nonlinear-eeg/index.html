@@ -28,29 +28,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261226-04" />
+    <link rel="stylesheet" href="style.css?v=20261226-06" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261226-04" defer></script>
-    <script src="posner-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
-    <script src="face-images.js?v=20261226-04" defer></script>
-    <script src="face-judgment-task.js?v=20261226-04" defer></script>
-    <script src="lab-games-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
-    <script src="tf-compare.js?v=20261226-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
-    <script src="hrv-lab.js?v=20261226-04" defer></script>
-    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
-    <script src="ecg-progress.js?v=20261226-04" defer></script>
-    <script src="face-squish.js?v=20261226-04" defer></script>
-    <script src="face-squish-ui.js?v=20261226-04" defer></script>
-    <script src="interactive-lab.js?v=20261226-04" defer></script>
-    <script src="topics.js?v=20261226-04" defer></script>
-    <script src="topic-map.js?v=20261226-04" defer></script>
-    <script src="app.js?v=20261226-04" defer></script>
+    <script src="conflict-task.js?v=20261226-06" defer></script>
+    <script src="posner-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-06" defer></script>
+    <script src="face-images.js?v=20261226-06" defer></script>
+    <script src="face-judgment-task.js?v=20261226-06" defer></script>
+    <script src="lab-games-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-06" defer></script>
+    <script src="tf-compare.js?v=20261226-06" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-06" defer></script>
+    <script src="hrv-lab.js?v=20261226-06" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-06" defer></script>
+    <script src="ecg-progress.js?v=20261226-06" defer></script>
+    <script src="face-squish.js?v=20261226-06" defer></script>
+    <script src="face-squish-ui.js?v=20261226-06" defer></script>
+    <script src="interactive-lab.js?v=20261226-06" defer></script>
+    <script src="topics.js?v=20261226-06" defer></script>
+    <script src="topic-map.js?v=20261226-06" defer></script>
+    <script src="topic-page.js?v=20261226-06" defer></script>
+    <script src="app.js?v=20261226-06" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +110,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="eeg"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg>EEG 與訊號分析 · 方法</span> · 2026-08-14</div><h1>從 EMD、瞬時頻率到 HHSA：如何看見腦波的振幅調變？</h1><p>從非平穩與非線性的差異、EMD 與 IMF，到 HHSA 的 carrier × AM frequency 表徵，完整說明分析流程、應用邊界與可重現研究要點。</p><div class="tag-list"><span>EEG</span><span>HHSA</span><span>EMD</span><span>瞬時頻率</span><span>跨頻耦合</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><a class="topic-badge" href="#/topic/eeg" data-topic="eeg"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg>EEG 與訊號分析 · 方法</a> · 2026-08-14</div><h1>從 EMD、瞬時頻率到 HHSA：如何看見腦波的振幅調變？</h1><p>從非平穩與非線性的差異、EMD 與 IMF，到 HHSA 的 carrier × AM frequency 表徵，完整說明分析流程、應用邊界與可重現研究要點。</p><div class="tag-list"><span>EEG</span><span>HHSA</span><span>EMD</span><span>瞬時頻率</span><span>跨頻耦合</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>腦波分析常把訊號拆成 delta、theta、alpha、beta 與 gamma，再比較各頻段的功率。這能回答「整段訊號有哪些節律」，卻不一定能回答另外兩個問題：<strong>頻率是否隨時間改變？一個快節律的振幅，是否跟著較慢節律起伏？</strong></p>
 <p>Holo-Hilbert Spectral Analysis（HHSA）就是為這類非平穩、具有振幅調變的訊號而發展的方法。它不是用來取代所有 FFT 或小波分析，而是增加一種觀察訊號的角度。</p>
 <blockquote>
@@ -306,7 +307,7 @@
 <h2>素材與證據來源說明</h2>
 <p>本文以我的 <a href="https://notebook.google.com/notebook/6866e69a-9e32-4a5a-a1ff-8cc3f5b13d12">HHT &amp; Prof. Liang Course NotebookLM</a> 作為主題索引，限定查詢 Huang 等人（2016）、Juan 等人（2021）及相關方法來源，再回到公開期刊與 DOI 紀錄核對。本文未轉載私人課堂錄音、投影片或原始 PDF；分析建議是方法學整理，不是已完成研究結果。</p>
 </div>
-    <footer class="post-topic" data-topic="eeg"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg><span>主題</span><strong>EEG 與訊號分析</strong><span>第 6 篇，共 6 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/fft-wavelet-eeg-time-frequency/"><small>← 上一篇</small><span>FFT 與小波分析：從整段頻譜到 EEG 時間－頻率地圖</span></a></nav><p class="post-tools">相關互動工具：<a href="#/lab/hhsa">振幅調變與包絡</a>、<a href="#/lab/hhsa-steps">HHSA 一步一步來</a></p></footer></article>
+    <footer class="post-topic" data-topic="eeg"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/><g transform="matrix(-1 0 0 1 48 0)"><path d="M23 10C20 5 12 7 12 13 7 14 5 20 9 24 5 28 7 35 13 35 14 41 21 42 23 38Z"/><path d="M12 13c1 3 3 4 6 4M9 24c3-1 6 0 7 3M13 35c0-3 2-4 5-4"/></g></svg><span>主題</span><a href="#/topic/eeg">EEG 與訊號分析</a><span>第 6 篇，共 6 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/fft-wavelet-eeg-time-frequency/"><small>← 上一篇</small><span>FFT 與小波分析：從整段頻譜到 EEG 時間－頻率地圖</span></a></nav><p class="post-tools">相關互動工具：<a href="#/lab/hhsa">振幅調變與包絡</a>、<a href="#/lab/hhsa-steps">HHSA 一步一步來</a></p></footer></article>
     </main>
 
     <footer class="site-footer">

@@ -9,13 +9,13 @@ const posts = JSON.parse(fs.readFileSync(path.join(root, 'posts.json'), 'utf8'))
 const body = fs.readFileSync(path.join(root, 'posts', 'exercise-emotion-learning-map.md'), 'utf8');
 const postIds = new Set(posts.map(post => post.id));
 
-test('exercise-emotion learning map is registered as track 08 in both languages', () => {
+test('exercise-emotion learning map opens the exercise and emotion topic', () => {
   const post = posts.find(item => item.id === 'exercise-emotion-learning-map');
   assert.ok(post, 'post entry exists');
   assert.equal(post.category, 'learning-foundations');
   assert.ok(post.titleEn && post.descriptionEn);
-  const matches = app.match(/\['08', '[^']+', '[^']+', '[^']+', 'exercise-emotion-learning-map'\]/g) || [];
-  assert.equal(matches.length, 2, 'one zh and one en track entry');
+  const topic = require('../topics.js').TOPICS.find(item => item.id === 'exercise-emotion');
+  assert.equal(topic.articles[0][0], post.id);
   assert.match(app, /"id": "exercise-emotion-learning-map"/, 'embedded fallback has the post');
 });
 

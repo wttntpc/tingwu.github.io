@@ -28,29 +28,30 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261226-04" />
+    <link rel="stylesheet" href="style.css?v=20261226-06" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261226-04" defer></script>
-    <script src="posner-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
-    <script src="face-images.js?v=20261226-04" defer></script>
-    <script src="face-judgment-task.js?v=20261226-04" defer></script>
-    <script src="lab-games-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
-    <script src="tf-compare.js?v=20261226-04" defer></script>
-    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
-    <script src="hrv-lab.js?v=20261226-04" defer></script>
-    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
-    <script src="ecg-progress.js?v=20261226-04" defer></script>
-    <script src="face-squish.js?v=20261226-04" defer></script>
-    <script src="face-squish-ui.js?v=20261226-04" defer></script>
-    <script src="interactive-lab.js?v=20261226-04" defer></script>
-    <script src="topics.js?v=20261226-04" defer></script>
-    <script src="topic-map.js?v=20261226-04" defer></script>
-    <script src="app.js?v=20261226-04" defer></script>
+    <script src="conflict-task.js?v=20261226-06" defer></script>
+    <script src="posner-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-06" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-06" defer></script>
+    <script src="face-images.js?v=20261226-06" defer></script>
+    <script src="face-judgment-task.js?v=20261226-06" defer></script>
+    <script src="lab-games-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-06" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-06" defer></script>
+    <script src="tf-compare.js?v=20261226-06" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-06" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-06" defer></script>
+    <script src="hrv-lab.js?v=20261226-06" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-06" defer></script>
+    <script src="ecg-progress.js?v=20261226-06" defer></script>
+    <script src="face-squish.js?v=20261226-06" defer></script>
+    <script src="face-squish-ui.js?v=20261226-06" defer></script>
+    <script src="interactive-lab.js?v=20261226-06" defer></script>
+    <script src="topics.js?v=20261226-06" defer></script>
+    <script src="topic-map.js?v=20261226-06" defer></script>
+    <script src="topic-page.js?v=20261226-06" defer></script>
+    <script src="app.js?v=20261226-06" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -109,7 +110,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="statistics"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg>統計與因果推論 · 入門</span> · 2026-08-14</div><h1>P 值不是假設為真的機率：從假設檢定到正確研究解讀</h1><p>釐清 p 值的條件機率定義、顯著與不顯著的常見誤解，以及如何結合效果估計、信賴區間與研究設計報告結果。</p><div class="tag-list"><span>P 值</span><span>假設檢定</span><span>統計顯著</span><span>研究解讀</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><a class="topic-badge" href="#/topic/statistics" data-topic="statistics"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg>統計與因果推論 · 入門</a> · 2026-08-14</div><h1>P 值不是假設為真的機率：從假設檢定到正確研究解讀</h1><p>釐清 p 值的條件機率定義、顯著與不顯著的常見誤解，以及如何結合效果估計、信賴區間與研究設計報告結果。</p><div class="tag-list"><span>P 值</span><span>假設檢定</span><span>統計顯著</span><span>研究解讀</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>看到 <code>p = .03</code>，很多人會說：「有 97% 的機率研究假設是真的。」這個說法是錯的。p 值沒有直接告訴我們假設為真的機率，也沒有告訴我們效果有多大。</p>
 <blockquote>
 <p>本文是「數據整理與統計分析」系列第 3 篇。p 值回答的是：在指定模型與虛無假設成立時，目前資料或更極端資料有多不尋常。</p>
@@ -236,7 +237,7 @@
 <h2>素材來源說明</h2>
 <p>本文以我的 <a href="https://notebook.google.com/notebook/14a8e333-8feb-462f-b7e3-54d36eef200a">Statistics and Research Methods NotebookLM</a> 作為課程主題索引，再以公開方法學文獻核對內容。Notebook 私人教材未被直接公開。</p>
 </div>
-    <footer class="post-topic" data-topic="statistics"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg><span>主題</span><strong>統計與因果推論</strong><span>第 4 篇，共 14 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/research-data-visualization/"><small>← 上一篇</small><span>不要只畫平均數：研究資料視覺化的選圖與判讀原則</span></a><a class="post-nav-next" rel="next" href="p/effect-size-confidence-interval-sample-size/"><small>下一篇 →</small><span>效果量、信賴區間與樣本數：研究結果有多大、又有多確定？</span></a></nav></footer></article>
+    <footer class="post-topic" data-topic="statistics"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg><span>主題</span><a href="#/topic/statistics">統計與因果推論</a><span>第 4 篇，共 14 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/research-data-visualization/"><small>← 上一篇</small><span>不要只畫平均數：研究資料視覺化的選圖與判讀原則</span></a><a class="post-nav-next" rel="next" href="p/effect-size-confidence-interval-sample-size/"><small>下一篇 →</small><span>效果量、信賴區間與樣本數：研究結果有多大、又有多確定？</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">
