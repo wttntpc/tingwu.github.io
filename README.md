@@ -32,7 +32,7 @@ flowchart LR
 
 ## 技術與內容架構
 
-本站使用原生 HTML、CSS 與 JavaScript，無需框架即可在 GitHub Pages 執行。文章來源位於 `posts/`，索引資料位於 `posts.json`；`tools/build-static.js` 會產生可被搜尋引擎與社群預覽讀取的靜態文章頁、RSS 與 sitemap。
+本站使用原生 HTML、CSS 與 JavaScript，無需框架即可在 GitHub Pages 執行。文章來源位於 `posts/`，索引資料位於 `posts.json`；`topics.js` 記錄每篇文章的主題、類型與閱讀順序，首頁連結圖與文末的上一篇／下一篇都由它產生；`tools/build-static.js` 會產生可被搜尋引擎與社群預覽讀取的靜態文章頁、RSS 與 sitemap。
 
 本機檢查：
 

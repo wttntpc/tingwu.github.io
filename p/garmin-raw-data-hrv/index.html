@@ -28,27 +28,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261225-10" />
+    <link rel="stylesheet" href="style.css?v=20261226-04" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261225-10" defer></script>
-    <script src="posner-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261225-10" defer></script>
-    <script src="face-images.js?v=20261225-10" defer></script>
-    <script src="face-judgment-task.js?v=20261225-10" defer></script>
-    <script src="lab-games-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261225-10" defer></script>
-    <script src="tf-compare.js?v=20261225-10" defer></script>
-    <script src="tf-compare-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261225-10" defer></script>
-    <script src="hrv-lab.js?v=20261225-10" defer></script>
-    <script src="hrv-lab-ui.js?v=20261225-10" defer></script>
-    <script src="ecg-progress.js?v=20261225-10" defer></script>
-    <script src="face-squish.js?v=20261225-10" defer></script>
-    <script src="face-squish-ui.js?v=20261225-10" defer></script>
-    <script src="interactive-lab.js?v=20261225-10" defer></script>
-    <script src="app.js?v=20261225-10" defer></script>
+    <script src="conflict-task.js?v=20261226-04" defer></script>
+    <script src="posner-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
+    <script src="face-images.js?v=20261226-04" defer></script>
+    <script src="face-judgment-task.js?v=20261226-04" defer></script>
+    <script src="lab-games-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
+    <script src="tf-compare.js?v=20261226-04" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
+    <script src="hrv-lab.js?v=20261226-04" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
+    <script src="ecg-progress.js?v=20261226-04" defer></script>
+    <script src="face-squish.js?v=20261226-04" defer></script>
+    <script src="face-squish-ui.js?v=20261226-04" defer></script>
+    <script src="interactive-lab.js?v=20261226-04" defer></script>
+    <script src="topics.js?v=20261226-04" defer></script>
+    <script src="topic-map.js?v=20261226-04" defer></script>
+    <script src="app.js?v=20261226-04" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -107,7 +109,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">數據分析 · 2026-08-05</div><h1>從手錶 PPG 到 HRV：交感、副交感與 Poincaré plot</h1><p>完整理解 BBI、ECG 與腕式 PPG 的量測原理，以及時域、頻域、Poincaré plot、entropy、DFA 與 RQA 等 HRV 指標的限制。</p><div class="tag-list"><span>Garmin</span><span>HRV</span><span>PPG</span><span>Poincaré plot</span><span>生理訊號</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="hrv"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg>HRV 與穿戴裝置 · 入門</span> · 2026-08-05</div><h1>從手錶 PPG 到 HRV：交感、副交感與 Poincaré plot</h1><p>完整理解 BBI、ECG 與腕式 PPG 的量測原理，以及時域、頻域、Poincaré plot、entropy、DFA 與 RQA 等 HRV 指標的限制。</p><div class="tag-list"><span>Garmin</span><span>HRV</span><span>PPG</span><span>Poincaré plot</span><span>生理訊號</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>心率變異度（heart rate variability, HRV）描述的不是「一分鐘跳幾下」，而是每一次正常心搏之間的時間是否會隨呼吸、姿勢、壓力、運動與恢復產生細微變化。健康的心臟不是固定節拍器；但「HRV 越高越健康」也不是放諸四海皆準的定律。量測來源、時間長度、呼吸、年齡、藥物、疾病與資料品質，都會改變數值與解讀（Quigley et al., 2024; Shaffer &amp; Ginsberg, 2017）。</p>
 <blockquote>
 <p><strong>先記住三句話</strong>：HRV 是心搏間期的變異，不是平均心率；腕式手錶 PPG 量到的是脈搏波，因此嚴格說是 PRV；任何指標都必須連同設備、姿勢、呼吸、量測長度與資料清理方式一起解讀。</p>
@@ -526,7 +528,8 @@ SD2 = √(2 × SDNN² − 0.5 × RMSSD²)
 <li>Theurl, F., Schreinlechner, M., Sappler, N., Toifl, M., Dolejsi, T., Hofer, F., Massmann, C., Steinbring, C., Komarek, S., Mölgg, K., Dejakum, B., Böhme, C., Kirchmair, R., Reinstadler, S., &amp; Bauer, A. (2023). Smartwatch-derived heart rate variability: A head-to-head comparison with the gold standard in cardiovascular disease. <em>European Heart Journal – Digital Health, 4</em>(3), 155–164. <a href="https://doi.org/10.1093/ehjdh/ztad022">https://doi.org/10.1093/ehjdh/ztad022</a></li>
 <li>Williams, K., Jamieson, A., Chaturvedi, N., Hughes, A., &amp; Orini, M. (2023). Validation of wearable derived heart rate variability and oxygen saturation from the Garmin’s Health Snapshot. <em>Computing in Cardiology, 50</em>, 1–4. <a href="https://doi.org/10.22489/CinC.2023.237">https://doi.org/10.22489/CinC.2023.237</a></li>
 </ul>
-</div></article>
+</div>
+    <footer class="post-topic" data-topic="hrv"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg><span>主題</span><strong>HRV 與穿戴裝置</strong><span>第 2 篇，共 9 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/hrv-learning-map/"><small>← 上一篇</small><span>HRV 學習地圖：從自律神經、感測設備到指標解讀</span></a><a class="post-nav-next" rel="next" href="p/hrv-bbi-rri-ibi-nni/"><small>下一篇 →</small><span>從一次心跳開始：BBI、RRI、IBI 與 NNI 到底有什麼不同？</span></a></nav><p class="post-tools">相關互動工具：<a href="#/lab/hrv">HRV 指標怎麼來</a></p></footer></article>
     </main>
 
     <footer class="site-footer">

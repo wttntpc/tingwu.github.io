@@ -8,6 +8,11 @@
 - A review may still be cited for synthesis, but do not attribute an original study's numerical result only to the review. State the evidence type and any limits on applying it to the article's topic.
 - Verify that the quoted estimate, unit, confidence interval, sample, and study design match the cited source before publication.
 
+## Topics and reading order
+
+- `topics.js` is the only place that sets an article's topic, type (intro, method, review, practice), reading order and related interactive tools. The previous / next links, the badge above the title and the map on the home page (`topic-map.js`) all read it.
+- When you add an article, add one line for it in `topics.js`, at the position where it should be read. `tests/topics.test.js` fails if an article is missing or listed twice.
+
 ## Publishing checklist (static pages and cache version)
 
 - After adding or editing an article (`posts.json`, `posts/*.md`, `POSTS_DATA` in `app.js`), run `python tools/make-share-cards.py` when a title changed, then `node tools/build-static.js`. This regenerates `p/<id>/index.html`, `og/<id>.png`, `sitemap.xml`, `feed.xml` and `robots.txt`. `tests/static-pages.test.js` fails if they are stale.

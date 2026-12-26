@@ -17,6 +17,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { marked } = require('./vendor/marked.min.js');
+const topics = require('../topics.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://wttntpc.github.io/tingwu.github.io/';
@@ -27,15 +28,6 @@ const read = (...parts) => fs.readFileSync(path.join(ROOT, ...parts), 'utf8');
 const exists = (...parts) => fs.existsSync(path.join(ROOT, ...parts));
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const nl = s => s.replace(/\r\n/g, '\n');
-
-function categoryLabels() {
-  const app = nl(read('app.js'));
-  const block = app.match(/categories: \[([\s\S]*?)\n    \]/);
-  const map = {};
-  if (block) for (const m of block[1].matchAll(/\['([^']+)', '([^']+)'\]/g)) map[m[1]] = m[2];
-  if (!map['learning-foundations']) map['learning-foundations'] = '學習地圖';
-  return map;
-}
 
 function splitLevels(md) {
   const text = nl(md);
@@ -56,13 +48,12 @@ function replaceTag(html, pattern, replacement) {
   return html.replace(pattern, typeof replacement === 'function' ? replacement : () => replacement);
 }
 
-function pageFor(template, post, md, labels, version) {
+function pageFor(template, post, md, titles) {
   const id = post.id;
   const url = `${SITE}p/${id}/`;
   const image = exists('og', `${id}.png`) ? `${SITE}og/${id}.png` : `${SITE}og-image.png`;
   const title = post.title;
   const description = plainSummary(post);
-  const category = labels[post.category] || post.category;
   const levels = splitLevels(md);
   const simpleHtml = marked.parse(dropTitle(levels.simple));
   const proHtml = levels.professional ? marked.parse(dropTitle(levels.professional)) : '';
@@ -110,8 +101,9 @@ function pageFor(template, post, md, labels, version) {
   html = html.replace('</head>', `    ${headExtra}\n  </head>`);
 
   const body = `<main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">${esc(category)} · ${post.date}</div><h1>${esc(title)}</h1><p>${esc(description)}</p><div class="tag-list">${tags}</div></header>
-    <div class="article-version markdown-body" data-version-content="simple">${simpleHtml}</div>${proHtml ? `\n    <div class="article-version markdown-body" data-version-content="professional">${proHtml}</div>` : ''}</article>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">${topics.badge(id, 'zh')} · ${post.date}</div><h1>${esc(title)}</h1><p>${esc(description)}</p><div class="tag-list">${tags}</div></header>
+    <div class="article-version markdown-body" data-version-content="simple">${simpleHtml}</div>${proHtml ? `\n    <div class="article-version markdown-body" data-version-content="professional">${proHtml}</div>` : ''}
+    ${topics.footer(id, 'zh', target => titles.get(target) || target, target => `p/${target}/`)}</article>
     </main>`;
   html = replaceTag(html, /<main id="app" tabindex="-1">[\s\S]*?<\/main>/, () => body);
   return html;
@@ -152,13 +144,12 @@ ${items}
 function buildAll() {
   const posts = JSON.parse(read('posts.json'));
   const template = read('index.html');
-  const labels = categoryLabels();
-  const version = (nl(read('app.js')).match(/const SITE_VERSION = '([^']+)'/) || [])[1];
+  const titles = new Map(posts.map(post => [post.id, post.title]));
   const files = new Map();
   for (const post of posts) {
     const mdPath = path.join('posts', `${post.id}.md`);
     if (!exists(mdPath)) continue;
-    files.set(`p/${post.id}/index.html`, pageFor(template, post, read(mdPath), labels, version));
+    files.set(`p/${post.id}/index.html`, pageFor(template, post, read(mdPath), titles));
   }
   const built = posts.filter(p => files.has(`p/${p.id}/index.html`));
   const sorted = built.slice().sort((a, b) => b.date.localeCompare(a.date));

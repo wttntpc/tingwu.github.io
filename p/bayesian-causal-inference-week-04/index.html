@@ -28,27 +28,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261225-10" />
+    <link rel="stylesheet" href="style.css?v=20261226-04" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261225-10" defer></script>
-    <script src="posner-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261225-10" defer></script>
-    <script src="face-images.js?v=20261225-10" defer></script>
-    <script src="face-judgment-task.js?v=20261225-10" defer></script>
-    <script src="lab-games-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261225-10" defer></script>
-    <script src="tf-compare.js?v=20261225-10" defer></script>
-    <script src="tf-compare-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261225-10" defer></script>
-    <script src="hrv-lab.js?v=20261225-10" defer></script>
-    <script src="hrv-lab-ui.js?v=20261225-10" defer></script>
-    <script src="ecg-progress.js?v=20261225-10" defer></script>
-    <script src="face-squish.js?v=20261225-10" defer></script>
-    <script src="face-squish-ui.js?v=20261225-10" defer></script>
-    <script src="interactive-lab.js?v=20261225-10" defer></script>
-    <script src="app.js?v=20261225-10" defer></script>
+    <script src="conflict-task.js?v=20261226-04" defer></script>
+    <script src="posner-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
+    <script src="face-images.js?v=20261226-04" defer></script>
+    <script src="face-judgment-task.js?v=20261226-04" defer></script>
+    <script src="lab-games-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
+    <script src="tf-compare.js?v=20261226-04" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
+    <script src="hrv-lab.js?v=20261226-04" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
+    <script src="ecg-progress.js?v=20261226-04" defer></script>
+    <script src="face-squish.js?v=20261226-04" defer></script>
+    <script src="face-squish-ui.js?v=20261226-04" defer></script>
+    <script src="interactive-lab.js?v=20261226-04" defer></script>
+    <script src="topics.js?v=20261226-04" defer></script>
+    <script src="topic-map.js?v=20261226-04" defer></script>
+    <script src="app.js?v=20261226-04" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -107,7 +109,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">數據分析 · 2026-10-13</div><h1>貝氏因果推論學習筆記 04：只靠隨機分派，如何得到精確 p 值？</h1><p>從 Fisher 嚴格虛無假設、隨機化分配與蒙地卡羅近似，理解不依賴常態假設的精確檢定，以及事後挑選統計量的風險。</p><div class="tag-list"><span>因果推論</span><span>Fisher隨機化檢定</span><span>Sharp Null</span><span>置換檢定</span><span>研究設計</span><span>學習筆記</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="statistics"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg>統計與因果推論 · 方法</span> · 2026-10-13</div><h1>貝氏因果推論學習筆記 04：只靠隨機分派，如何得到精確 p 值？</h1><p>從 Fisher 嚴格虛無假設、隨機化分配與蒙地卡羅近似，理解不依賴常態假設的精確檢定，以及事後挑選統計量的風險。</p><div class="tag-list"><span>因果推論</span><span>Fisher隨機化檢定</span><span>Sharp Null</span><span>置換檢定</span><span>研究設計</span><span>學習筆記</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><blockquote>
 <p><strong>每週課程紀錄｜2026/10/13</strong>
 這週進入 Fisher 隨機化檢定：不先假設結果服從常態分布，而是回到實驗「原本如何隨機分派」。</p>
@@ -183,7 +185,8 @@
 <blockquote>
 <p><strong>範圍聲明：</strong>本文為課程學習紀錄。FRT 的有效性取決於正確的 assignment mechanism；不能把一般置換操作一律稱為設計型隨機化推論。</p>
 </blockquote>
-</div></article>
+</div>
+    <footer class="post-topic" data-topic="statistics"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg><span>主題</span><strong>統計與因果推論</strong><span>第 12 篇，共 14 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/bayesian-causal-inference-week-03/"><small>← 上一篇</small><span>貝氏因果推論學習筆記 03：從風險差到因果圖——哪些變數該控制？</span></a><a class="post-nav-next" rel="next" href="p/bayesian-causal-inference-week-05/"><small>下一篇 →</small><span>貝氏因果推論學習筆記 05：隨機化不只是抽籤——從估計目標到區組設計</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">

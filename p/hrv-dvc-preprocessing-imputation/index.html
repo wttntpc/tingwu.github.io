@@ -28,27 +28,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261225-10" />
+    <link rel="stylesheet" href="style.css?v=20261226-04" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261225-10" defer></script>
-    <script src="posner-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261225-10" defer></script>
-    <script src="face-images.js?v=20261225-10" defer></script>
-    <script src="face-judgment-task.js?v=20261225-10" defer></script>
-    <script src="lab-games-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261225-10" defer></script>
-    <script src="tf-compare.js?v=20261225-10" defer></script>
-    <script src="tf-compare-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261225-10" defer></script>
-    <script src="hrv-lab.js?v=20261225-10" defer></script>
-    <script src="hrv-lab-ui.js?v=20261225-10" defer></script>
-    <script src="ecg-progress.js?v=20261225-10" defer></script>
-    <script src="face-squish.js?v=20261225-10" defer></script>
-    <script src="face-squish-ui.js?v=20261225-10" defer></script>
-    <script src="interactive-lab.js?v=20261225-10" defer></script>
-    <script src="app.js?v=20261225-10" defer></script>
+    <script src="conflict-task.js?v=20261226-04" defer></script>
+    <script src="posner-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
+    <script src="face-images.js?v=20261226-04" defer></script>
+    <script src="face-judgment-task.js?v=20261226-04" defer></script>
+    <script src="lab-games-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
+    <script src="tf-compare.js?v=20261226-04" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
+    <script src="hrv-lab.js?v=20261226-04" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
+    <script src="ecg-progress.js?v=20261226-04" defer></script>
+    <script src="face-squish.js?v=20261226-04" defer></script>
+    <script src="face-squish-ui.js?v=20261226-04" defer></script>
+    <script src="interactive-lab.js?v=20261226-04" defer></script>
+    <script src="topics.js?v=20261226-04" defer></script>
+    <script src="topic-map.js?v=20261226-04" defer></script>
+    <script src="app.js?v=20261226-04" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -107,7 +109,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">數據分析 · 2026-08-26</div><h1>訊號失真與數據缺損的救星：DVC 自適應高斯填補法如何拯救你的心率變異度（HRV）</h1><p>介紹 Benchekroun et al. (2022) 發表於 Sensors 期刊的動態 HRV 預處理方法（DVC）。探討智慧手錶/手環在運動與日常中產生連續斷訊與偽峰時，如何透過自適應高斯採樣還原心臟天然波動特徵，提高壓力預測與自律神經評估的精準度。</p><div class="tag-list"><span>HRV</span><span>自律神經</span><span>DVC 演算法</span><span>穿戴式裝置</span><span>數據插補</span><span>訊號前處理</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="hrv"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg>HRV 與穿戴裝置 · 方法</span> · 2026-08-26</div><h1>訊號失真與數據缺損的救星：DVC 自適應高斯填補法如何拯救你的心率變異度（HRV）</h1><p>介紹 Benchekroun et al. (2022) 發表於 Sensors 期刊的動態 HRV 預處理方法（DVC）。探討智慧手錶/手環在運動與日常中產生連續斷訊與偽峰時，如何透過自適應高斯採樣還原心臟天然波動特徵，提高壓力預測與自律神經評估的精準度。</p><div class="tag-list"><span>HRV</span><span>自律神經</span><span>DVC 演算法</span><span>穿戴式裝置</span><span>數據插補</span><span>訊號前處理</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><p>當你戴著智慧手錶去跑步、洗碗、甚至只是在鍵盤上打字時，手錶背後的綠光（PPG 光學感測器）其實隨時都在與「晃動」和「汗水」搏鬥。這些晃動常會讓手錶出現兩種失誤：</p>
 <ol>
 <li><strong>「看走眼」</strong>：在一次真實的心跳中，手錶不小心看成跳了兩下（產生低於 0.3 秒的技術性雜訊，這被稱為異常值）。</li>
@@ -267,7 +269,8 @@ Bland-Altman 與時間序列波形分析顯示，傳統插值會在缺口內強�
 <ul>
 <li>Benchekroun, M., Chevallier, B., Istrate, D., Zalc, V., &amp; Lenne, D. (2022). Preprocessing Methods for Ambulatory HRV Analysis Based on HRV Distribution, Variability and Characteristics (DVC). <em>Sensors, 22</em>(5), 1984. <a href="https://doi.org/10.3390/s22051984">https://doi.org/10.3390/s22051984</a></li>
 </ul>
-</div></article>
+</div>
+    <footer class="post-topic" data-topic="hrv"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 41C11 31 5 25 5 17A9.5 9.5 0 0 1 24 13 9.5 9.5 0 0 1 43 17C43 25 37 31 24 41Z"/><path d="M12 23h6l3-6 5 12 3-6h7"/></svg><span>主題</span><strong>HRV 與穿戴裝置</strong><span>第 7 篇，共 9 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/hrv-device-gold-standard-comparison/"><small>← 上一篇</small><span>12 導程 ECG 與 PPG 設備：怎麼和「黃金標準」比較？HRV 設備驗證入門</span></a><a class="post-nav-next" rel="next" href="p/marathon-hiit-autonomic-remodeling/"><small>下一篇 →</small><span>從「減重」到「心臟調頻」：馬拉松長跑與 HIIT 對自律神經的重塑奇蹟</span></a></nav><p class="post-tools">相關互動工具：<a href="#/lab/hrv">HRV 指標怎麼來</a></p></footer></article>
     </main>
 
     <footer class="site-footer">

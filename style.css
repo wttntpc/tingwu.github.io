@@ -1226,6 +1226,92 @@ body:has(.ecg-progress:not([hidden])) .version-bar { top: 96px; }
 .flanker-target-split { margin: 2rem 0; }
 @media (max-width: 720px) { .flanker-conditions > div { grid-template-columns: 1fr; } .flanker-stage { min-height: 170px; } }
 
+/* One quiet colour per topic: used by the home map, the badge above an article and the block under it */
+[data-topic] { --topic: var(--secondary); }
+[data-topic="exercise-physiology"] { --topic: #a2492d; }
+[data-topic="hrv"] { --topic: #9b3a52; }
+[data-topic="eeg"] { --topic: #2a6863; }
+[data-topic="exercise-emotion"] { --topic: #875608; }
+[data-topic="exercise-cognition"] { --topic: #2c5a92; }
+html[data-theme="dark"] [data-topic="exercise-physiology"] { --topic: #e39a7e; }
+html[data-theme="dark"] [data-topic="hrv"] { --topic: #e595a8; }
+html[data-theme="dark"] [data-topic="eeg"] { --topic: #83c4bd; }
+html[data-theme="dark"] [data-topic="exercise-emotion"] { --topic: #e0b566; }
+html[data-theme="dark"] [data-topic="exercise-cognition"] { --topic: #98bce6; }
+.topic-icon { width: 100%; height: 100%; fill: none; stroke: var(--topic); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.article-header .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .45rem; }
+.topic-badge { display: inline-flex; align-items: center; gap: .45rem; color: var(--topic); font-weight: 600; }
+.topic-badge .topic-icon { width: 1.5rem; height: 1.5rem; }
+
+.topic-map { padding: 4rem 0 4.4rem; border-bottom: 1px solid var(--tertiary); }
+.topic-map-intro > p { margin: 0 0 .55rem; color: var(--accent); font-size: .66rem; font-weight: 700; letter-spacing: .12em; }
+.topic-map-intro h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.7rem, 3.5vw, 2.45rem); line-height: 1.34; }
+.topic-map-intro > span { display: block; max-width: 44rem; margin-top: 1rem; color: var(--secondary); font-size: .9rem; line-height: 1.85; }
+.topic-map-card { margin-top: 2rem; border: 1px solid var(--tertiary); border-radius: var(--radius); background: var(--paper); }
+.topic-map-stage { position: relative; height: 420px; }
+.topic-edges { position: absolute; inset: 0; width: 100%; height: 100%; }
+.topic-edges-narrow { display: none; }
+.topic-edges path { fill: none; stroke: var(--tertiary); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke .2s ease, stroke-width .2s ease; }
+.topic-edges path.is-linked { stroke: var(--accent); stroke-width: 2.4; }
+.topic-map button { border: 0; background: transparent; color: var(--primary); cursor: pointer; }
+.topic-node { position: absolute; left: var(--x); top: var(--y); width: 11rem; display: grid; justify-items: center; gap: .4rem; margin-left: -5.5rem; padding: 0; }
+.topic-node-exercise-physiology { --x: 13%; --y: 144px; }
+.topic-node-hrv { --x: 46%; --y: 29px; }
+.topic-node-eeg { --x: 46%; --y: 239px; }
+.topic-node-exercise-emotion { --x: 85%; --y: 29px; }
+.topic-node-exercise-cognition { --x: 85%; --y: 239px; }
+.topic-disc { display: grid; place-items: center; border: 1.5px solid var(--topic); border-radius: 50%; background: var(--paper); transition: background .2s ease, box-shadow .2s ease; }
+.topic-node .topic-disc { width: 92px; height: 92px; padding: 20px; }
+.topic-map button:hover .topic-disc { background: color-mix(in srgb, var(--topic) 9%, var(--paper)); }
+.topic-map button[aria-pressed="true"] .topic-disc { background: color-mix(in srgb, var(--topic) 15%, var(--paper)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--topic) 24%, transparent); }
+.topic-map button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--radius); }
+.topic-name { display: grid; padding: 0 .5rem; background: var(--paper); line-height: 1.45; text-align: center; }
+.topic-node .topic-name strong { font-family: var(--font-display); font-size: 1.05rem; }
+.topic-name small { color: var(--secondary); font-size: .74rem; }
+.topic-map-base { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; padding: 1rem 1.5rem; border-top: 1px dashed var(--tertiary); }
+.topic-map-base > p { margin: 0; color: var(--secondary); font-size: .78rem; }
+.topic-map-base > div { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
+.topic-base { display: flex; align-items: center; gap: .55rem; min-height: 48px; padding: 0; text-align: left; }
+.topic-base .topic-disc { width: 40px; height: 40px; padding: 8px; }
+.topic-base .topic-name { padding: 0; font-size: .86rem; text-align: left; }
+.topic-map-panel { padding: 1.6rem 1.5rem 1.3rem; border-top: 3px solid var(--topic); background: color-mix(in srgb, var(--topic) 5%, var(--paper)); }
+.topic-map-panel h3 { margin: 0; color: var(--topic); font-family: var(--font-display); font-size: 1.25rem; }
+.topic-map-panel header p { margin: .35rem 0 1rem; color: var(--content); font-size: .92rem; line-height: 1.75; }
+.topic-map-panel ol { columns: 2; column-gap: 2.4rem; margin: 0; padding: 0; list-style: none; }
+.topic-map-panel li { break-inside: avoid; border-top: 1px solid color-mix(in srgb, var(--tertiary) 70%, transparent); }
+.topic-map-panel li a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: .8rem; min-height: 44px; padding: .65rem 0; color: var(--primary); font-size: .86rem; line-height: 1.6; text-decoration: none; }
+.topic-map-panel li a:hover span, .topic-map-panel li a:focus-visible span { text-decoration: underline; text-underline-offset: .2em; }
+.topic-map-panel li small { color: var(--topic); font-size: .72rem; white-space: nowrap; }
+.topic-map-note { margin: 0; padding: .4rem 1.5rem .9rem; color: var(--secondary); font-size: .76rem; line-height: 1.7; }
+@media (max-width: 720px) {
+  .topic-map { padding: 3rem 0 3.4rem; }
+  .topic-map-stage { height: 550px; }
+  .topic-edges-wide { display: none; }
+  .topic-edges-narrow { display: block; }
+  .topic-node { width: 9.4rem; margin-left: -4.7rem; }
+  .topic-node .topic-disc { width: 76px; height: 76px; padding: 16px; }
+  .topic-node-exercise-physiology { --x: 50%; --y: 22px; }
+  .topic-node-hrv { --x: 25%; --y: 205px; }
+  .topic-node-eeg { --x: 75%; --y: 205px; }
+  .topic-node-exercise-emotion { --x: 25%; --y: 388px; }
+  .topic-node-exercise-cognition { --x: 75%; --y: 388px; }
+  .topic-map-base, .topic-map-panel, .topic-map-note { padding-left: 1rem; padding-right: 1rem; }
+  .topic-map-panel ol { columns: 1; }
+}
+
+.post-topic { margin-top: 3.4rem; padding-top: 1.6rem; border-top: 1px solid var(--tertiary); }
+.post-topic-label .topic-icon { width: 2rem; height: 2rem; }
+.post-topic-label { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .7rem; margin: 0 0 1rem; color: var(--secondary); font-size: .8rem; }
+.post-topic-label strong { color: var(--primary); font-family: var(--font-display); font-size: 1.05rem; }
+.post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+.post-nav a { display: grid; align-content: start; gap: .35rem; min-height: 44px; padding: .9rem 1rem; border: 1px solid var(--tertiary); border-radius: var(--radius); background: var(--paper); color: var(--primary); font-size: .88rem; line-height: 1.6; text-decoration: none; }
+.post-nav a:hover, .post-nav a:focus-visible { border-color: var(--accent); background: var(--accent-soft); }
+.post-nav small { color: var(--accent); font-size: .74rem; font-weight: 600; }
+.post-nav-next { grid-column: 2; text-align: right; }
+.post-tools { margin: 1rem 0 0; color: var(--secondary); font-size: .84rem; line-height: 1.8; }
+.post-tools a { color: var(--accent); }
+@media (max-width: 720px) { .post-nav { grid-template-columns: 1fr; } .post-nav-next { grid-column: 1; } }
+@media print { .post-topic { display: none; } }
 .share-row { margin: .9rem 0 0; }
 .share-link { min-height: 44px; padding: 0 .95rem; border: 1px solid var(--tertiary); border-radius: 999px; background: transparent; color: var(--accent); font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
 .share-link:hover, .share-link:focus-visible { border-color: var(--accent); background: var(--accent-soft); }

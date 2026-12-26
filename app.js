@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261225-10';
+const SITE_VERSION = '20261226-04';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -426,6 +426,11 @@ function categoryLabel(category) {
   return t().categories.find(item => item[0] === category)?.[1] || category;
 }
 
+// Topic and type of an article (topics.js); an article that is not listed there falls back to its category.
+function topicLabel(post) {
+  return window.SiteTopics?.badge(post.id, lang) || categoryLabel(post.category);
+}
+
 function postTitle(post) {
   return (lang === 'en' && post.titleEn) || post.title || '';
 }
@@ -566,6 +571,8 @@ function mountProfileFaces() {
 async function renderHome() {
   const allPosts = newestFirst((await getPosts()).filter(post => post.id !== 'publications' && post.category !== 'learning-foundations'));
   const posts = allPosts.slice(0, 2);
+  const everyPost = await getPosts();
+  const titleOf = id => postTitle(everyPost.find(post => post.id === id) || { title: id });
   const c = t();
   const portal = lang === 'zh' ? {
     eyebrow: '研究入口',
@@ -603,6 +610,7 @@ async function renderHome() {
         <div class="profile-links"><a class="profile-primary" href="#/research">${lang === 'zh' ? '查看研究' : 'View research'}</a><a href="#/blog">${lang === 'zh' ? '閱讀文章' : 'Read writing'}</a><a href="mailto:tingwu.new@gmail.com">${c.contact}</a><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
       </div>
     </section>
+    ${window.TopicMap?.render(lang, titleOf) || ''}
     <section class="home-portal" aria-labelledby="home-portal-title">
       <header class="home-portal-intro"><p>${portal.eyebrow}</p><h2 id="home-portal-title">${portal.title}</h2><span>${portal.lead}</span></header>
       <ol class="home-portal-list">${portal.items.map((item, index) => `<li class="${index === 0 ? 'home-portal-featured' : ''}"><a href="${item[4]}" ${item[4].startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><span>${item[0]}</span><div><h3>${item[1]}</h3><p>${item[2]}</p><small>${item[3]}</small></div><i aria-hidden="true">${item[4].startsWith('http') ? '↗' : '→'}</i></a></li>`).join('')}</ol>
@@ -620,6 +628,7 @@ async function renderHome() {
       </div>
     </section>
   </div>`;
+  window.TopicMap?.mount(app.querySelector('.topic-map'), lang, titleOf);
 }
 
 const researchAgenda = {
@@ -2276,10 +2285,11 @@ async function renderPost(id) {
   const versions = parseArticleVersions(await response.text());
   const selectedVersion = localStorage.getItem('tingting-article-version') === 'professional' ? 'professional' : 'simple';
   const c = t();
-  app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${categoryLabel(meta.category)} · <time datetime="${meta.date}">${formatPostDate(meta.date)}</time>` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
+  const topicFooter = window.SiteTopics?.footer(id, lang, target => postTitle(posts.find(post => post.id === target) || { title: target }), target => `#/post/${target}`) || '';
+  app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${topicLabel(meta)} · <time datetime="${meta.date}">${formatPostDate(meta.date)}</time>` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
     <div class="version-bar"><div class="version-toggle" role="group" aria-label="${lang === 'zh' ? '文章版本切換' : 'Article version'}"><button type="button" data-version="simple" aria-pressed="${selectedVersion === 'simple'}">${c.simpleVersion}</button><button type="button" data-version="professional" aria-pressed="${selectedVersion === 'professional'}">${c.professionalVersion}</button></div><p>${c.versionHint}</p></div>
     <div class="article-version markdown-body" data-version-content="simple" ${selectedVersion !== 'simple' ? 'hidden' : ''}>${safeMarkdownParse(versions.simple)}</div>
-    <div class="article-version markdown-body" data-version-content="professional" ${selectedVersion !== 'professional' ? 'hidden' : ''}>${safeMarkdownParse(versions.professional)}</div></article>`;
+    <div class="article-version markdown-body" data-version-content="professional" ${selectedVersion !== 'professional' ? 'hidden' : ''}>${safeMarkdownParse(versions.professional)}</div>${topicFooter}</article>`;
   if (id === 'learned-helplessness') {
     app.querySelectorAll('[data-lh-explorer]').forEach(root => mountControllabilityExplorer(root, lang));
   }

@@ -28,27 +28,29 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="style.css?v=20261225-10" />
+    <link rel="stylesheet" href="style.css?v=20261226-04" />
     <script>try{if(localStorage.getItem('tingting-theme')==='dark'){document.documentElement.dataset.theme='dark';document.querySelector('meta[name="theme-color"]').content='#111a27'}}catch(e){}</script>
-    <script src="conflict-task.js?v=20261225-10" defer></script>
-    <script src="posner-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-task.js?v=20261225-10" defer></script>
-    <script src="emotion-gonogo-ui.js?v=20261225-10" defer></script>
-    <script src="face-images.js?v=20261225-10" defer></script>
-    <script src="face-judgment-task.js?v=20261225-10" defer></script>
-    <script src="lab-games-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition.js?v=20261225-10" defer></script>
-    <script src="hhsa-intuition-ui.js?v=20261225-10" defer></script>
-    <script src="tf-compare.js?v=20261225-10" defer></script>
-    <script src="tf-compare-ui.js?v=20261225-10" defer></script>
-    <script src="hhsa-steps-ui.js?v=20261225-10" defer></script>
-    <script src="hrv-lab.js?v=20261225-10" defer></script>
-    <script src="hrv-lab-ui.js?v=20261225-10" defer></script>
-    <script src="ecg-progress.js?v=20261225-10" defer></script>
-    <script src="face-squish.js?v=20261225-10" defer></script>
-    <script src="face-squish-ui.js?v=20261225-10" defer></script>
-    <script src="interactive-lab.js?v=20261225-10" defer></script>
-    <script src="app.js?v=20261225-10" defer></script>
+    <script src="conflict-task.js?v=20261226-04" defer></script>
+    <script src="posner-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-task.js?v=20261226-04" defer></script>
+    <script src="emotion-gonogo-ui.js?v=20261226-04" defer></script>
+    <script src="face-images.js?v=20261226-04" defer></script>
+    <script src="face-judgment-task.js?v=20261226-04" defer></script>
+    <script src="lab-games-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition.js?v=20261226-04" defer></script>
+    <script src="hhsa-intuition-ui.js?v=20261226-04" defer></script>
+    <script src="tf-compare.js?v=20261226-04" defer></script>
+    <script src="tf-compare-ui.js?v=20261226-04" defer></script>
+    <script src="hhsa-steps-ui.js?v=20261226-04" defer></script>
+    <script src="hrv-lab.js?v=20261226-04" defer></script>
+    <script src="hrv-lab-ui.js?v=20261226-04" defer></script>
+    <script src="ecg-progress.js?v=20261226-04" defer></script>
+    <script src="face-squish.js?v=20261226-04" defer></script>
+    <script src="face-squish-ui.js?v=20261226-04" defer></script>
+    <script src="interactive-lab.js?v=20261226-04" defer></script>
+    <script src="topics.js?v=20261226-04" defer></script>
+    <script src="topic-map.js?v=20261226-04" defer></script>
+    <script src="app.js?v=20261226-04" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js" async onload="window.dispatchEvent(new Event('markdownready'))"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" async></script>
     <script type="module" async>
@@ -107,7 +109,7 @@
     </header>
 
     <main id="app" tabindex="-1">
-      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta">數據分析 · 2026-09-15</div><h1>貝氏因果推論學習筆記 01：兩組平均數不同，為什麼還不等於因果效果？</h1><p>從 TMS 例子理解潛在結果、反事實、隨機分派、混淆與因果識別，並釐清 Bayesian 建模之前必須先回答的研究問題。</p><div class="tag-list"><span>貝氏統計</span><span>因果推論</span><span>潛在結果</span><span>隨機分派</span><span>DAG</span><span>學習筆記</span></div></header>
+      <article class="article-shell" data-prerendered="true"><a class="back-link" href="#/blog">← 返回文章列表</a><header class="article-header"><div class="post-meta"><span class="topic-badge" data-topic="statistics"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg>統計與因果推論 · 入門</span> · 2026-09-15</div><h1>貝氏因果推論學習筆記 01：兩組平均數不同，為什麼還不等於因果效果？</h1><p>從 TMS 例子理解潛在結果、反事實、隨機分派、混淆與因果識別，並釐清 Bayesian 建模之前必須先回答的研究問題。</p><div class="tag-list"><span>貝氏統計</span><span>因果推論</span><span>潛在結果</span><span>隨機分派</span><span>DAG</span><span>學習筆記</span></div></header>
     <div class="article-version markdown-body" data-version-content="simple"><blockquote>
 <p><strong>每週課程紀錄｜白話版</strong>
 這是我的貝氏因果推論學習系列第一篇。第一週還沒有急著套用 Bayes 公式，而是先建立因果推論的語言：如果我想說「某個介入造成了改變」，究竟需要比較什麼，又需要哪些研究設計與假設？</p>
@@ -278,7 +280,8 @@
 <blockquote>
 <p><strong>範圍聲明：</strong>本文為學習紀錄，內容經個人理解重新組織，不是教師講義或錄音的完整重製。尚未回到正式出版品逐條驗證的歷史與文獻資訊，只作課程脈絡提示；研究或引用時應查閱原始來源。</p>
 </blockquote>
-</div></article>
+</div>
+    <footer class="post-topic" data-topic="statistics"><p class="post-topic-label"><svg class="topic-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C15 33 16 9 24 9S33 33 43 33M5 40h38"/><circle cx="24" cy="40" r="2.5"/></svg><span>主題</span><strong>統計與因果推論</strong><span>第 9 篇，共 14 篇</span></p><nav class="post-nav" aria-label="同主題的上一篇與下一篇"><a class="post-nav-prev" rel="prev" href="p/audit-ai-statistical-analysis-results/"><small>← 上一篇</small><span>如何查核 AI 產生的統計分析結果？八道驗證閘門與實用清單</span></a><a class="post-nav-next" rel="next" href="p/bayesian-causal-inference-week-02/"><small>下一篇 →</small><span>貝氏因果推論學習筆記 02：沒有隨機實驗，傾向分數能幫上什麼忙？</span></a></nav></footer></article>
     </main>
 
     <footer class="site-footer">
