@@ -28,6 +28,15 @@
         ['hhsa-steps', '互動示範 · 訊號', 'HHSA 怎麼找出「誰調變誰」？', 'HHSA 一步一步來', '跟著一段模擬訊號，從拆解、包絡到二維頻譜，一步一步看 HHSA 怎麼算出來。約需 5 分鐘。'],
         ['hrv', '互動示範 · 心率變異', '一串心跳間期，<br>怎麼變成 HRV 指標？', 'HRV 指標怎麼來', '調整呼吸、心率與錯誤的間期，看 SDNN、RMSSD、頻譜與 Poincaré 圖如何一起改變。使用模擬資料，不能用來評估個人健康。約需 3–5 分鐘。']
       ],
+      shortTitle: '四個簡短的認知作業',
+      shortLead: '這些作業放在介紹文章裡，可以先做一次，再讀它在測什麼。結果只用來理解作業，不是正式評估。',
+      shortOpen: '到文章裡試做 →',
+      shortTasks: [
+        ['teleportation-reaction-time-task', '反應時間', '瞬間移動作業', '按住紅色方塊，等藍色方塊出現再放開並點它，分開看「開始動」和「完成動作」各花多久。'],
+        ['conflict-inhibitory-control-task', '抑制控制', '方向感作業', '藍色箭頭照方向回答，紅色箭頭要反方向。共 10 題，比較兩種情況差多少時間。'],
+        ['cardsort-cognitive-flexibility-task', '認知彈性', '圖卡分類作業', '每一題都要自己判斷該找「完全一樣」還是「完全不同」的圖卡。共 10 題。'],
+        ['seqclick-working-memory-span-task', '工作記憶', '順向點擊作業', '記住方塊亮起的順序再照著點。答對就多一個，直到點錯為止。']
+      ],
       coming: '接下來',
       future: ['三分鐘活動挑戰：運動前後的反應時間與心情']
     },
@@ -51,6 +60,15 @@
         ['fft-wavelet', 'Interactive demonstration · signals', 'When does each frequency occur?', 'FFT, short-time Fourier and wavelets', 'Compare three analyses of the same signal and see how window length trades time detail for frequency detail. All signals are simulated. Allow 3–5 minutes.'],
         ['hhsa-steps', 'Interactive demonstration · signals', 'How does HHSA find who modulates whom?', 'HHSA step by step', 'Follow one simulated signal from decomposition and envelopes to the two-dimensional spectrum. Allow about 5 minutes.'],
         ['hrv', 'Interactive demonstration · heart rate variability', 'How do beat intervals become HRV numbers?', 'Where HRV numbers come from', 'Change breathing, heart rate and wrong intervals, and watch SDNN, RMSSD, the spectrum and the Poincaré plot respond. Simulated data; not a health assessment. Allow 3–5 minutes.']
+      ],
+      shortTitle: 'Four short tasks',
+      shortLead: 'These run inside the articles that explain them: try one first, then read what it measures. The on-screen task instructions are in Chinese. Results illustrate the task and are not an assessment.',
+      shortOpen: 'Try it in the article →',
+      shortTasks: [
+        ['teleportation-reaction-time-task', 'Reaction time', 'Teleportation reaction-time task', 'Hold the red square, release it when the blue one appears, and tap the blue one. Starting to move and finishing the movement are timed separately.'],
+        ['conflict-inhibitory-control-task', 'Inhibitory control', 'Conflict task', 'Answer in the direction of a blue arrow and against the direction of a red one. Ten trials compare the time each takes.'],
+        ['cardsort-cognitive-flexibility-task', 'Cognitive flexibility', 'Card sort task', 'On each of ten trials, work out whether to pick the card that matches completely or the one that differs completely.'],
+        ['seqclick-working-memory-span-task', 'Working memory', 'Sequence clicking task', 'Remember the order in which squares light up and repeat it. Each correct answer adds one, until you miss.']
       ],
       coming: 'Coming next',
       future: ['Three-minute movement challenge: response time and mood before and after activity']
@@ -169,6 +187,7 @@
       <section class="lab-feature" aria-labelledby="lab-feature-title"><div><p>${c.taskLabel}</p><h2 id="lab-feature-title">${c.taskTitle}</h2><strong>${c.taskName}</strong><p>${c.taskDesc}</p><a href="#/lab/posner">${c.open}</a></div><div class="lab-cue-preview" aria-hidden="true"><span>←</span><i>+</i><b>●</b></div></section>
       <section class="lab-feature lab-feature-emotion" aria-labelledby="lab-emotion-title"><div><p>${c.task2Label}</p><h2 id="lab-emotion-title">${c.task2Title}</h2><strong>${c.task2Name}</strong><p>${c.task2Desc}</p><a href="#/lab/emotion-gonogo">${c.open}</a></div><div class="lab-emotion-preview" aria-hidden="true"><span class="emotion-face"><img src="assets/emotion-faces/identity-a-happy.webp" alt="" width="512" height="512" decoding="async"></span><span class="emotion-face"><img src="assets/emotion-faces/identity-b-angry.webp" alt="" width="512" height="512" decoding="async"></span></div></section>
       <section class="lab-feature lab-feature-face" aria-labelledby="lab-face-title"><div><p>${c.task3Label}</p><h2 id="lab-face-title">${c.task3Title}</h2><strong>${c.task3Name}</strong><p>${c.task3Desc}</p><a href="#/lab/face-judgment">${c.open}</a></div><div class="lab-face-preview" aria-hidden="true">${previewFaces([0.1, 0.5, 0.9])}</div></section>
+      <section class="lab-short" aria-labelledby="lab-short-title"><h2 id="lab-short-title">${c.shortTitle}</h2><p>${c.shortLead}</p><div>${c.shortTasks.map(([post, ability, name, desc]) => `<a href="#/post/${post}/task"><small>${ability}</small><h3>${name}</h3><p>${desc}</p><b>${c.shortOpen}</b></a>`).join('')}</div></section>
       <section class="lab-feature lab-feature-signal" aria-labelledby="lab-signal-title"><div><p>${c.task5Label}</p><h2 id="lab-signal-title">${c.task5Title}</h2><strong>${c.task5Name}</strong><p>${c.task5Desc}</p><a href="#/lab/hhsa">${c.open5}</a></div><div class="lab-signal-preview" aria-hidden="true">${previewWave()}</div></section>
       ${c.signalDemos.map(([id, label, title, name, desc]) => `<section class="lab-feature lab-feature-signal" aria-labelledby="lab-${id}-title"><div><p>${label}</p><h2 id="lab-${id}-title">${title}</h2><strong>${name}</strong><p>${desc}</p><a href="#/lab/${id}">${c.open5}</a></div><div class="lab-signal-preview" aria-hidden="true">${previewSignal(id)}</div></section>`).join('\n      ')}
       <section class="lab-coming"><p class="eyebrow">${c.coming}</p><ol>${c.future.map(item => `<li>${item}</li>`).join('')}</ol></section></div>`;

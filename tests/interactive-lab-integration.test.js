@@ -28,6 +28,19 @@ test('main router exposes the lab landing page, Posner, and emotion Go/No-Go exp
   assert.match(app, /InteractiveLab\?\.cleanup/);
 });
 
+test('the menu has five entries, and the pages folded into them stay one click away', () => {
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  for (const first of ['首頁', 'Home']) {
+    const nav = app.match(new RegExp(`nav: \\[\\['${first}'.*`))[0];
+    assert.deepEqual([...nav.matchAll(/'(\/[a-z]*)'/g)].map(match => match[1]), ['/', '/research', '/learning', '/lab', '/about']);
+  }
+  assert.match(app, /sectionTabs\('topics', '\/learning'\)/);
+  assert.match(app, /sectionTabs\('topics', '\/blog'\)/);
+  assert.match(app, /sectionTabs\('research', '\/research'\)/);
+  assert.match(app, /sectionTabs\('research', '\/publications'\)/);
+  assert.match(app, /'\/blog': '\/learning', '\/publications': '\/research'/);
+});
+
 test('primary navigation omits the interests and projects entry', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   const chineseNav = app.match(/nav: \[\['首頁'[\s\S]*?\]\],/)?.[0] || '';

@@ -72,7 +72,7 @@
   }
 
   function render(topicId, lang, titleOf, descriptionOf) {
-    const { TOPICS, TYPES, LABS, icon } = root.SiteTopics;
+    const { TOPICS, TYPES, LABS, labHref, icon } = root.SiteTopics;
     const topic = TOPICS.find(item => item.id === topicId);
     if (!topic) return '';
     const text = TEXT[lang];
@@ -82,7 +82,7 @@
         <ol>${group.rows.map(([id, type, position]) => `<li><a href="#/post/${id}"><b>${String(position).padStart(2, '0')}</b><div><h3>${titleOf(id)}</h3><p>${descriptionOf(id)}</p></div>${topic.sections ? `<small>${TYPES[type][lang]}</small>` : ''}</a></li>`).join('')}</ol>
       </section>`).join('');
     const tools = labs.length ? `<section class="topic-section" aria-labelledby="topic-tools"><header><h2 id="topic-tools">${text.tools}</h2><p>${text.toolsLead}</p></header>
-        <div class="topic-tools">${labs.map(lab => `<a href="#/lab/${lab}">${LABS[lab][lang]}<span aria-hidden="true">→</span></a>`).join('')}</div></section>` : '';
+        <div class="topic-tools">${labs.map(lab => `<a href="${labHref(lab)}">${LABS[lab][lang]}<span aria-hidden="true">→</span></a>`).join('')}</div></section>` : '';
     const notes = COURSE_NOTES[lang];
     const course = topicId === 'statistics' ? `<section class="topic-section" aria-labelledby="topic-course"><header><h2 id="topic-course">${notes.title}</h2></header>
         <div><dl class="topic-course">${notes.guide.map(([name, what]) => `<div><dt>${name}</dt><dd>${what}</dd></div>`).join('')}</dl><p class="topic-course-source">${notes.source} <a href="${NOTEBOOK}" target="_blank" rel="noopener noreferrer">${notes.notebook}</a></p></div></section>` : '';

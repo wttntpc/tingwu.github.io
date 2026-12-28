@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261226-06';
+const SITE_VERSION = '20261227-06';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -52,7 +52,7 @@ function renderMermaidNodes(selector = '.mermaid') {
 
 const copy = {
   zh: {
-    nav: [['首頁', '/'], ['關於', '/about'], ['研究', '/research'], ['學術發表', '/publications'], ['文章', '/blog'], ['學習地圖', '/learning'], ['互動實驗', '/lab']],
+    nav: [['首頁', '/'], ['研究', '/research'], ['主題知識', '/learning'], ['互動實驗', '/lab'], ['關於', '/about']],
     footer: '探索身體活動如何改變大腦與心智。',
     disclaimerLink: '網站聲明',
     disclaimerNote: '本站為個人學術與知識分享網站，部分內容由 AI 協作整理，可能仍有疏漏；不構成醫療、法律或其他專業建議，重要決策請核對原始與官方來源。',
@@ -127,7 +127,7 @@ const copy = {
     notFound: '找不到這個頁面。'
   },
   en: {
-    nav: [['Home', '/'], ['About', '/about'], ['Research', '/research'], ['Publications', '/publications'], ['Writing', '/blog'], ['Learning map', '/learning'], ['Interactive lab', '/lab']],
+    nav: [['Home', '/'], ['Research', '/research'], ['Topics', '/learning'], ['Interactive lab', '/lab'], ['About', '/about']],
     footer: 'Exploring how physical activity influences the mind.',
     disclaimerLink: 'Website statement',
     disclaimerNote: 'This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.',
@@ -205,14 +205,30 @@ const copy = {
 
 const t = () => copy[lang] || copy.zh;
 
+// Pages without a menu entry of their own, and the entry that is highlighted while they are open
+const MENU_PARENT = { '/post': '/learning', '/topic': '/learning', '/blog': '/learning', '/publications': '/research' };
+
+// Links between the two pages that share one menu entry
+const SECTION_TABS = {
+  topics: { zh: [['依主題', '/learning'], ['全部文章', '/blog']], en: [['By topic', '/learning'], ['All articles', '/blog']] },
+  research: { zh: [['研究方向', '/research'], ['學術發表', '/publications']], en: [['Research interests', '/research'], ['Publications', '/publications']] }
+};
+
+function sectionTabs(section, current) {
+  const links = SECTION_TABS[section][lang].map(([label, href]) => `<a href="#${href}" ${href === current ? 'aria-current="page"' : ''}>${label}</a>`).join('');
+  const label = { topics: { zh: '主題知識的瀏覽方式', en: 'Ways to browse the topics' }, research: { zh: '研究與發表', en: 'Research and publications' } }[section][lang];
+  return `<nav class="section-tabs" aria-label="${label}">${links}</nav>`;
+}
+
 function updateChrome() {
   if (!navLinks) return;
   const rawPath = location.hash.slice(1) || '/';
-  const path = rawPath.startsWith('/post/') ? '/blog' : rawPath.startsWith('/topic/') ? '/learning' : (rawPath.split('/').slice(0, 2).join('/') || '/');
+  const path = rawPath.split('/').slice(0, 2).join('/') || '/';
+  const menuPath = MENU_PARENT[path] || path;
   const c = t();
   if (c && c.nav) {
     navLinks.innerHTML = c.nav.map(([label, href]) =>
-      `<li><a href="#${href}" ${path === href ? 'aria-current="page"' : ''}>${label}</a></li>`
+      `<li><a href="#${href}" ${menuPath === href ? 'aria-current="page"' : ''}>${label}</a></li>`
     ).join('');
   }
   if (langToggle) {
@@ -674,7 +690,7 @@ const researchPageContent = {
 
 function renderResearch() {
   const c = researchPageContent[lang] || researchPageContent.en;
-  app.innerHTML = `<div class="page-shell research-page">
+  app.innerHTML = `<div class="page-shell research-page">${sectionTabs('research', '/research')}
     <header class="interests-hero"><p class="eyebrow">${c.eyebrow}</p><h1>${c.title}</h1><p>${c.lead}</p></header>
     ${renderResearchAgenda()}
     <section id="research-framework" class="research-section" aria-labelledby="research-framework-title"><h2 id="research-framework-title">${c.frameworkLabel}</h2>${renderResearchFramework()}<p class="demo-caveat">⚠️ ${c.frameworkCaveat}</p></section>
@@ -793,14 +809,14 @@ async function renderAbout(section = '') {
   if (section) {
     const aliases = { journey: 'background', education: 'background', experience: 'background', skills: 'methods' };
     const target = aliases[section] || section;
-    requestAnimationFrame(() => document.querySelector(`#about-${CSS.escape(target)}`)?.scrollIntoView());
+    requestAnimationFrame(() => document.querySelector(`#about-${CSS.escape(target)}`)?.scrollIntoView({ behavior: 'instant' }));
   }
 }
 
 const learningMapContent = {
   zh: {
-    eyebrow: 'Professional learning map',
-    title: '專業學習地圖',
+    eyebrow: 'Topics',
+    title: '主題知識',
     lead: '從七個主題認識運動、情緒與認知，以及研究它們要用到的訊號、統計和工具。',
     routeLabel: '共同進程',
     levels: [
@@ -822,8 +838,8 @@ const learningMapContent = {
     sourceText: 'NotebookLM、Zotero、原文書與課程資料會用來深化個別章節，而不是整批公開。每份素材先記錄來源、版本、章節與使用權限；私人筆記及受著作權保護的全文預設不放入 GitHub。'
   },
   en: {
-    eyebrow: 'Professional learning map',
-    title: 'Professional learning map',
+    eyebrow: 'Topics',
+    title: 'Knowledge by topic',
     lead: 'Seven topics on exercise, emotion and cognition, and on the signals, statistics and tools used to study them.',
     routeLabel: 'Shared progression',
     levels: [
@@ -935,7 +951,7 @@ async function postLookup() {
 async function renderLearningMap() {
   const content = learningMapContent[lang] || learningMapContent.zh;
   const { titleOf } = await postLookup();
-  app.innerHTML = `<div class="page-shell learning-map-page">
+  app.innerHTML = `<div class="page-shell learning-map-page">${sectionTabs('topics', '/learning')}
     <header class="learning-map-hero"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.lead}</p></header>
     <section class="learning-topics" aria-labelledby="learning-topics-title"><header><h2 id="learning-topics-title">${content.topicsLabel}</h2><p>${content.topicsLead}</p></header>${window.TopicPage.grid(lang)}</section>
     ${renderLearningRoutes(titleOf)}
@@ -959,12 +975,12 @@ async function renderPublications() {
   if (!response) response = await fetchSiteFile('posts/publications.md');
   const content = safeMarkdownParse(await response.text());
   const labels = lang === 'zh' ? {
-    home: '首頁', title: '學術發表', description: '期刊論文與國內外研討會發表紀錄。'
+    title: '學術發表', description: '期刊論文與國內外研討會發表紀錄。'
   } : {
-    home: 'Home', title: 'Publications', description: 'Journal articles and national and international conference presentations.'
+    title: 'Publications', description: 'Journal articles and national and international conference presentations.'
   };
-  app.innerHTML = `<div class="page-shell publications-page"><article>
-    <header class="post-header"><div class="breadcrumbs"><a href="#/">${labels.home}</a></div><h1>${labels.title}</h1><p>${labels.description}</p></header>
+  app.innerHTML = `<div class="page-shell publications-page">${sectionTabs('research', '/publications')}<article>
+    <header class="post-header"><h1>${labels.title}</h1><p>${labels.description}</p></header>
     <div class="publication-links"><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=${lang === 'zh' ? 'zh-TW' : 'en'}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>
     <div class="markdown-body">${content}</div>
   </article></div>`;
@@ -985,7 +1001,7 @@ async function renderBlog(requested = 'all') {
   const filterLink = (id, label, count, current) => `<a href="#/blog${id ? `/${id}` : ''}" ${current ? 'aria-current="page"' : ''}><span>${label}</span><b>${count}</b></a>`;
   const topicFilter = `<nav class="category-filter" aria-label="${c.categoryFilterLabel}">${filterLink('', c.allTopics, posts.length, !active)}${topics.map(topic => filterLink(topic.id, topic[lang], topic.articles.length, topic === active)).join('')}</nav>`;
   const topicLink = active ? `<p class="blog-topic-link" data-topic="${active.id}">${active.question[lang]} <a href="#/topic/${active.id}">${c.topicPage}</a></p>` : '';
-  app.innerHTML = `<div class="page-shell blog-page"><header class="inner-hero"><p class="eyebrow">${c.blogEyebrow}</p><h1 class="display">${c.blogTitle}</h1><p>${c.blogDesc}</p><p class="blog-version-intro">${c.blogVersionIntro}</p></header>
+  app.innerHTML = `<div class="page-shell blog-page">${sectionTabs('topics', '/blog')}<header class="inner-hero"><p class="eyebrow">${c.blogEyebrow}</p><h1 class="display">${c.blogTitle}</h1><p>${c.blogDesc}</p><p class="blog-version-intro">${c.blogVersionIntro}</p></header>
     ${searchControls}${topicFilter}${topicLink}
     <div class="blog-grid" id="article-search-results">${renderCards(visiblePosts)}</div></div>`;
 
@@ -2115,7 +2131,9 @@ async function renderPost(id) {
   const hasEnglishBody = lang === 'en' && Boolean(meta && meta.bodyEn);
   const response = await fetchSiteFile(`posts/${id}${hasEnglishBody ? '.en' : ''}.md`);
   const versions = parseArticleVersions(await response.text());
-  const selectedVersion = localStorage.getItem('tingting-article-version') === 'professional' ? 'professional' : 'simple';
+  // A link to the task opens the plain-language level when only that level contains the task
+  const taskOnlyInSimple = location.hash.endsWith('/task') && !versions.professional.includes('-demo"');
+  const selectedVersion = localStorage.getItem('tingting-article-version') === 'professional' && !taskOnlyInSimple ? 'professional' : 'simple';
   const c = t();
   const topicFooter = window.SiteTopics?.footer(id, lang, target => postTitle(posts.find(post => post.id === target) || { title: target }), target => `#/post/${target}`) || '';
   app.innerHTML = `<article class="article-shell"><a class="back-link" href="#/blog">${c.back}</a><header class="article-header"><div class="post-meta">${meta ? `${topicLabel(meta, true)} · <time datetime="${meta.date}">${formatPostDate(meta.date)}</time>` : ''}</div><h1>${meta ? postTitle(meta) : ''}</h1>${meta && postDescription(meta) ? `<p>${postDescription(meta)}</p>` : ''}${meta ? tagList(meta) : ''}${meta ? `<p class="share-row"><button type="button" class="share-link" data-share-link="${meta.id}">${c.shareLink}</button></p>` : ''}${lang === 'en' && !hasEnglishBody ? '<p class="article-language-note">The full text of this article is currently written in Chinese. The title and summary above are provided in English.</p>' : ''}</header>
@@ -2221,7 +2239,11 @@ async function router() {
     app.innerHTML = `<div class="error-state"><h1>${title}</h1><p>${message}</p><button id="route-retry" type="button">${retry}</button></div>`;
     document.querySelector('#route-retry')?.addEventListener('click', router);
   }
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  // #/post/<id>/task opens an article at the task inside it
+  if (path.startsWith('/post/') && path.endsWith('/task')) {
+    document.querySelector('[data-version-content]:not([hidden]) :is(.rt-demo, .conflict-demo, .cardsort-demo, .corsi-demo)')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+  }
   if (app.focus) app.focus({ preventScroll: true });
   mountProfileFaces();
   if (window.EcgProgress) window.EcgProgress.sync(path);

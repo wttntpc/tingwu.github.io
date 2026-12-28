@@ -188,6 +188,20 @@ test('every lab route in the router has an entry on the Interactive lab hub, in 
   }
 });
 
+test('the hub lists every task that runs inside an article, under the same name as in topics.js', () => {
+  const { LABS, footer } = require('../topics.js');
+  const embedded = Object.values(LABS).filter(lab => lab.post);
+  assert.equal(embedded.length, 4);
+  for (const lang of ['zh', 'en']) {
+    const markup = buildLabMarkup(lang);
+    for (const lab of embedded) {
+      assert.ok(markup.includes(`href="#/post/${lab.post}/task"`), `${lang}: ${lab.post}`);
+      assert.ok(markup.includes(`<h3>${lab[lang]}</h3>`), `${lang}: ${lab[lang]}`);
+      assert.ok(!footer(lab.post, lang, String, id => id).includes('post-tools'), 'an article does not list itself as a related tool');
+    }
+  }
+});
+
 test('retired interactions stay off the site', () => {
   const fs = require('node:fs');
   const path = require('node:path');

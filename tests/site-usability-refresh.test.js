@@ -43,9 +43,9 @@ test('mobile navigation supports focus return, Escape and localized labels', () 
   assert.match(css, /overscroll-behavior: contain/);
 });
 
-test('article dates are localized and articles keep Writing navigation active', () => {
+test('article dates are localized and articles keep the Topics entry active', () => {
   assert.match(app, /new Intl\.DateTimeFormat/);
-  assert.match(app, /rawPath\.startsWith\('\/post\/'\) \? '\/blog'/);
+  assert.match(app, /MENU_PARENT = \{ '\/post': '\/learning'/);
   assert.match(app, /<time datetime="\$\{post\.date\}">/);
 });
 

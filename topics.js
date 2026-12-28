@@ -21,8 +21,14 @@
     'fft-wavelet': { zh: 'FFT、短時傅立葉與小波', en: 'FFT, short-time Fourier and wavelets' },
     hhsa: { zh: '振幅調變與包絡', en: 'Amplitude modulation and the envelope' },
     'hhsa-steps': { zh: 'HHSA 一步一步來', en: 'HHSA step by step' },
-    hrv: { zh: 'HRV 指標怎麼來', en: 'Where HRV numbers come from' }
+    hrv: { zh: 'HRV 指標怎麼來', en: 'Where HRV numbers come from' },
+    // short tasks that run inside an article instead of on a page of their own
+    reaction: { zh: '瞬間移動作業', en: 'Teleportation reaction-time task', post: 'teleportation-reaction-time-task' },
+    conflict: { zh: '方向感作業', en: 'Conflict task', post: 'conflict-inhibitory-control-task' },
+    cardsort: { zh: '圖卡分類作業', en: 'Card sort task', post: 'cardsort-cognitive-flexibility-task' },
+    seqclick: { zh: '順向點擊作業', en: 'Sequence clicking task', post: 'seqclick-working-memory-span-task' }
   };
+  const labHref = lab => LABS[lab].post ? `#/post/${LABS[lab].post}/task` : `#/lab/${lab}`;
 
   const TOPICS = [
     {
@@ -51,11 +57,11 @@
       articles: [
         ['cognitive-neuroscience-learning-map', 'intro', ['posner']],
         ['research-update-1', 'intro'],
-        ['teleportation-reaction-time-task', 'method'],
-        ['conflict-inhibitory-control-task', 'method'],
+        ['teleportation-reaction-time-task', 'method', ['reaction']],
+        ['conflict-inhibitory-control-task', 'method', ['conflict']],
         ['emotional-selective-stop-signal-task', 'method', ['emotion-gonogo']],
-        ['cardsort-cognitive-flexibility-task', 'method'],
-        ['seqclick-working-memory-span-task', 'method'],
+        ['cardsort-cognitive-flexibility-task', 'method', ['cardsort']],
+        ['seqclick-working-memory-span-task', 'method', ['seqclick']],
         ['pathend-spatial-working-memory-task', 'method'],
         ['self-control-life-course-dunedin', 'review']
       ]
@@ -224,13 +230,13 @@
     const link = (target, rel) => target
       ? `<a class="post-nav-${rel}" rel="${rel}" href="${hrefOf(target)}"><small>${text[rel]}</small><span>${esc(titleOf(target))}</span></a>`
       : '';
-    const tools = entry.labs.map(lab => `<a href="#/lab/${lab}">${LABS[lab][lang]}</a>`).join(text.separator);
+    const tools = entry.labs.filter(lab => LABS[lab].post !== id).map(lab => `<a href="${labHref(lab)}">${LABS[lab][lang]}</a>`).join(text.separator);
     return `<footer class="post-topic" data-topic="${entry.topic.id}"><p class="post-topic-label">${icon(entry.topic.id)}<span>${text.topic}</span><a href="#/topic/${entry.topic.id}">${entry.topic[lang]}</a><span>${text.position(entry.index + 1, entry.total)}</span></p>`
       + `<nav class="post-nav" aria-label="${text.nav}">${link(entry.prev, 'prev')}${link(entry.next, 'next')}</nav>`
       + `${tools ? `<p class="post-tools">${text.tools}${tools}</p>` : ''}</footer>`;
   }
 
-  const api = { TOPICS, TYPES, LABS, ICONS, find, label, icon, badge, footer };
+  const api = { TOPICS, TYPES, LABS, ICONS, labHref, find, label, icon, badge, footer };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.SiteTopics = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -22,7 +22,9 @@ test('every article uses a known type and only links interactive tools that exis
       assert.ok(topics.TYPES[type], `${id}: unknown type ${type}`);
       for (const lab of labs) {
         assert.ok(topics.LABS[lab], `${id}: unknown tool ${lab}`);
-        assert.ok(app.includes(`path === '/lab/${lab}'`), `${lab} has no route in app.js`);
+        const { post } = topics.LABS[lab];
+        if (post) assert.match(read(`posts/${post}.md`), /-demo"/, `${post} has no task in it`);
+        else assert.ok(app.includes(`path === '/lab/${lab}'`), `${lab} has no route in app.js`);
       }
     }
   }
