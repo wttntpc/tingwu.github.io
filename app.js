@@ -5,7 +5,7 @@ const menuToggle = document.querySelector('#menu-toggle');
 const navPanel = document.querySelector('#nav-panel');
 const themeToggle = document.querySelector('#theme-toggle');
 const topLink = document.querySelector('#top-link');
-const SITE_VERSION = '20261227-06';
+const SITE_VERSION = '20261228-01';
 
 let lang = 'en';
 try { lang = localStorage.getItem('tingting-language') || 'en'; } catch (e) { lang = 'en'; }
@@ -52,7 +52,7 @@ function renderMermaidNodes(selector = '.mermaid') {
 
 const copy = {
   zh: {
-    nav: [['首頁', '/'], ['研究', '/research'], ['主題知識', '/learning'], ['互動實驗', '/lab'], ['關於', '/about']],
+    nav: [['首頁', '/'], ['關於', '/about'], ['研究', '/research'], ['學術發表', '/publications'], ['主題知識', '/learning'], ['互動實驗', '/lab']],
     footer: '探索身體活動如何改變大腦與心智。',
     disclaimerLink: '網站聲明',
     disclaimerNote: '本站為個人學術與知識分享網站，部分內容由 AI 協作整理，可能仍有疏漏；不構成醫療、法律或其他專業建議，重要決策請核對原始與官方來源。',
@@ -127,7 +127,7 @@ const copy = {
     notFound: '找不到這個頁面。'
   },
   en: {
-    nav: [['Home', '/'], ['Research', '/research'], ['Topics', '/learning'], ['Interactive lab', '/lab'], ['About', '/about']],
+    nav: [['Home', '/'], ['About', '/about'], ['Research', '/research'], ['Publications', '/publications'], ['Topics', '/learning'], ['Interactive lab', '/lab']],
     footer: 'Exploring how physical activity influences the mind.',
     disclaimerLink: 'Website statement',
     disclaimerNote: 'This personal academic website includes AI-assisted material that may contain errors. It is not medical, legal, or other professional advice; verify important decisions against original and official sources.',
@@ -206,18 +206,12 @@ const copy = {
 const t = () => copy[lang] || copy.zh;
 
 // Pages without a menu entry of their own, and the entry that is highlighted while they are open
-const MENU_PARENT = { '/post': '/learning', '/topic': '/learning', '/blog': '/learning', '/publications': '/research' };
+const MENU_PARENT = { '/post': '/learning', '/topic': '/learning', '/blog': '/learning' };
 
-// Links between the two pages that share one menu entry
-const SECTION_TABS = {
-  topics: { zh: [['依主題', '/learning'], ['全部文章', '/blog']], en: [['By topic', '/learning'], ['All articles', '/blog']] },
-  research: { zh: [['研究方向', '/research'], ['學術發表', '/publications']], en: [['Research interests', '/research'], ['Publications', '/publications']] }
-};
-
-function sectionTabs(section, current) {
-  const links = SECTION_TABS[section][lang].map(([label, href]) => `<a href="#${href}" ${href === current ? 'aria-current="page"' : ''}>${label}</a>`).join('');
-  const label = { topics: { zh: '主題知識的瀏覽方式', en: 'Ways to browse the topics' }, research: { zh: '研究與發表', en: 'Research and publications' } }[section][lang];
-  return `<nav class="section-tabs" aria-label="${label}">${links}</nav>`;
+// Links between the two pages that share the Topics entry
+function topicTabs(current) {
+  const links = lang === 'zh' ? [['依主題', '/learning'], ['全部文章', '/blog']] : [['By topic', '/learning'], ['All articles', '/blog']];
+  return `<nav class="section-tabs" aria-label="${lang === 'zh' ? '主題知識的瀏覽方式' : 'Ways to browse the topics'}">${links.map(([label, href]) => `<a href="#${href}" ${href === current ? 'aria-current="page"' : ''}>${label}</a>`).join('')}</nav>`;
 }
 
 function updateChrome() {
@@ -583,15 +577,15 @@ async function renderHome() {
         <div class="profile-links"><a class="profile-primary" href="#/research">${lang === 'zh' ? '查看研究' : 'View research'}</a><a href="#/blog">${lang === 'zh' ? '閱讀文章' : 'Read writing'}</a><a href="mailto:tingwu.new@gmail.com">${c.contact}</a><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer">Scholar ↗</a></div>
       </div>
     </section>
+    <div class="home-editorial-grid">
+      <section class="home-block featured-publications"><div class="block-heading"><h2>${c.featuredTitle}</h2><a href="#/publications">${c.allPublications}</a></div><div class="publication-preview-list">${c.featuredPublications.slice(0, 3).map(item => `<a href="#/publications" class="publication-preview"><span>${item[0]}</span><div><b>${item[1]}</b><small>${item[2]}</small></div></a>`).join('')}</div></section>
+      <section class="home-block latest-section"><div class="block-heading"><h2>${c.latestTitle}</h2><a href="#/blog">${c.allPosts}</a></div><div class="post-list">${posts.map(postRow).join('')}</div></section>
+    </div>
     ${window.TopicMap?.render(lang, titleOf) || ''}
     <section class="home-portal" aria-labelledby="home-portal-title">
       <header class="home-portal-intro"><p>${portal.eyebrow}</p><h2 id="home-portal-title">${portal.title}</h2><span>${portal.lead}</span></header>
       <ol class="home-portal-list">${portal.items.map((item, index) => `<li class="${index === 0 ? 'home-portal-featured' : ''}"><a href="${item[4]}" ${item[4].startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''}><span>${item[0]}</span><div><h3>${item[1]}</h3><p>${item[2]}</p><small>${item[3]}</small></div><i aria-hidden="true">${item[4].startsWith('http') ? '↗' : '→'}</i></a></li>`).join('')}</ol>
     </section>
-    <div class="home-editorial-grid">
-      <section class="home-block featured-publications"><div class="block-heading"><h2>${c.featuredTitle}</h2><a href="#/publications">${c.allPublications}</a></div><div class="publication-preview-list">${c.featuredPublications.slice(0, 3).map(item => `<a href="#/publications" class="publication-preview"><span>${item[0]}</span><div><b>${item[1]}</b><small>${item[2]}</small></div></a>`).join('')}</div></section>
-      <section class="home-block latest-section"><div class="block-heading"><h2>${c.latestTitle}</h2><a href="#/blog">${c.allPosts}</a></div><div class="post-list">${posts.map(postRow).join('')}</div></section>
-    </div>
     <section class="home-projects" aria-labelledby="home-projects-title">
       <header class="home-projects-heading"><p>${lang === 'zh' ? '實作專案 · 01' : 'Built project · 01'}</p><h2 id="home-projects-title">${lang === 'zh' ? '研究工具與專案' : 'Research tools & projects'}</h2></header>
       <div class="home-project-row">
@@ -690,7 +684,7 @@ const researchPageContent = {
 
 function renderResearch() {
   const c = researchPageContent[lang] || researchPageContent.en;
-  app.innerHTML = `<div class="page-shell research-page">${sectionTabs('research', '/research')}
+  app.innerHTML = `<div class="page-shell research-page">
     <header class="interests-hero"><p class="eyebrow">${c.eyebrow}</p><h1>${c.title}</h1><p>${c.lead}</p></header>
     ${renderResearchAgenda()}
     <section id="research-framework" class="research-section" aria-labelledby="research-framework-title"><h2 id="research-framework-title">${c.frameworkLabel}</h2>${renderResearchFramework()}<p class="demo-caveat">⚠️ ${c.frameworkCaveat}</p></section>
@@ -951,7 +945,7 @@ async function postLookup() {
 async function renderLearningMap() {
   const content = learningMapContent[lang] || learningMapContent.zh;
   const { titleOf } = await postLookup();
-  app.innerHTML = `<div class="page-shell learning-map-page">${sectionTabs('topics', '/learning')}
+  app.innerHTML = `<div class="page-shell learning-map-page">${topicTabs('/learning')}
     <header class="learning-map-hero"><p class="eyebrow">${content.eyebrow}</p><h1>${content.title}</h1><p>${content.lead}</p></header>
     <section class="learning-topics" aria-labelledby="learning-topics-title"><header><h2 id="learning-topics-title">${content.topicsLabel}</h2><p>${content.topicsLead}</p></header>${window.TopicPage.grid(lang)}</section>
     ${renderLearningRoutes(titleOf)}
@@ -979,7 +973,7 @@ async function renderPublications() {
   } : {
     title: 'Publications', description: 'Journal articles and national and international conference presentations.'
   };
-  app.innerHTML = `<div class="page-shell publications-page">${sectionTabs('research', '/publications')}<article>
+  app.innerHTML = `<div class="page-shell publications-page"><article>
     <header class="post-header"><h1>${labels.title}</h1><p>${labels.description}</p></header>
     <div class="publication-links"><a href="https://orcid.org/0009-0003-2432-9812" target="_blank" rel="noopener noreferrer">ORCID ↗</a><a href="https://scholar.google.com.tw/citations?user=uHNX07sAAAAJ&amp;hl=${lang === 'zh' ? 'zh-TW' : 'en'}" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></div>
     <div class="markdown-body">${content}</div>
@@ -1001,7 +995,7 @@ async function renderBlog(requested = 'all') {
   const filterLink = (id, label, count, current) => `<a href="#/blog${id ? `/${id}` : ''}" ${current ? 'aria-current="page"' : ''}><span>${label}</span><b>${count}</b></a>`;
   const topicFilter = `<nav class="category-filter" aria-label="${c.categoryFilterLabel}">${filterLink('', c.allTopics, posts.length, !active)}${topics.map(topic => filterLink(topic.id, topic[lang], topic.articles.length, topic === active)).join('')}</nav>`;
   const topicLink = active ? `<p class="blog-topic-link" data-topic="${active.id}">${active.question[lang]} <a href="#/topic/${active.id}">${c.topicPage}</a></p>` : '';
-  app.innerHTML = `<div class="page-shell blog-page">${sectionTabs('topics', '/blog')}<header class="inner-hero"><p class="eyebrow">${c.blogEyebrow}</p><h1 class="display">${c.blogTitle}</h1><p>${c.blogDesc}</p><p class="blog-version-intro">${c.blogVersionIntro}</p></header>
+  app.innerHTML = `<div class="page-shell blog-page">${topicTabs('/blog')}<header class="inner-hero"><p class="eyebrow">${c.blogEyebrow}</p><h1 class="display">${c.blogTitle}</h1><p>${c.blogDesc}</p><p class="blog-version-intro">${c.blogVersionIntro}</p></header>
     ${searchControls}${topicFilter}${topicLink}
     <div class="blog-grid" id="article-search-results">${renderCards(visiblePosts)}</div></div>`;
 

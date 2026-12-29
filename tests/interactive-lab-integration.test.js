@@ -28,17 +28,15 @@ test('main router exposes the lab landing page, Posner, and emotion Go/No-Go exp
   assert.match(app, /InteractiveLab\?\.cleanup/);
 });
 
-test('the menu has five entries, and the pages folded into them stay one click away', () => {
+test('the menu keeps publications, and the article list stays one click from Topics', () => {
   const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
   for (const first of ['首頁', 'Home']) {
     const nav = app.match(new RegExp(`nav: \\[\\['${first}'.*`))[0];
-    assert.deepEqual([...nav.matchAll(/'(\/[a-z]*)'/g)].map(match => match[1]), ['/', '/research', '/learning', '/lab', '/about']);
+    assert.deepEqual([...nav.matchAll(/'(\/[a-z]*)'/g)].map(match => match[1]), ['/', '/about', '/research', '/publications', '/learning', '/lab']);
   }
-  assert.match(app, /sectionTabs\('topics', '\/learning'\)/);
-  assert.match(app, /sectionTabs\('topics', '\/blog'\)/);
-  assert.match(app, /sectionTabs\('research', '\/research'\)/);
-  assert.match(app, /sectionTabs\('research', '\/publications'\)/);
-  assert.match(app, /'\/blog': '\/learning', '\/publications': '\/research'/);
+  assert.match(app, /topicTabs\('\/learning'\)/);
+  assert.match(app, /topicTabs\('\/blog'\)/);
+  assert.match(app, /'\/blog': '\/learning' \}/);
 });
 
 test('primary navigation omits the interests and projects entry', () => {
