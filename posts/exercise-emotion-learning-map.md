@@ -13,6 +13,8 @@
 
 分清楚之後，你會發現很多研究問的其實是不同的事：有的看「運動當下覺得舒不舒服」，有的看「運動後心情有沒有改變」，有的看「長期運動後憂鬱或焦慮症狀有沒有下降」。
 
+<figure class="article-figure emo-img"><img src="assets/topic-emotion-timescale.svg" width="480" height="302" loading="lazy" alt="三條橫線由短到長：情緒較短暫，心情較久，憂鬱與焦慮症狀是長期運動研究常看的結果。"><figcaption>概念示意圖，不是研究資料。線的長短只表示相對持續時間。</figcaption></figure>
+
 ## 建議的五級路徑
 
 1. **100 概念**：情緒、心情、情感的差別；愉悅與激動兩個維度；單次運動與長期運動；運動的劑量（頻率、強度、時間、類型）。
@@ -29,7 +31,7 @@
 
 ## 每日學習進度
 
-0. [先瀏覽：身體活動如何影響大腦健康？](#/post/research-update-1)（全景導讀，完成基礎後再讀一次）
+0. [先瀏覽：做一次運動，腦袋真的會變靈光嗎？](#/post/research-update-1)（從單次運動的例子開始）
 1. [認知神經科學學習地圖：從大腦、認知到情緒](#/post/cognitive-neuroscience-learning-map)（100–200：情緒與認知的基本語言）
 2. [運動生理學學習地圖：從急性反應到運動處方](#/post/exercise-physiology-learning-map)（100–200：單次運動帶來的生理變化）
 3. [HRV 學習地圖：從自律神經、感測設備到指標解讀](#/post/hrv-learning-map)（200–300：自律神經指標的量測與限制）

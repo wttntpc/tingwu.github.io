@@ -3,6 +3,8 @@
 
 運動生理學要回答兩個問題：一次運動時身體如何維持工作，以及反覆訓練後身體為什麼會適應。學習時不要把能量系統、肌肉、呼吸與循環拆成互不相關的章節；它們共同決定氧氣輸送、能量供應、疲勞與恢復。
 
+<figure class="article-figure emo-img"><img src="assets/topic-exercise-response.svg" width="480" height="302" loading="lazy" alt="運動強度增加時，心率大致直線上升，血乳酸在較高強度才快速上升。"><figcaption>概念示意圖，曲線由公式產生，不是研究資料。實際曲線因人與測驗方式而異。</figcaption></figure>
+
 ## 建議的五級路徑
 
 1. **100 基礎**：恆定性、ATP、三大能量系統、肌肉收縮、心輸出量與氣體交換。

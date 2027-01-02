@@ -3,6 +3,8 @@
 
 EEG measures how the electrical potential on the scalp changes over time. Its temporal resolution is high, but the signal is weak and is affected by eye movements, muscle activity, electrode contact, the choice of reference, and environmental noise. To really understand EEG, you have to learn the physiological sources, the equipment, experimental design, preprocessing, and statistical analysis together.
 
+<figure class="article-figure emo-img"><img src="assets/topic-eeg-chain-en.svg" width="480" height="336" loading="lazy" alt="Five stops of an EEG signal: cortex, skull and scalp, electrodes, amplifier and sampling, cleaning and analysis; the waves get weaker, noisier, sampled and then cleaned."><figcaption>Concept sketch. The waves come from formulas and are not real EEG.</figcaption></figure>
+
 ## A suggested five-level path
 
 1. **100 Physiology**: membrane potentials, postsynaptic potentials, population neural activity, volume conduction, and scalp potentials.

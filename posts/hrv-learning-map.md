@@ -3,6 +3,8 @@
 
 HRV（心率變異度）描述相鄰心搏間隔隨時間的變化，不是單純看平均心率高或低。ECG 通常以 R 峰取得 RR interval；手錶多用 PPG 偵測脈搏波得到 pulse-to-pulse interval。兩者並不完全等同，尤其在運動、動作或訊號品質不佳時。
 
+<figure class="article-figure emo-img"><img src="assets/topic-hrv-intervals.svg" width="480" height="288" loading="lazy" alt="四次心跳的心電圖示意，相鄰 R 波的間隔分別是 820、900 與 760 毫秒。"><figcaption>概念示意圖，波形由公式產生，不是受試者資料。</figcaption></figure>
+
 ## 建議的五級路徑
 
 1. **100 生理**：竇房結、心臟傳導、自律神經、呼吸性竇性心律不整與壓力反射。

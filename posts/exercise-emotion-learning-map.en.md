@@ -13,6 +13,8 @@ This map arranges those questions into a path so you do not have to start with d
 
 Once these are separated, you will notice that many studies are asking different things: some look at how pleasant exercise feels while you are doing it, some at whether mood changes afterward, and some at whether symptoms of depression or anxiety fall after long-term exercise.
 
+<figure class="article-figure emo-img"><img src="assets/topic-emotion-timescale-en.svg" width="480" height="302" loading="lazy" alt="Three bars from short to long: emotion is brief, mood lasts longer, and depressive or anxiety symptoms are a common outcome of training studies."><figcaption>Concept sketch, not research data. Bar length shows relative duration only.</figcaption></figure>
+
 ## A suggested five-level path
 
 1. **100 Concepts**: the difference between emotion, mood, and affect; the valence and arousal dimensions; a single bout versus long-term exercise; exercise dose (frequency, intensity, time, type).
@@ -29,7 +31,7 @@ For every study you read, first answer four things in one sentence: **which kind
 
 ## Daily learning progress
 
-0. [Start by browsing: How Does Physical Activity Affect Brain Health?](#/post/research-update-1) (an overview; read it again once the foundations are in place)
+0. [Start by browsing: Does a Single Workout Really Make You Sharper?](#/post/research-update-1) (begin with the example of one workout)
 1. [Cognitive Neuroscience Learning Map: From the Brain to Cognition and Emotion](#/post/cognitive-neuroscience-learning-map) (100–200: the basic language of emotion and cognition)
 2. [Exercise Physiology Learning Map: From Acute Responses to Exercise Prescription](#/post/exercise-physiology-learning-map) (100–200: physiological changes after a single bout of exercise)
 3. [HRV Learning Map: From the Autonomic Nervous System and Sensors to Interpreting Indices](#/post/hrv-learning-map) (200–300: measuring autonomic indices and their limits)

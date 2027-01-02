@@ -3,6 +3,8 @@
 
 Exercise physiology has to answer two questions: how the body keeps working during a single bout of exercise, and why the body adapts after repeated training. When you study, do not split energy systems, muscle, breathing, and circulation into unrelated chapters; together they determine oxygen delivery, energy supply, fatigue, and recovery.
 
+<figure class="article-figure emo-img"><img src="assets/topic-exercise-response-en.svg" width="480" height="302" loading="lazy" alt="As exercise intensity rises, heart rate climbs roughly in a straight line while blood lactate rises steeply only at higher intensity."><figcaption>Concept sketch. The curves come from formulas and are not research data; real curves vary with the person and the test.</figcaption></figure>
+
 ## A suggested five-level path
 
 1. **100 Foundations**: homeostasis, ATP, the three energy systems, muscle contraction, cardiac output, and gas exchange.

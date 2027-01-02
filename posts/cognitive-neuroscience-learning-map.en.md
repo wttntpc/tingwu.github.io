@@ -3,6 +3,8 @@
 
 Cognitive neuroscience is not about memorizing that "one brain region is responsible for one function". It is about learning to use several kinds of evidence to ask how the brain produces perception, attention, memory, decision-making, emotion, and behavior. Brain regions usually work together as networks, and the same behavior may involve several processes, so you need to understand the brain, mental functions, measurement methods, and the limits of inference together.
 
+<figure class="article-figure emo-img"><img src="assets/topic-method-resolution-en.svg" width="480" height="306" loading="lazy" alt="Four methods placed by temporal and spatial resolution: EEG is fast but spatially coarse, fMRI is spatially fine but slower, and behavior and HRV sit at the bottom."><figcaption>Concept sketch. Behavior and HRV do not locate activity in the brain, so they sit at the bottom; positions show relative differences only.</figcaption></figure>
+
 ## A suggested five-level path
 
 1. **100 Foundations**: neurons, synapses, neurotransmitters, the central and peripheral nervous systems, and the main lobes and subcortical structures.

@@ -3,6 +3,8 @@
 
 認知神經科學不是背誦「某個腦區負責某個功能」，而是學會用多種證據回答：大腦如何產生知覺、注意、記憶、決策、情緒與行為？腦區通常以網路合作，同一個行為也可能包含多個歷程，因此要同時理解大腦、心理功能、測量方法與推論限制。
 
+<figure class="article-figure emo-img"><img src="assets/topic-method-resolution.svg" width="480" height="306" loading="lazy" alt="以時間與空間解析度排列四種方法：EEG 時間快而空間較粗，fMRI 空間細而時間較慢，行為作業與 HRV 位於下方。"><figcaption>概念示意圖。行為作業與 HRV 不直接定位大腦，因此放在最下方；位置只表示相對差異。</figcaption></figure>
+
 ## 建議的五級路徑
 
 1. **100 基礎**：神經元、突觸、神經傳導物質、中樞與周邊神經系統、主要腦葉與皮質下結構。

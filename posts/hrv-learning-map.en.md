@@ -3,6 +3,8 @@
 
 HRV (heart rate variability) describes how the intervals between consecutive heartbeats change over time; it is not simply whether the average heart rate is high or low. ECG usually gets the RR interval from R peaks, while watches mostly use PPG to detect the pulse wave and obtain a pulse-to-pulse interval. The two are not entirely equivalent, especially during exercise, movement, or when signal quality is poor.
 
+<figure class="article-figure emo-img"><img src="assets/topic-hrv-intervals-en.svg" width="480" height="288" loading="lazy" alt="A sketch of four heartbeats on an ECG; the intervals between neighboring R peaks are 820, 900 and 760 ms."><figcaption>Concept sketch. The trace comes from a formula and is not participant data.</figcaption></figure>
+
 ## A suggested five-level path
 
 1. **100 Physiology**: the sinoatrial node, cardiac conduction, the autonomic nervous system, respiratory sinus arrhythmia, and the baroreflex.

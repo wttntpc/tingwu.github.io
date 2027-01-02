@@ -525,13 +525,19 @@
   },
   {
     "id": "research-update-1",
-    "title": "身體活動如何影響大腦健康？",
-    "date": "2026-07-28",
+    "title": "做一次運動，腦袋真的會變靈光嗎？",
+    "date": "2027-01-02",
     "category": "popular-science",
-    "tags": ["運動", "大腦健康", "執行功能"],
-    "description": "整理身體活動、認知功能、情緒調節與神經可塑性之間的重要連結。",
-    "titleEn": "How Does Physical Activity Affect Brain Health?",
-    "descriptionEn": "An overview of key links among physical activity, cognitive function, emotion regulation, and neuroplasticity."
+    "tags": [
+      "單次運動",
+      "執行功能",
+      "阻力運動",
+      "高齡者"
+    ],
+    "description": "單次運動對認知的平均效果有多大、強度重不重要？用整合性證據和一篇控制總訓練量的高齡者阻力運動研究來回答。",
+    "titleEn": "Does a Single Workout Really Make You Sharper?",
+    "descriptionEn": "How large is the average effect of one workout on cognition, and does intensity matter? Answers from synthesized evidence and a volume-matched resistance exercise study in older adults.",
+    "bodyEn": true
   },
   {
     "id": "python-statistics-pipeline",

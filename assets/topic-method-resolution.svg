@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="306" viewBox="0 0 480 306" role="img" aria-labelledby="t">
+<title id="t">每種方法看得清楚的地方不一樣</title>
+<rect width="480" height="306" fill="#fcfaf3"/>
+<g font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="16" fill="#1e3a5f">
+<text x="240.0" y="32.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="18">每種方法看得清楚的地方不一樣</text>
+<path d="M60.0 54.0L60.0 270.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<path d="M60.0 270.0L456.0 270.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="50.0" y="68.0" text-anchor="end" fill="#5b6472" font-size="15">細</text>
+<text x="50.0" y="268.0" text-anchor="end" fill="#5b6472" font-size="15">粗</text>
+<text x="60.0" y="292.0" text-anchor="start" fill="#5b6472" font-size="15">時間：快</text>
+<text x="456.0" y="292.0" text-anchor="end" fill="#5b6472" font-size="15">慢</text>
+<text x="50.0" y="164.0" text-anchor="end" fill="#1e3a5f" font-size="15">空間</text>
+<rect x="78.0" y="128.0" width="168.0" height="54.0" rx="5" fill="#dfe7ee" stroke="#1e3a5f" stroke-width="1.3"/>
+<text x="162.0" y="150.0" text-anchor="middle" fill="#1e3a5f" font-weight="700">EEG</text>
+<text x="162.0" y="170.0" text-anchor="middle" fill="#5b6472" font-size="14">毫秒級的變化</text>
+<rect x="264.0" y="66.0" width="182.0" height="54.0" rx="5" fill="#dfe7ee" stroke="#1e3a5f" stroke-width="1.3"/>
+<text x="355.0" y="88.0" text-anchor="middle" fill="#1e3a5f" font-weight="700">fMRI</text>
+<text x="355.0" y="108.0" text-anchor="middle" fill="#5b6472" font-size="14">哪些區域參與</text>
+<rect x="78.0" y="204.0" width="168.0" height="54.0" rx="5" fill="#f3dfd5" stroke="#b5532f" stroke-width="1.3"/>
+<text x="162.0" y="226.0" text-anchor="middle" fill="#1e3a5f" font-weight="700">行為作業</text>
+<text x="162.0" y="246.0" text-anchor="middle" fill="#5b6472" font-size="14">做得多快、多準</text>
+<rect x="264.0" y="204.0" width="182.0" height="54.0" rx="5" fill="#f3dfd5" stroke="#b5532f" stroke-width="1.3"/>
+<text x="355.0" y="226.0" text-anchor="middle" fill="#1e3a5f" font-weight="700">HRV</text>
+<text x="355.0" y="246.0" text-anchor="middle" fill="#5b6472" font-size="14">身體的自律調節</text>
+</g></svg>

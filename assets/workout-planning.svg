@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="290" viewBox="0 0 380 290" role="img" aria-labelledby="t">
+<title id="t">規劃：用最少步數解出的題數</title>
+<rect width="380" height="290" fill="#fcfaf3"/>
+<g font-family="Noto Sans TC, Microsoft JhengHei, sans-serif" font-size="16" fill="#1e3a5f">
+<text x="190.0" y="28.0" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="17">規劃：用最少步數解出的題數</text>
+<text x="16.0" y="56.0" text-anchor="start" fill="#5b6472" font-size="14">題（越高越好）</text>
+<path d="M58.0 72.0L58.0 250.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<path d="M58.0 250.0L364.0 250.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<path d="M53.0 250.0L58.0 250.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="48.0" y="255.0" text-anchor="end" fill="#5b6472" font-size="14">0</text>
+<path d="M53.0 216.0L58.0 216.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="48.0" y="221.0" text-anchor="end" fill="#5b6472" font-size="14">2</text>
+<path d="M53.0 182.0L58.0 182.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="48.0" y="187.0" text-anchor="end" fill="#5b6472" font-size="14">4</text>
+<path d="M53.0 148.0L58.0 148.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="48.0" y="153.0" text-anchor="end" fill="#5b6472" font-size="14">6</text>
+<path d="M53.0 114.0L58.0 114.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="48.0" y="119.0" text-anchor="end" fill="#5b6472" font-size="14">8</text>
+<path d="M53.0 80.0L58.0 80.0" stroke="#1e3a5f" stroke-width="1.5"/>
+<text x="48.0" y="85.0" text-anchor="end" fill="#5b6472" font-size="14">10</text>
+<path d="M98.0 224.2L98.0 155.1" stroke="#5b6472" stroke-width="2"/>
+<path d="M91.0 224.2L105.0 224.2" stroke="#5b6472" stroke-width="2"/>
+<path d="M91.0 155.1L105.0 155.1" stroke="#5b6472" stroke-width="2"/>
+<circle cx="98" cy="189.7" r="7" fill="#5b6472"/>
+<text x="110.0" y="194.7" text-anchor="start" fill="#5b6472" font-weight="700" font-size="14">3.55</text>
+<text x="98.0" y="274.0" text-anchor="middle" fill="#1e3a5f" font-size="14">靜坐閱讀</text>
+<path d="M174.0 204.9L174.0 134.6" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M167.0 204.9L181.0 204.9" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M167.0 134.6L181.0 134.6" stroke="#1e3a5f" stroke-width="2"/>
+<circle cx="174" cy="169.8" r="7" fill="#1e3a5f"/>
+<text x="186.0" y="174.8" text-anchor="start" fill="#1e3a5f" font-weight="700" font-size="14">4.72</text>
+<text x="174.0" y="274.0" text-anchor="middle" fill="#1e3a5f" font-size="14">低強度</text>
+<text x="174.0" y="129.6" text-anchor="middle" fill="#1e3a5f" font-weight="700" font-size="20">*</text>
+<path d="M250.0 191.3L250.0 119.9" stroke="#b5532f" stroke-width="2"/>
+<path d="M243.0 191.3L257.0 191.3" stroke="#b5532f" stroke-width="2"/>
+<path d="M243.0 119.9L257.0 119.9" stroke="#b5532f" stroke-width="2"/>
+<circle cx="250" cy="155.7" r="7" fill="#b5532f"/>
+<text x="262.0" y="160.7" text-anchor="start" fill="#b5532f" font-weight="700" font-size="14">5.55</text>
+<text x="250.0" y="274.0" text-anchor="middle" fill="#1e3a5f" font-size="14">中強度</text>
+<text x="250.0" y="114.9" text-anchor="middle" fill="#b5532f" font-weight="700" font-size="20">*</text>
+<path d="M326.0 207.8L326.0 140.9" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M319.0 207.8L333.0 207.8" stroke="#1e3a5f" stroke-width="2"/>
+<path d="M319.0 140.9L333.0 140.9" stroke="#1e3a5f" stroke-width="2"/>
+<circle cx="326" cy="174.3" r="7" fill="#1e3a5f"/>
+<text x="338.0" y="179.3" text-anchor="start" fill="#1e3a5f" font-weight="700" font-size="14">4.45</text>
+<text x="326.0" y="274.0" text-anchor="middle" fill="#1e3a5f" font-size="14">高強度</text>
+</g></svg>

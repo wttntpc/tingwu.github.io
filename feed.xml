@@ -5,7 +5,14 @@
     <link>https://wttntpc.github.io/tingwu.github.io/</link>
     <description>運動、情緒與認知的研究筆記與科普文章 / Research notes and popular-science articles on exercise, emotion, and cognition.</description>
     <language>zh-Hant</language>
-    <lastBuildDate>Thu, 24 Dec 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 16:00:00 GMT</lastBuildDate>
+    <item>
+      <title>做一次運動，腦袋真的會變靈光嗎？</title>
+      <link>https://wttntpc.github.io/tingwu.github.io/p/research-update-1/</link>
+      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/research-update-1/</guid>
+      <pubDate>Fri, 01 Jan 2027 16:00:00 GMT</pubDate>
+      <description>單次運動對認知的平均效果有多大、強度重不重要？用整合性證據和一篇控制總訓練量的高齡者阻力運動研究來回答。</description>
+    </item>
     <item>
       <title>同樣是心跳加速，為什麼有時是害怕、有時是興奮？情緒理論入門</title>
       <link>https://wttntpc.github.io/tingwu.github.io/p/emotion-theories-exercise/</link>
@@ -138,13 +145,6 @@
       <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/outdoor-hiking-health-mind-review/</guid>
       <pubDate>Tue, 29 Sep 2026 16:00:00 GMT</pubDate>
       <description>從整合性綜述理解健行如何同時結合運動、自然與社會刺激，整理心肺、情緒與社區效益，也辨認健行和一般步行不能混為一談的證據限制。</description>
-    </item>
-    <item>
-      <title>貝氏因果推論學習筆記 03：從風險差到因果圖——哪些變數該控制？</title>
-      <link>https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-03/</link>
-      <guid isPermaLink="true">https://wttntpc.github.io/tingwu.github.io/p/bayesian-causal-inference-week-03/</guid>
-      <pubDate>Mon, 28 Sep 2026 16:00:00 GMT</pubDate>
-      <description>從 RD、RR、OR 與 Fisher 精確檢定，進入潛在結果、SUTVA、混淆變數、對撞變數、中介與工具變數，理解控制變數必須依因果結構決定。</description>
     </item>
   </channel>
 </rss>
